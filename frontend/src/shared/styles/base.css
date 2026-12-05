@@ -1,0 +1,85 @@
+@import './fuentes.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: var(--interlineado-texto);
+  color: var(--color-tinta);
+  background: var(--color-fondo);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: var(--peso-titulo);
+  line-height: var(--interlineado-titulo);
+  color: var(--color-titulo);
+}
+
+h1 {
+  font-size: var(--texto-2xl);
+}
+
+/* Botón principal: naranja con texto oscuro y sombra "apoyada". Una sola acción naranja por pantalla. */
+button {
+  min-height: var(--tactil-min);
+  padding: 0 var(--esp-5);
+  font: inherit;
+  font-weight: var(--peso-fuerte);
+  color: var(--color-tinta-sobre-acento);
+  background: var(--color-accion);
+  border: none;
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-boton);
+  cursor: pointer;
+  transition: transform var(--duracion-rapida) var(--curva);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: var(--sombra-boton-presionado);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  color: var(--color-bosque);
+  background: var(--color-superficie);
+  border: var(--borde-fuerte) solid var(--color-borde);
+  box-shadow: none;
+}
+
+select {
+  min-height: var(--tactil-min);
+  padding: 0 var(--esp-3);
+  font: inherit;
+  color: var(--color-tinta);
+  background: var(--color-superficie);
+  border: var(--borde-fuerte) solid var(--color-borde);
+  border-radius: var(--radio-sm);
+}
+
+:focus-visible {
+  outline: var(--borde-fuerte) solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

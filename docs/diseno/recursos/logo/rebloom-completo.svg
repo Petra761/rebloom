@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="260 130 1010 700" role="img" aria-label="ReBloom">
+<title>ReBloom</title>
+<defs>
+<linearGradient id="gBowl" x1="540" y1="400" x2="880" y2="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#05583A"/><stop offset="0.45" stop-color="#2F7A1B"/><stop offset="1" stop-color="#8CC026"/></linearGradient>
+<linearGradient id="gLeaf" x1="560" y1="590" x2="740" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#05583A"/><stop offset="0.5" stop-color="#4A9A2E"/><stop offset="1" stop-color="#8CC026"/></linearGradient>
+<linearGradient id="gLeg" x1="680" y1="470" x2="950" y2="590" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#05583A"/><stop offset="0.6" stop-color="#2F7A1B"/><stop offset="1" stop-color="#8CC026"/></linearGradient>
+<linearGradient id="gDrop" x1="900" y1="150" x2="1030" y2="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F57407"/><stop offset="1" stop-color="#FFB116"/></linearGradient>
+</defs>
+<path fill="url(#gBowl)" d="M530 340V268C530 220 570 181 625 181H750C830 181 900 245 902 322C898 365 850 402 790 402C770 402 755 400 745 398C780 385 806 355 806 328C806 300 785 280 750 279H640C590 282 555 305 530 340Z"/>
+<path fill="url(#gLeaf)" d="M747 300C745 360 725 410 680 445C650 465 610 470 590 495C575 515 580 545 600 575L618 595C575 585 548 545 548 500C548 440 590 390 680 352C640 358 580 380 548 420C525 450 518 495 540 532C522 495 515 440 535 395C560 335 650 312 747 300Z"/>
+<path fill="url(#gLeg)" d="M745 398C790 410 850 405 902 322C905 380 880 420 838 442C820 450 805 455 795 458C830 475 900 540 955 563C920 585 890 598 855 597C790 595 745 565 705 520C690 500 680 485 665 475C700 460 730 430 745 398Z"/>
+<g fill="url(#gDrop)">
+<path d="M917 146C935 146 940 165 936 185C932 210 922 235 910 250C905 245 895 215 892 190C890 165 900 146 917 146Z"/>
+<path d="M930 278C940 255 975 215 1000 203C1020 195 1035 210 1030 228C1025 248 990 265 950 277C940 280 932 281 930 278Z"/>
+<path d="M935 308C935 302 980 300 1005 305C1025 310 1032 330 1022 343C1010 355 985 350 965 338C950 328 940 318 935 308Z"/>
+</g>
+<text x="765" y="800" text-anchor="middle" font-family="'Baloo 2','Nunito',system-ui,sans-serif" font-weight="800" font-size="215" letter-spacing="-4"><tspan fill="#05583A">Re</tspan><tspan fill="#F57407">Bloom</tspan></text>
+</svg>

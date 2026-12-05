@@ -1,0 +1,45 @@
+.camara {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.camara-aviso {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+}
+
+.camara-medio {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-superficie);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.camara-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.camara-estado {
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  font-weight: var(--peso-medio);
+  border-radius: var(--radio-md);
+  color: var(--color-confirmado-texto);
+  background: var(--color-confirmado-fondo);
+}
+
+.camara-estado[data-tipo='pendiente'],
+.camara-estado[data-tipo='simulado'] {
+  color: var(--color-alerta);
+  background: var(--color-alerta-fondo);
+}
+
+.camara-estado[data-tipo='error'] {
+  color: var(--color-error);
+  background: var(--color-error-fondo);
+}

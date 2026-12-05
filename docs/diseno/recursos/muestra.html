@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ReBloom · Etapa 2 · Recursos</title>
+    <link rel="icon" href="pwa/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: var(--fuente-texto);
+        font-size: var(--texto-base);
+        line-height: var(--interlineado-texto);
+        color: var(--color-tinta);
+        background: var(--color-fondo);
+        padding: var(--esp-5) var(--esp-4) var(--esp-8);
+      }
+      .w {
+        max-width: var(--ancho-escritorio);
+        margin: 0 auto;
+      }
+      h1,
+      h2 {
+        font-family: var(--fuente-titulo);
+        font-weight: var(--peso-titulo);
+        color: var(--color-titulo);
+        line-height: var(--interlineado-titulo);
+      }
+      h1 {
+        font-size: var(--texto-2xl);
+      }
+      h2 {
+        font-size: var(--texto-xl);
+        margin: var(--esp-7) 0 var(--esp-3);
+      }
+      p.n {
+        color: var(--color-texto-secundario);
+        font-size: var(--texto-sm);
+        max-width: 70ch;
+      }
+      .fila {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--esp-4);
+        align-items: flex-end;
+      }
+      .caja {
+        background: var(--color-superficie);
+        border-radius: var(--radio-md);
+        box-shadow: var(--sombra-tarjeta);
+        padding: var(--esp-4);
+        text-align: center;
+      }
+      .caja small {
+        display: block;
+        font-size: var(--texto-xs);
+        color: var(--color-texto-secundario);
+        margin-top: var(--esp-2);
+      }
+      .oscuro {
+        background: var(--color-bosque);
+        color: #fff;
+      }
+      .oscuro small {
+        color: #cfe6d8;
+      }
+      .sw {
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio-sm);
+        overflow: hidden;
+        background: #fff;
+        font-size: var(--texto-xs);
+      }
+      .sw i {
+        display: block;
+        height: 44px;
+      }
+      .sw b {
+        display: block;
+        padding: 6px 8px 0;
+      }
+      .sw span {
+        display: block;
+        padding: 0 8px 8px;
+        color: var(--color-texto-secundario);
+      }
+      .g {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: var(--esp-2);
+      }
+      .ic {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        background: #fff;
+        border-radius: var(--radio-sm);
+        padding: var(--esp-3);
+        font-size: var(--texto-xs);
+        color: var(--color-texto-secundario);
+      }
+      .icono {
+        width: var(--icono-lg);
+        height: var(--icono-lg);
+        fill: none;
+        stroke: var(--color-bosque);
+        stroke-width: var(--trazo-icono);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--esp-2);
+        min-height: var(--tactil-min);
+        padding: 0 var(--esp-5);
+        border: 0;
+        border-radius: var(--radio-md);
+        font: var(--peso-fuerte) var(--texto-base)/1 var(--fuente-texto);
+        cursor: pointer;
+        transition:
+          transform var(--duracion-rapida) var(--curva),
+          box-shadow var(--duracion-rapida) var(--curva);
+      }
+      .btn.p {
+        background: var(--color-accion);
+        color: var(--color-tinta-sobre-acento);
+        box-shadow: var(--sombra-boton);
+      }
+      .btn.p:active {
+        transform: translateY(3px);
+        box-shadow: var(--sombra-boton-presionado);
+      }
+      .btn.s {
+        background: var(--color-superficie);
+        color: var(--color-bosque);
+        box-shadow: inset 0 0 0 var(--borde-fuerte) var(--color-bosque);
+      }
+      .btn:focus-visible {
+        outline: var(--borde-fuerte) solid var(--color-foco);
+        outline-offset: 3px;
+      }
+      .btn .icono {
+        stroke: currentColor;
+        width: var(--icono-md);
+        height: var(--icono-md);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: var(--radio-pildora);
+        font-size: var(--texto-sm);
+        font-weight: var(--peso-fuerte);
+      }
+      .chip.ia {
+        background: var(--color-ia);
+        color: var(--color-tinta-sobre-acento);
+      }
+      .chip.ok {
+        background: var(--color-exito-fondo);
+        color: var(--color-bosque);
+      }
+      .chip.al {
+        background: var(--color-alerta-fondo);
+        color: var(--color-alerta);
+      }
+      .chip.er {
+        background: var(--color-error-fondo);
+        color: var(--color-error);
+      }
+      .chip .icono {
+        width: var(--icono-sm);
+        height: var(--icono-sm);
+        stroke: currentColor;
+      }
+      .tarjeta {
+        background: var(--color-superficie);
+        border-radius: var(--radio-md);
+        box-shadow: var(--sombra-tarjeta);
+        padding: var(--esp-4);
+        min-width: 240px;
+      }
+      .importe {
+        font-family: var(--fuente-cifras);
+        font-weight: var(--peso-titulo);
+        font-size: var(--texto-xl);
+        color: var(--color-importe);
+        line-height: 1;
+      }
+      .aviso {
+        display: flex;
+        gap: var(--esp-2);
+        align-items: center;
+        background: var(--color-sin-conexion-fondo);
+        color: var(--color-sin-conexion-texto);
+        border-radius: var(--radio-md);
+        padding: var(--esp-3) var(--esp-4);
+        font-weight: var(--peso-medio);
+      }
+      .aviso .icono {
+        stroke: currentColor;
+      }
+      .esq {
+        width: 96px;
+        height: 64px;
+        background: #fff;
+        display: inline-block;
+      }
+      .esqs {
+        display: flex;
+        gap: var(--esp-4);
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .esqs span {
+        font-size: var(--texto-xs);
+        color: var(--color-texto-secundario);
+      }
+
+      .e {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: var(--radio-pildora);
+        font-size: var(--texto-sm);
+        font-weight: var(--peso-fuerte);
+      }
+      .e .icono {
+        width: var(--icono-sm);
+        height: var(--icono-sm);
+        stroke: currentColor;
+      }
+      .m.des {
+        border: 2px dashed var(--color-texto-secundario);
+      }
+      .estimado {
+        display: inline-block;
+        border: 2px dashed var(--color-naranja-oscuro);
+        border-radius: var(--radio-sm);
+        padding: 4px 10px;
+      }
+      .confirmado {
+        display: inline-block;
+        border: 2px solid var(--color-bosque);
+        border-radius: var(--radio-sm);
+        padding: 4px 10px;
+      }
+      .prueba {
+        background: var(--color-prueba-fondo);
+        color: var(--color-prueba-texto);
+        font-weight: var(--peso-fuerte);
+        text-align: center;
+        padding: 6px;
+        border-radius: var(--radio-sm);
+        font-size: var(--texto-sm);
+      }
+      .mapa {
+        position: relative;
+        height: 240px;
+        border-radius: var(--radio-md);
+        overflow: hidden;
+        background: var(--mapa-tierra);
+      }
+      .mapa .calle {
+        position: absolute;
+        background: var(--mapa-calle);
+      }
+      .mapa .parque {
+        position: absolute;
+        background: var(--mapa-parque);
+        border-radius: 18px;
+      }
+      .mapa .agua {
+        position: absolute;
+        background: var(--mapa-agua);
+        border-radius: 40px;
+      }
+      .mapa .area {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--mapa-area-relleno);
+        border: 3px solid var(--mapa-area-borde);
+      }
+      .mapa .area.sel {
+        background: var(--mapa-area-seleccionada);
+        border-color: var(--color-bosque);
+      }
+      .mapa .area .icono {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        stroke: var(--mapa-area-borde);
+      }
+      .mapa .area.sel .icono {
+        stroke: var(--color-bosque);
+      }
+      .cuenta {
+        display: flex;
+        align-items: center;
+        gap: var(--esp-2);
+        background: var(--reserva-cuenta-fondo);
+        color: var(--reserva-cuenta-texto);
+        padding: var(--esp-3) var(--esp-4);
+        border-radius: var(--radio-md);
+        font-weight: var(--peso-fuerte);
+      }
+      .barras {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--esp-4);
+        height: 180px;
+        border-left: 2px solid var(--grafico-eje);
+        border-bottom: 2px solid var(--grafico-eje);
+        padding: 0 var(--esp-4);
+      }
+      .barra-g {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        width: 84px;
+        height: 100%;
+        font-size: var(--texto-sm);
+        font-weight: var(--peso-fuerte);
+      }
+      .barra-g i {
+        display: block;
+        width: 100%;
+        border-radius: 8px 8px 0 0;
+      }
+      .leyenda {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--esp-4);
+        margin-top: var(--esp-2);
+        font-size: var(--texto-sm);
+      }
+      .leyenda span::before {
+        content: '';
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        margin-right: 6px;
+        vertical-align: -2px;
+        background: var(--c);
+      }
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <!-- Íconos propios de ReBloom. Cuadrícula 24x24, trazo 2.5, puntas y uniones redondeadas, color con currentColor. Uso: <svg class="icono"><use href="iconos.svg#camara"/></svg> -->
+      <symbol id="camara" viewBox="0 0 24 24">
+        <path
+          d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"
+        />
+        <circle cx="12" cy="13.5" r="3.5" />
+      </symbol>
+      <symbol id="peso" viewBox="0 0 24 24">
+        <path d="M5 20h14M12 4v16M6 8h12" />
+        <path d="M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z" />
+      </symbol>
+      <symbol id="carton" viewBox="0 0 24 24">
+        <path d="M3 8l9-4 9 4v9l-9 4-9-4z" />
+        <path d="M3 8l9 4 9-4M12 12v9M7.5 6l9 4" />
+      </symbol>
+      <symbol id="botella" viewBox="0 0 24 24">
+        <path d="M10 3h4v3l2 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z" />
+        <path d="M8 13h8" />
+      </symbol>
+      <symbol id="lata" viewBox="0 0 24 24">
+        <path d="M7 5h10M7 19h10M7 5v14M17 5v14" />
+        <path d="M7 5c0-1 2-1.5 5-1.5s5 .5 5 1.5M7 19c0 1 2 1.5 5 1.5s5-.5 5-1.5M10 10l4 4" />
+      </symbol>
+      <symbol id="ia" viewBox="0 0 24 24">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+        <path d="M19 16v4M17 18h4" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l3 3 5-6" />
+      </symbol>
+      <symbol id="alerta" viewBox="0 0 24 24">
+        <path d="M12 4l9 16H3z" />
+        <path d="M12 10v4M12 17.5v.01" />
+      </symbol>
+      <symbol id="sin-conexion" viewBox="0 0 24 24">
+        <path d="M3 3l18 18" />
+        <path
+          d="M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.4M19 12.5a10 10 0 0 0-5.5-3.2M2 9a15 15 0 0 1 4.5-3M22 9a15 15 0 0 0-8-3.8M12 20v.01"
+        />
+      </symbol>
+      <symbol id="sincronizar" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14-4L4 9M4 13a8 8 0 0 0 14 4l2-2" />
+        <path d="M4 4v5h5M20 20v-5h-5" />
+      </symbol>
+      <symbol id="qr" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4" />
+      </symbol>
+      <symbol id="historial" viewBox="0 0 24 24">
+        <path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5" />
+        <path d="M4 4v4.5h4.5M12 8v4l3 2" />
+      </symbol>
+      <symbol id="ubicacion" viewBox="0 0 24 24">
+        <path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </symbol>
+      <symbol id="idioma" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+      </symbol>
+      <symbol id="hoja" viewBox="0 0 24 24">
+        <path d="M5 19c0-8 4-14 15-14 0 10-5 15-12 15" />
+        <path d="M5 19c3-5 6-8 10-10" />
+      </symbol>
+      <symbol id="dinero" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M6.5 12v.01M17.5 12v.01" />
+      </symbol>
+      <symbol id="camion" viewBox="0 0 24 24">
+        <path d="M3 6h11v10H3zM14 10h4l3 3v3h-7" />
+        <circle cx="7.5" cy="17.5" r="1.8" />
+        <circle cx="17" cy="17.5" r="1.8" />
+      </symbol>
+      <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="editar" viewBox="0 0 24 24">
+        <path d="M4 20l1-4L16 5l3 3L8 19z" />
+        <path d="M14 7l3 3" />
+      </symbol>
+      <symbol id="mapa" viewBox="0 0 24 24">
+        <path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z" />
+        <path d="M9 4v13M15 7v13" />
+      </symbol>
+      <symbol id="reserva" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="9" rx="2" />
+        <path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2" />
+      </symbol>
+      <symbol id="reloj" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2.5 2M9 3h6" />
+      </symbol>
+      <symbol id="tienda" viewBox="0 0 24 24">
+        <path
+          d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"
+        />
+        <path d="M10 20v-5h4v5" />
+      </symbol>
+      <symbol id="admin" viewBox="0 0 24 24">
+        <path d="M12 3l8 3v5.5c0 4.5-3.2 8-8 9.5-4.8-1.5-8-5-8-9.5V6z" />
+        <path d="M8.5 12l2.5 2.5 4.5-5" />
+      </symbol>
+      <symbol id="grafico" viewBox="0 0 24 24">
+        <path d="M4 4v16h16" />
+        <path d="M8 16v-4M12 16V8M16 16v-6" />
+      </symbol>
+      <symbol id="filtro" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" /></symbol>
+      <symbol id="microfono" viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="11" rx="3" />
+        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+      </symbol>
+      <symbol id="reportar" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5" /></symbol>
+      <symbol id="prueba" viewBox="0 0 24 24">
+        <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" />
+        <path d="M7.5 15h9" />
+      </symbol>
+      <symbol id="caja" viewBox="0 0 24 24">
+        <path d="M3 7l2-3h14l2 3M3 7v13h18V7M3 7h18M10 11h4" />
+      </symbol>
+      <symbol id="bolsa" viewBox="0 0 24 24">
+        <path d="M8 3h8l-1 3 3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9l3-3z" />
+        <path d="M9 6h6" />
+      </symbol>
+    </svg>
+
+    <div class="w">
+      <h1>ReBloom · Etapa 2 · Recursos</h1>
+      <p class="n">
+        Página de muestra de los recursos de la dirección “Campo vivo”. Todo usa
+        <code>tokens.css</code>. El logo SVG es una reproducción aproximada del PNG original (ver
+        LICENCIAS.md).
+      </p>
+
+      <h2>Logo</h2>
+      <div class="fila">
+        <div class="caja">
+          <img src="logo/rebloom-completo.svg" height="190" alt="ReBloom, versión completa" /><small
+            >Completo (el texto usa Baloo 2)</small
+          >
+        </div>
+        <div class="caja">
+          <img src="logo/rebloom-icono.svg" height="150" alt="ReBloom, solo ícono" /><small
+            >Solo ícono</small
+          >
+        </div>
+        <div class="caja" style="color: var(--color-bosque)">
+          <img src="logo/rebloom-monocromo.svg" height="150" alt="" style="color: inherit" /><small
+            >Monocromo (en <img /> sale negro; en línea toma currentColor)</small
+          >
+        </div>
+        <div class="caja oscuro" style="color: #fff">
+          <svg viewBox="500 130 550 480" height="150" fill="currentColor" aria-hidden="true">
+            <path
+              d="M530 340V268C530 220 570 181 625 181H750C830 181 900 245 902 322C898 365 850 402 790 402C770 402 755 400 745 398C780 385 806 355 806 328C806 300 785 280 750 279H640C590 282 555 305 530 340Z"
+            />
+            <path
+              d="M747 300C745 360 725 410 680 445C650 465 610 470 590 495C575 515 580 545 600 575L618 595C575 585 548 545 548 500C548 440 590 390 680 352C640 358 580 380 548 420C525 450 518 495 540 532C522 495 515 440 535 395C560 335 650 312 747 300Z"
+            />
+            <path
+              d="M745 398C790 410 850 405 902 322C905 380 880 420 838 442C820 450 805 455 795 458C830 475 900 540 955 563C920 585 890 598 855 597C790 595 745 565 705 520C690 500 680 485 665 475C700 460 730 430 745 398Z"
+            />
+            <path
+              d="M917 146C935 146 940 165 936 185C932 210 922 235 910 250C905 245 895 215 892 190C890 165 900 146 917 146Z"
+            />
+            <path
+              d="M930 278C940 255 975 215 1000 203C1020 195 1035 210 1030 228C1025 248 990 265 950 277C940 280 932 281 930 278Z"
+            />
+            <path
+              d="M935 308C935 302 980 300 1005 305C1025 310 1032 330 1022 343C1010 355 985 350 965 338C950 328 940 318 935 308Z"
+            /></svg
+          ><small>Monocromo sobre bosque</small>
+        </div>
+      </div>
+
+      <h2>Favicon e íconos de app</h2>
+      <div class="fila">
+        <div class="caja">
+          <img src="pwa/favicon.svg" width="64" height="64" alt="" /><small>favicon.svg</small>
+        </div>
+        <div class="caja">
+          <img src="pwa/favicon-48.png" width="48" height="48" alt="" /><small>48 px</small>
+        </div>
+        <div class="caja">
+          <img src="pwa/favicon-32.png" width="32" height="32" alt="" /><small>32 px</small>
+        </div>
+        <div class="caja">
+          <img src="pwa/favicon-16.png" width="16" height="16" alt="" /><small>16 px (real)</small>
+        </div>
+        <div class="caja">
+          <img src="pwa/icon-192.png" width="96" height="96" alt="" /><small>192 · any</small>
+        </div>
+        <div class="caja">
+          <img src="pwa/icon-192-maskable.png" width="96" height="96" alt="" /><small
+            >192 · maskable</small
+          >
+        </div>
+        <div class="caja">
+          <img src="pwa/icon-512.png" width="128" height="128" alt="" /><small>512 · any</small>
+        </div>
+        <div class="caja">
+          <img
+            src="pwa/icon-512-maskable.png"
+            width="128"
+            height="128"
+            alt=""
+            style="border-radius: 50%"
+          /><small>512 · maskable (recorte circular)</small>
+        </div>
+        <div class="caja">
+          <img src="pwa/apple-touch-icon.png" width="90" height="90" alt="" /><small
+            >apple-touch 180</small
+          >
+        </div>
+      </div>
+
+      <h2>Color</h2>
+      <div class="g">
+        <div class="sw">
+          <i style="background: var(--color-bosque)"></i><b>Bosque</b
+          ><span>#05583a · --color-bosque</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-naranja)"></i><b>Naranja</b
+          ><span>#f57407 · --color-naranja</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-lima)"></i><b>Lima</b
+          ><span>#8cc026 · --color-lima</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-ambar)"></i><b>Ámbar</b
+          ><span>#ffb116 · --color-ambar</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-naranja-oscuro)"></i><b>Naranja oscuro</b
+          ><span>#b84a00 · --color-naranja-oscuro</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-hoja)"></i><b>Hoja (gráfico)</b
+          ><span>#4a9a2e · --color-hoja</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-tinta)"></i><b>Tinta</b
+          ><span>#14281f · --color-tinta</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-texto-secundario)"></i><b>Gris</b
+          ><span>#4b5a52 · --color-texto-secundario</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-fondo)"></i><b>Fondo</b
+          ><span>#f6fbef · --color-fondo</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-borde)"></i><b>Borde</b
+          ><span>#d9e7c6 · --color-borde</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-exito-fondo)"></i><b>Éxito fondo</b
+          ><span>#eaf5d3 · --color-exito-fondo</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-alerta-fondo)"></i><b>Alerta fondo</b
+          ><span>#fff1e0 · --color-alerta-fondo</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-error)"></i><b>Error</b
+          ><span>#a32a14 · --color-error</span>
+        </div>
+        <div class="sw">
+          <i style="background: var(--color-error-fondo)"></i><b>Error fondo</b
+          ><span>#fde8e3 · --color-error-fondo</span>
+        </div>
+      </div>
+
+      <h2>Tipografía</h2>
+      <div class="caja" style="text-align: left">
+        <div
+          style="
+            font: var(--peso-titulo) var(--texto-3xl)/1.1 var(--fuente-titulo);
+            color: var(--color-bosque);
+          "
+        >
+          Tu lote vale más · Baloo 2 800
+        </div>
+        <div
+          style="
+            font: var(--peso-titulo) var(--texto-xl)/1.2 var(--fuente-titulo);
+            color: var(--color-bosque);
+            margin-top: 8px;
+          "
+        >
+          Cartón · Apto · Bs 212
+        </div>
+        <p style="margin-top: 8px">
+          Texto base 17 px en Nunito: toma una foto de tu lote y confirma el material. / Snap your
+          batch and confirm the material.
+        </p>
+        <p style="font-size: var(--texto-sm); color: var(--color-texto-secundario)">
+          Secundario 15 px · Precio actualizado el 14 abr (fuente: Acopio Sur)
+        </p>
+      </div>
+
+      <h2>Botones, etiquetas y tarjeta</h2>
+      <div class="fila" style="align-items: center">
+        <button class="btn p" type="button">
+          <svg class="icono"><use href="#camara" /></svg>Tomar foto
+        </button>
+        <button class="btn s" type="button">Corregir</button>
+        <span class="chip ia"
+          ><svg class="icono"><use href="#ia" /></svg>IA · 90%</span
+        >
+        <span class="chip ok"
+          ><svg class="icono"><use href="#check" /></svg>Confirmado</span
+        >
+        <span class="chip al"
+          ><svg class="icono"><use href="#alerta" /></svg>Contaminado</span
+        >
+        <span class="chip er"
+          ><svg class="icono"><use href="#alerta" /></svg>Error</span
+        >
+      </div>
+      <div class="fila" style="margin-top: var(--esp-4); align-items: stretch">
+        <div class="tarjeta" style="border: var(--borde-fuerte) solid var(--color-bosque)">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; gap: 12px"
+          >
+            <div>
+              <b style="font-family: var(--fuente-titulo)">Acopio Sur</b>
+              <div style="font-size: var(--texto-xs); color: var(--color-texto-secundario)">
+                4 km · precio 14 abr
+              </div>
+            </div>
+            <div class="importe">Bs 212</div>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; gap: 12px"
+          >
+            <div>
+              <b style="font-family: var(--fuente-titulo)">Recicla Norte</b>
+              <div style="font-size: var(--texto-xs); color: var(--color-texto-secundario)">
+                9 km · precio 12 abr
+              </div>
+            </div>
+            <div class="importe">Bs 188</div>
+          </div>
+        </div>
+        <div class="aviso" style="align-self: center">
+          <svg class="icono"><use href="#sin-conexion" /></svg>Sin conexión · se enviará al volver
+        </div>
+      </div>
+      <p class="n" style="margin-top: var(--esp-2)">Cifras de ejemplo, no medidas.</p>
+
+      <h2>Íconos propios</h2>
+      <div class="g">
+        <div class="ic">
+          <svg class="icono"><use href="#camara" /></svg><span>camara</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#peso" /></svg><span>peso</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#carton" /></svg><span>carton</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#botella" /></svg><span>botella</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#lata" /></svg><span>lata</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#ia" /></svg><span>ia</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#check" /></svg><span>check</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#alerta" /></svg><span>alerta</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#sin-conexion" /></svg><span>sin-conexion</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#sincronizar" /></svg><span>sincronizar</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#qr" /></svg><span>qr</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#historial" /></svg><span>historial</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#ubicacion" /></svg><span>ubicacion</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#idioma" /></svg><span>idioma</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#hoja" /></svg><span>hoja</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#dinero" /></svg><span>dinero</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#camion" /></svg><span>camion</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#flecha" /></svg><span>flecha</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#cerrar" /></svg><span>cerrar</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#editar" /></svg><span>editar</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#mapa" /></svg><span>mapa</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#reserva" /></svg><span>reserva</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#reloj" /></svg><span>reloj</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#tienda" /></svg><span>tienda</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#admin" /></svg><span>admin</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#grafico" /></svg><span>grafico</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#filtro" /></svg><span>filtro</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#microfono" /></svg><span>microfono</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#reportar" /></svg><span>reportar</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#prueba" /></svg><span>prueba</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#caja" /></svg><span>caja</span>
+        </div>
+        <div class="ic">
+          <svg class="icono"><use href="#bolsa" /></svg><span>bolsa</span>
+        </div>
+      </div>
+
+      <h2>Estados del lote</h2>
+      <p class="n">
+        Siempre con ícono y texto. “Pendiente de validar” nunca se parece a “Reservado”.
+      </p>
+      <div class="fila" style="align-items: center">
+        <span
+          class="e"
+          style="background: var(--estado-borrador-fondo); color: var(--estado-borrador-texto)"
+          ><svg class="icono"><use href="#editar" /></svg>Borrador</span
+        ><span
+          class="e"
+          style="background: var(--estado-publicado-fondo); color: var(--estado-publicado-texto)"
+          ><svg class="icono"><use href="#check" /></svg>Publicado</span
+        ><span
+          class="e"
+          style="background: var(--estado-pendiente-fondo); color: var(--estado-pendiente-texto)"
+          ><svg class="icono"><use href="#sincronizar" /></svg>Pendiente de validar</span
+        ><span
+          class="e"
+          style="background: var(--estado-reservado-fondo); color: var(--estado-reservado-texto)"
+          ><svg class="icono"><use href="#reserva" /></svg>Reservado</span
+        ><span
+          class="e"
+          style="background: var(--estado-recogido-fondo); color: var(--estado-recogido-texto)"
+          ><svg class="icono"><use href="#camion" /></svg>Recogido</span
+        ><span
+          class="e"
+          style="background: var(--estado-recogido-fondo); color: var(--estado-recogido-texto)"
+          ><svg class="icono"><use href="#ubicacion" /></svg>Entregado</span
+        ><span
+          class="e"
+          style="background: var(--estado-recibido-fondo); color: var(--estado-recibido-texto)"
+          ><svg class="icono"><use href="#check" /></svg>Recibido</span
+        ><span
+          class="e"
+          style="background: var(--estado-rechazado-fondo); color: var(--estado-rechazado-texto)"
+          ><svg class="icono"><use href="#alerta" /></svg>Rechazado parcialmente</span
+        ><span
+          class="e"
+          style="background: var(--estado-cerrado-fondo); color: var(--estado-cerrado-texto)"
+          ><svg class="icono"><use href="#check" /></svg>Cerrado</span
+        >
+      </div>
+
+      <h2>Materiales</h2>
+      <div class="fila" style="align-items: center">
+        <span
+          class="e m"
+          style="background: var(--material-pet-fondo); color: var(--material-pet-texto)"
+          ><svg class="icono"><use href="#botella" /></svg>PET</span
+        ><span
+          class="e m"
+          style="background: var(--material-carton-fondo); color: var(--material-carton-texto)"
+          ><svg class="icono"><use href="#carton" /></svg>Cartón</span
+        ><span
+          class="e m"
+          style="background: var(--material-mezclado-fondo); color: var(--material-mezclado-texto)"
+          ><svg class="icono"><use href="#hoja" /></svg>Mezclado</span
+        ><span
+          class="e m"
+          style="
+            background: var(--material-contaminado-fondo);
+            color: var(--material-contaminado-texto);
+          "
+          ><svg class="icono"><use href="#alerta" /></svg>Contaminado</span
+        ><span
+          class="e m des"
+          style="
+            background: var(--material-desconocido-fondo);
+            color: var(--material-desconocido-texto);
+          "
+          ><svg class="icono"><use href="#ia" /></svg>No identificado</span
+        >
+      </div>
+
+      <h2>Estimado, confirmado, desactualizado y datos de prueba</h2>
+      <div class="fila" style="align-items: center; gap: var(--esp-5)">
+        <div>
+          <span
+            class="e"
+            style="background: var(--color-estimado-fondo); color: var(--color-estimado-texto)"
+            >Estimado</span
+          ><br /><span class="estimado importe l" style="margin-top: 6px">~ Bs 256</span>
+        </div>
+        <div>
+          <span
+            class="e"
+            style="background: var(--color-confirmado-fondo); color: var(--color-confirmado-texto)"
+            ><svg class="icono"><use href="#peso" /></svg>Confirmado</span
+          ><br /><span class="confirmado importe l" style="margin-top: 6px">Bs 243,20</span>
+        </div>
+        <div>
+          <span
+            style="
+              color: var(--color-desactualizado);
+              font-weight: var(--peso-fuerte);
+              display: inline-flex;
+              gap: 6px;
+              align-items: center;
+            "
+            ><svg class="icono" style="stroke: currentColor"><use href="#reloj" /></svg>Actualizado
+            hace 21 días</span
+          >
+          <div class="importe l">Bs 3,10 /kg</div>
+        </div>
+        <div style="min-width: 240px"><div class="prueba">Datos de prueba</div></div>
+      </div>
+
+      <h2>Mapa con ubicación aproximada y reserva</h2>
+      <div class="fila" style="align-items: stretch">
+        <div style="flex: 1 1 360px">
+          <div class="mapa" role="img" aria-label="Mapa de ejemplo con áreas aproximadas">
+            <div class="calle" style="left: 0; right: 0; top: 95px; height: 14px"></div>
+            <div class="calle" style="top: 0; bottom: 0; left: 130px; width: 14px"></div>
+            <div class="calle" style="top: 0; bottom: 0; left: 300px; width: 10px"></div>
+            <div class="calle" style="left: 0; right: 0; top: 185px; height: 10px"></div>
+            <div class="parque" style="left: 150px; top: 112px; width: 140px; height: 62px"></div>
+            <div class="agua" style="right: -30px; top: -20px; width: 150px; height: 80px"></div>
+            <div class="area" style="left: 30px; top: 20px; width: 80px; height: 80px">
+              <svg class="icono"><use href="#botella" /></svg>
+            </div>
+            <div class="area sel" style="left: 190px; top: 30px; width: 90px; height: 90px">
+              <svg class="icono"><use href="#carton" /></svg>
+            </div>
+            <div class="area" style="left: 320px; top: 130px; width: 70px; height: 70px">
+              <svg class="icono"><use href="#carton" /></svg>
+            </div>
+          </div>
+          <p class="n" style="margin-top: 6px">
+            El lote es un área, no un punto: la ubicación exacta solo se muestra con la reserva
+            confirmada.
+          </p>
+        </div>
+        <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: var(--esp-3)">
+          <div class="tarjeta">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; gap: 8px"
+            >
+              <b style="font-family: var(--fuente-titulo)">Cartón · 4 cajas</b
+              ><span
+                class="e"
+                style="
+                  background: var(--estado-publicado-fondo);
+                  color: var(--estado-publicado-texto);
+                "
+                ><svg class="icono"><use href="#check" /></svg>Publicado</span
+              >
+            </div>
+            <div class="n">a unos 600 m · ubicación aproximada</div>
+          </div>
+          <div class="cuenta">
+            <svg class="icono" style="stroke: currentColor"><use href="#reloj" /></svg>Reservado por
+            29 min
+          </div>
+          <button class="btn p" type="button">
+            <svg class="icono"><use href="#reserva" /></svg>Reservar este lote
+          </button>
+        </div>
+      </div>
+
+      <h2>Dashboard: series que no se mezclan</h2>
+      <div class="caja" style="text-align: left">
+        <div class="barras">
+          <div class="barra-g">
+            <span>120</span><i style="height: 100%; background: var(--grafico-publicados)"></i>
+          </div>
+          <div class="barra-g">
+            <span>84</span><i style="height: 70%; background: var(--grafico-recogidos)"></i>
+          </div>
+          <div class="barra-g">
+            <span style="font-size: var(--texto-lg); color: var(--color-bosque)">71</span
+            ><i style="height: 59%; background: var(--grafico-aceptados)"></i>
+          </div>
+          <div class="barra-g">
+            <span>9</span><i style="height: 7.5%; background: var(--grafico-rechazados)"></i>
+          </div>
+        </div>
+        <div class="leyenda">
+          <span style="--c: var(--grafico-publicados)">Publicados (kg)</span
+          ><span style="--c: var(--grafico-recogidos)">Recogidos</span
+          ><span style="--c: var(--grafico-aceptados)"
+            ><b>Aceptados por centros (indicador principal)</b></span
+          ><span style="--c: var(--grafico-rechazados)">Rechazados</span>
+        </div>
+        <p class="n" style="margin-top: 6px">Cifras de ejemplo, no medidas.</p>
+      </div>
+
+      <h2>Radios y sombras</h2>
+      <div class="esqs">
+        <div>
+          <div class="esq" style="border-radius: var(--radio-sm)"></div>
+          <span>--radio-sm</span>
+        </div>
+        <div>
+          <div
+            class="esq"
+            style="border-radius: var(--radio-md); box-shadow: var(--sombra-tarjeta)"
+          ></div>
+          <span>--radio-md + tarjeta</span>
+        </div>
+        <div>
+          <div
+            class="esq"
+            style="border-radius: var(--radio-lg); box-shadow: var(--sombra-flotante)"
+          ></div>
+          <span>--radio-lg + flotante</span>
+        </div>
+        <div>
+          <div class="esq" style="border-radius: var(--radio-pildora); height: 40px"></div>
+          <span>--radio-pildora</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

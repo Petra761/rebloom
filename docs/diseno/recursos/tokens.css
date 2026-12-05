@@ -1,0 +1,194 @@
+/*
+ * ReBloom · design tokens · dirección "Campo vivo" (aprobada 05-12-2026)
+ * Solo modo claro. Ningún componente usa valores sueltos: todo sale de aquí.
+ * Destino al integrar en el frontend: frontend/src/shared/styles/tokens.css
+ */
+:root {
+  /* ---- Color: marca ---- */
+  --color-bosque: #05583a;
+  --color-hoja: #4a9a2e; /* solo gráfico, nunca texto sobre blanco (3,53) */
+  --color-lima: #8cc026;
+  --color-naranja: #f57407;
+  --color-ambar: #ffb116;
+  --color-naranja-oscuro: #b84a00;
+
+  /* ---- Color: semántica ---- */
+  --color-fondo: #f6fbef;
+  --color-superficie: #ffffff;
+  --color-borde: #d9e7c6;
+  --color-tinta: #14281f; /* texto principal */
+  --color-tinta-sobre-acento: #1b1b14; /* texto sobre naranja y lima */
+  --color-texto-secundario: #4b5a52;
+  --color-titulo: var(--color-bosque);
+  --color-importe: var(--color-bosque);
+
+  --color-accion: var(--color-naranja); /* botón principal */
+  --color-accion-sombra: var(--color-naranja-oscuro);
+  --color-ia: var(--color-lima); /* sugerencia de la IA */
+  --color-exito: var(--color-lima);
+  --color-exito-fondo: #eaf5d3;
+  --color-alerta: var(--color-naranja-oscuro);
+  --color-alerta-fondo: #fff1e0;
+  --color-error: #a32a14;
+  --color-error-fondo: #fde8e3;
+  --color-foco: var(--color-ambar);
+  --color-sin-conexion-fondo: var(--color-tinta);
+  --color-sin-conexion-texto: #ffffff;
+
+  /* ---- Tipografía ---- */
+  --fuente-titulo: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  --fuente-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-cifras: var(
+    --fuente-titulo
+  ); /* usar con font-variant-numeric: tabular-nums para alinear importes */
+
+  --texto-xs: 0.8125rem; /* 13 */
+  --texto-sm: 0.9375rem; /* 15 */
+  --texto-base: 1.0625rem; /* 17 */
+  --texto-lg: 1.25rem; /* 20 */
+  --texto-xl: 1.5rem; /* 24 */
+  --texto-2xl: 2rem; /* 32 */
+  --texto-3xl: 2.5rem; /* 40 */
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-fuerte: 700;
+  --peso-titulo: 800;
+  --interlineado-texto: 1.5;
+  --interlineado-titulo: 1.15;
+
+  /* ---- Espaciado (base 4 px) ---- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+
+  /* ---- Forma ---- */
+  --radio-sm: 10px;
+  --radio-md: 20px; /* tarjetas, botones */
+  --radio-lg: 28px;
+  --radio-pildora: 999px;
+  --borde-fino: 1px;
+  --borde-fuerte: 3px;
+  --trazo-icono: 2.5px;
+
+  /* ---- Sombras ("apoyadas" abajo) ---- */
+  --sombra-tarjeta: 0 2px 0 var(--color-borde), 0 6px 14px rgba(5, 88, 58, 0.08);
+  --sombra-boton: 0 4px 0 var(--color-accion-sombra);
+  --sombra-boton-presionado: 0 1px 0 var(--color-accion-sombra);
+  --sombra-flotante: 0 10px 28px rgba(5, 88, 58, 0.18);
+
+  /* ---- Tamaños táctiles ---- */
+  --tactil-min: 52px;
+  --icono-sm: 20px;
+  --icono-md: 24px;
+  --icono-lg: 32px;
+  --ancho-contenido: 480px; /* columna móvil */
+  --ancho-escritorio: 1120px;
+
+  /* ---- Movimiento ---- */
+  --duracion-rapida: 120ms;
+  --duracion-normal: 220ms;
+  --duracion-lenta: 400ms;
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---- Capas ---- */
+  --capa-barra: 10;
+  --capa-aviso: 20;
+  --capa-modal: 30;
+
+  /* ============ Ampliación (idea definida 05-12-2026) ============ */
+
+  /* ---- Estado del lote: chip = fondo + texto + ícono + etiqueta (nunca solo color) ---- */
+  --estado-borrador-fondo: #eef0ec;
+  --estado-borrador-texto: #4b5a52;
+  --estado-publicado-fondo: #eaf5d3;
+  --estado-publicado-texto: #05583a;
+  --estado-pendiente-fondo: #fff1e0; /* reserva pendiente, sin validar por el servidor */
+  --estado-pendiente-texto: #b84a00;
+  --estado-reservado-fondo: #05583a;
+  --estado-reservado-texto: #ffffff;
+  --estado-recogido-fondo: #dcefe4; /* recogido y entregado */
+  --estado-recogido-texto: #05583a;
+  --estado-recibido-fondo: #8cc026;
+  --estado-recibido-texto: #1b1b14;
+  --estado-rechazado-fondo: #fde8e3; /* rechazado parcialmente */
+  --estado-rechazado-texto: #a32a14;
+  --estado-cerrado-fondo: #e4e8e1;
+  --estado-cerrado-texto: #4b5a52;
+
+  /* ---- Material (siempre con ícono y nombre) ---- */
+  --material-pet-fondo: #e3f1f7;
+  --material-pet-texto: #0b5c7a;
+  --material-carton-fondo: #f4e6d0;
+  --material-carton-texto: #7a4a12;
+  --material-mezclado-fondo: #e6eae4;
+  --material-mezclado-texto: #4b5a52;
+  --material-contaminado-fondo: #fff1e0;
+  --material-contaminado-texto: #b84a00;
+  --material-desconocido-fondo: #ffffff; /* con borde punteado */
+  --material-desconocido-texto: #4b5a52;
+
+  /* ---- Estimado, confirmado y datos de prueba ---- */
+  --color-estimado-fondo: #ffe9cc; /* chip "Estimado"; el valor lleva borde punteado */
+  --color-estimado-texto: #14281f;
+  --color-confirmado-fondo: var(--color-exito-fondo);
+  --color-confirmado-texto: var(--color-bosque);
+  --color-prueba-fondo: #ffb116; /* banda y chip "Datos de prueba" */
+  --color-prueba-texto: #14281f;
+  --color-desactualizado: var(
+    --color-naranja-oscuro
+  ); /* precio viejo: fecha en este color + ícono reloj */
+
+  /* ---- Mapa (la ubicación aproximada es un área, no un pin exacto) ---- */
+  --mapa-tierra: #eaf0e0;
+  --mapa-calle: #ffffff;
+  --mapa-parque: #d4e8b8;
+  --mapa-agua: #cfe6f0;
+  --mapa-area-relleno: rgba(245, 116, 7, 0.22);
+  --mapa-area-borde: #b84a00;
+  --mapa-area-seleccionada: rgba(5, 88, 58, 0.22);
+  --mapa-texto: #4b5a52;
+
+  /* ---- Gráficos del dashboard (no texto: >= 3:1 sobre blanco) ---- */
+  --grafico-publicados: #6b9a82; /* 3,20 */
+  --grafico-recogidos: #4a9a2e; /* 3,53 */
+  --grafico-aceptados: #05583a; /* 8,52 */
+  --grafico-rechazados: #b84a00; /* 5,23 */
+  --grafico-cuadricula: #d9e7c6;
+  --grafico-eje: #4b5a52;
+
+  /* ---- Expiración de reserva ---- */
+  --reserva-cuenta-fondo: #fff1e0;
+  --reserva-cuenta-texto: #b84a00;
+
+  /* ============ Alias: nombres de los tokens provisionales del frontend actual ============
+     Permiten que frontend/src/features/camara siga funcionando al reemplazar
+     shared/styles/tokens.css. Retirar cuando el frontend use los nombres nuevos. */
+  --color-texto: var(--color-tinta);
+  --color-texto-suave: var(--color-texto-secundario);
+  --color-accion-texto: var(--color-tinta-sobre-acento);
+  --color-ok: var(--color-bosque);
+  --color-aviso: var(--color-naranja-oscuro);
+  --fuente-base: var(--fuente-texto);
+  --texto-pequeno: var(--texto-sm);
+  --texto-titulo: var(--texto-xl);
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 1rem;
+  --espacio-4: 1.5rem;
+  --radio: var(--radio-md);
+  --ancho-max: 40rem;
+  --alto-tactil: var(--tactil-min);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion-rapida: 0ms;
+    --duracion-normal: 0ms;
+    --duracion-lenta: 0ms;
+  }
+}

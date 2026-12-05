@@ -1,0 +1,2167 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ReBloom · Etapa 3 · Prototipos</title>
+    <link rel="icon" href="../recursos/pwa/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../recursos/tokens.css" />
+    <link rel="stylesheet" href="prototipos.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <!-- Íconos propios de ReBloom. Cuadrícula 24x24, trazo 2.5, puntas y uniones redondeadas, color con currentColor. Uso: <svg class="icono"><use href="iconos.svg#camara"/></svg> -->
+      <symbol id="camara" viewBox="0 0 24 24">
+        <path
+          d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"
+        />
+        <circle cx="12" cy="13.5" r="3.5" />
+      </symbol>
+      <symbol id="peso" viewBox="0 0 24 24">
+        <path d="M5 20h14M12 4v16M6 8h12" />
+        <path d="M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z" />
+      </symbol>
+      <symbol id="carton" viewBox="0 0 24 24">
+        <path d="M3 8l9-4 9 4v9l-9 4-9-4z" />
+        <path d="M3 8l9 4 9-4M12 12v9M7.5 6l9 4" />
+      </symbol>
+      <symbol id="botella" viewBox="0 0 24 24">
+        <path d="M10 3h4v3l2 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z" />
+        <path d="M8 13h8" />
+      </symbol>
+      <symbol id="lata" viewBox="0 0 24 24">
+        <path d="M7 5h10M7 19h10M7 5v14M17 5v14" />
+        <path d="M7 5c0-1 2-1.5 5-1.5s5 .5 5 1.5M7 19c0 1 2 1.5 5 1.5s5-.5 5-1.5M10 10l4 4" />
+      </symbol>
+      <symbol id="ia" viewBox="0 0 24 24">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+        <path d="M19 16v4M17 18h4" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l3 3 5-6" />
+      </symbol>
+      <symbol id="alerta" viewBox="0 0 24 24">
+        <path d="M12 4l9 16H3z" />
+        <path d="M12 10v4M12 17.5v.01" />
+      </symbol>
+      <symbol id="sin-conexion" viewBox="0 0 24 24">
+        <path d="M3 3l18 18" />
+        <path
+          d="M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.4M19 12.5a10 10 0 0 0-5.5-3.2M2 9a15 15 0 0 1 4.5-3M22 9a15 15 0 0 0-8-3.8M12 20v.01"
+        />
+      </symbol>
+      <symbol id="sincronizar" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14-4L4 9M4 13a8 8 0 0 0 14 4l2-2" />
+        <path d="M4 4v5h5M20 20v-5h-5" />
+      </symbol>
+      <symbol id="qr" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4" />
+      </symbol>
+      <symbol id="historial" viewBox="0 0 24 24">
+        <path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5" />
+        <path d="M4 4v4.5h4.5M12 8v4l3 2" />
+      </symbol>
+      <symbol id="ubicacion" viewBox="0 0 24 24">
+        <path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </symbol>
+      <symbol id="idioma" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+      </symbol>
+      <symbol id="hoja" viewBox="0 0 24 24">
+        <path d="M5 19c0-8 4-14 15-14 0 10-5 15-12 15" />
+        <path d="M5 19c3-5 6-8 10-10" />
+      </symbol>
+      <symbol id="dinero" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M6.5 12v.01M17.5 12v.01" />
+      </symbol>
+      <symbol id="camion" viewBox="0 0 24 24">
+        <path d="M3 6h11v10H3zM14 10h4l3 3v3h-7" />
+        <circle cx="7.5" cy="17.5" r="1.8" />
+        <circle cx="17" cy="17.5" r="1.8" />
+      </symbol>
+      <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="editar" viewBox="0 0 24 24">
+        <path d="M4 20l1-4L16 5l3 3L8 19z" />
+        <path d="M14 7l3 3" />
+      </symbol>
+    </svg>
+
+    <div class="galeria">
+      <div class="barra-rev" role="toolbar">
+        <b>ReBloom · Prototipos</b
+        ><button type="button" data-idioma>
+          <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg>
+          <span lang="es">Ver en English</span><span lang="en">Ver en español</span></button
+        ><span style="font-size: var(--texto-sm)"
+          ><span lang="es">El cambio de idioma afecta a todas las pantallas.</span
+          ><span lang="en">The language switch affects every screen.</span></span
+        >
+      </div>
+      <h1>
+        <span lang="es">Etapa 3 · Prototipos del flujo principal</span
+        ><span lang="en">Stage 3 · Main flow prototypes</span>
+      </h1>
+      <p class="nota">
+        <span lang="es"
+          >HTML estático con los tokens de la etapa 2. Móvil primero y dos pantallas de escritorio.
+          Fotos, QR, nombres y cifras (Bs 212, 80 kg, 90 %) son ejemplos, no datos medidos. Los
+          radios y las opciones se pueden tocar.</span
+        ><span lang="en"
+          >Static HTML using the stage 2 tokens. Mobile first plus two desktop screens. Photos, QR
+          codes, names and figures (Bs 212, 80 kg, 90%) are examples, not measured data. Radios and
+          options are clickable.</span
+        >
+      </p>
+
+      <h2><span lang="es">Reciclador · flujo</span><span lang="en">Recycler · flow</span></h2>
+      <p class="nota">
+        <span lang="es">Entrada, foto, confirmación, ofertas, código e historial.</span
+        ><span lang="en">Entry, photo, confirmation, offers, code and history.</span>
+      </p>
+      <div class="fila-tel">
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="espacio"></div>
+              <div style="text-align: center">
+                <img
+                  src="../recursos/logo/rebloom-completo.svg"
+                  alt="ReBloom"
+                  style="width: 240px; max-width: 100%"
+                />
+              </div>
+              <h1 class="h1" style="text-align: center">
+                <span lang="es">Vende tu material al mejor centro</span
+                ><span lang="en">Sell your material to the best center</span>
+              </h1>
+              <p class="sec" style="text-align: center">
+                <span lang="es">Foto, precio claro y un código para entregar.</span
+                ><span lang="en">A photo, a clear price and a code to hand over.</span>
+              </p>
+              <div class="espacio"></div>
+              <a class="btn p bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#hoja" /></svg
+                ><span lang="es">Soy reciclador</span><span lang="en">I'm a recycler</span></a
+              >
+              <a class="btn s bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#camion" /></svg
+                ><span lang="es">Soy centro de acopio</span
+                ><span lang="en">I run a collection center</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">1 · Entrada y rol</span><span lang="en">1 · Entry and role</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1"><span lang="es">Hola, Rosa</span><span lang="en">Hi, Rosa</span></h1>
+              <div
+                class="tarjeta"
+                style="align-items: center; text-align: center; padding: var(--esp-5)"
+              >
+                <div class="vacio" style="padding: 0">
+                  <div class="icono-gr">
+                    <svg class="icono" aria-hidden="true"><use href="#camara" /></svg>
+                  </div>
+                </div>
+                <div class="h2">
+                  <span lang="es">Toma una foto de tu lote</span
+                  ><span lang="en">Snap a photo of your batch</span>
+                </div>
+                <p class="sec">
+                  <span lang="es">La IA te sugiere el material y la calidad. Tú confirmas.</span
+                  ><span lang="en">The AI suggests material and quality. You confirm.</span>
+                </p>
+                <a class="btn p bloque" href="#"
+                  ><svg class="icono" aria-hidden="true"><use href="#camara" /></svg
+                  ><span lang="es">Tomar foto</span><span lang="en">Take photo</span></a
+                >
+                <a class="btn t" href="#"
+                  ><span lang="es">Llenar a mano, sin foto</span
+                  ><span lang="en">Fill in by hand, no photo</span></a
+                >
+              </div>
+              <div class="tarjeta">
+                <div class="xs">
+                  <span lang="es">Tu última venta</span><span lang="en">Your last sale</span>
+                </div>
+                <div class="fila">
+                  <div>
+                    <div class="h2">
+                      <span lang="es">Cartón · 76 kg</span><span lang="en">Cardboard · 76 kg</span>
+                    </div>
+                    <div class="xs">
+                      RB-4K7Q · <span lang="es">hace 2 días</span><span lang="en">2 days ago</span>
+                    </div>
+                  </div>
+                  <div class="importe l">Bs 201</div>
+                </div>
+              </div>
+              <div class="espacio"></div>
+              <nav class="nav" aria-label="Principal">
+                <a href="#" aria-current="page"
+                  ><svg class="icono" aria-hidden="true"><use href="#camara" /></svg
+                  ><span lang="es">Registrar</span><span lang="en">Register</span></a
+                ><a href="#"
+                  ><svg class="icono" aria-hidden="true"><use href="#historial" /></svg
+                  ><span lang="es">Mis ventas</span><span lang="en">My sales</span></a
+                >
+              </nav>
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">2 · Inicio del reciclador</span><span lang="en">2 · Recycler home</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">Confirma tu lote</span><span lang="en">Confirm your batch</span>
+              </h1>
+              <div class="foto sm" role="img" aria-label="Foto de ejemplo del lote">
+                <span class="chip ia"
+                  ><svg class="icono" aria-hidden="true"><use href="#ia" /></svg
+                  ><span lang="es">IA · 90 %</span><span lang="en">AI · 90%</span></span
+                >
+              </div>
+              <fieldset class="grupo">
+                <legend><span lang="es">Material</span><span lang="en">Material</span></legend>
+                <div class="opciones">
+                  <label class="op"
+                    ><input type="radio" name="mat" value="carton" checked /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#carton" /></svg
+                      ><span lang="es">Cartón</span><span lang="en">Cardboard</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="mat" value="pet" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#botella" /></svg
+                      ><span lang="es">PET</span><span lang="en">PET</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="mat" value="alu" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#lata" /></svg
+                      ><span lang="es">Aluminio</span><span lang="en">Aluminum</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="mat" value="rech" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#alerta" /></svg
+                      ><span lang="es">Rechazo</span><span lang="en">Reject</span></span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="grupo">
+                <legend><span lang="es">Calidad</span><span lang="en">Quality</span></legend>
+                <div class="opciones tres">
+                  <label class="op"
+                    ><input type="radio" name="cal" value="apto" checked /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                      ><span lang="es">Apto</span><span lang="en">Clean</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="cal" value="cont" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#alerta" /></svg
+                      ><span lang="es">Contaminado</span><span lang="en">Dirty</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="cal" value="mez" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#hoja" /></svg
+                      ><span lang="es">Mezclado</span><span lang="en">Mixed</span></span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <div class="campo">
+                <label for="peso"
+                  ><span lang="es">Peso aproximado (kg)</span
+                  ><span lang="en">Approximate weight (kg)</span></label
+                >
+                <div class="paso">
+                  <button class="btn s" type="button" aria-label="-">
+                    <svg class="icono" aria-hidden="true"><use href="#cerrar" /></svg></button
+                  ><input class="entrada" id="peso" inputmode="decimal" value="80" /><button
+                    class="btn s"
+                    type="button"
+                    aria-label="+"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <a class="btn p bloque" href="#"
+                ><span lang="es">Ver ofertas</span><span lang="en">See offers</span
+                ><svg class="icono" aria-hidden="true"><use href="#flecha" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">4 · Confirmar lote (con sugerencia de IA)</span
+            ><span lang="en">4 · Confirm batch (AI suggestion)</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h1 class="h1">
+                  <span lang="es">Mejores ofertas</span><span lang="en">Best offers</span>
+                </h1>
+                <p class="sec">
+                  <span lang="es">80 kg · Cartón · Apto</span
+                  ><span lang="en">80 kg · Cardboard · Clean</span>
+                </p>
+              </div>
+              <div class="tarjeta mejor">
+                <div class="fila top">
+                  <div>
+                    <div class="h2">Acopio Sur</div>
+                    <div class="xs">
+                      <svg class="icono" aria-hidden="true"><use href="#ubicacion" /></svg> 4 km ·
+                      <span lang="es">precio del</span><span lang="en">price of</span> 14 abr
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="xs">
+                      <span lang="es">Neto estimado</span><span lang="en">Estimated net</span>
+                    </div>
+                    <div class="importe l">Bs 212</div>
+                  </div>
+                </div>
+                <span class="chip mejor"
+                  ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                  ><span lang="es">Mejor neto</span><span lang="en">Best net</span></span
+                >
+              </div>
+              <div class="tarjeta">
+                <div class="fila top">
+                  <div>
+                    <div class="h2">Recicla Norte</div>
+                    <div class="xs">
+                      <svg class="icono" aria-hidden="true"><use href="#ubicacion" /></svg> 9 km ·
+                      <span lang="es">precio del</span><span lang="en">price of</span> 12 abr
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="xs">
+                      <span lang="es">Neto estimado</span><span lang="en">Estimated net</span>
+                    </div>
+                    <div class="importe l">Bs 188</div>
+                  </div>
+                </div>
+              </div>
+              <div class="aviso al">
+                <svg class="icono" aria-hidden="true"><use href="#alerta" /></svg>
+                <div>
+                  <span lang="es">Es un estimado. El centro confirma el valor final al pesar.</span
+                  ><span lang="en"
+                    >This is an estimate. The center confirms the final value when weighing.</span
+                  >
+                </div>
+              </div>
+              <div class="espacio"></div>
+              <a class="btn p bloque" href="#"
+                ><span lang="es">Elegir Acopio Sur</span><span lang="en">Choose Acopio Sur</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">6 · Comparador de ofertas</span
+            ><span lang="en">6 · Offer comparison</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div style="text-align: center">
+                <span class="chip ok"
+                  ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                  ><span lang="es">Guardado en tu celular</span
+                  ><span lang="en">Saved on your phone</span></span
+                >
+              </div>
+              <h1 class="h1" style="text-align: center">
+                <span lang="es">Muestra este código en Acopio Sur</span
+                ><span lang="en">Show this code at Acopio Sur</span>
+              </h1>
+              <div class="tarjeta" style="align-items: center">
+                <svg class="qr" viewBox="-1 -1 27 27" role="img" aria-label="QR RB-4K7Q (maqueta)">
+                  <rect x="-1" y="-1" width="27" height="27" fill="#fff" />
+                  <rect x="8" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="5" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="5" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="5" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="7" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="7" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="7" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="1" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="1" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="0" width="7" height="7" fill="#14281f" />
+                  <rect x="1" y="1" width="5" height="5" fill="#fff" />
+                  <rect x="2" y="2" width="3" height="3" fill="#14281f" />
+                  <rect x="18" y="0" width="7" height="7" fill="#14281f" />
+                  <rect x="19" y="1" width="5" height="5" fill="#fff" />
+                  <rect x="20" y="2" width="3" height="3" fill="#14281f" />
+                  <rect x="0" y="18" width="7" height="7" fill="#14281f" />
+                  <rect x="1" y="19" width="5" height="5" fill="#fff" />
+                  <rect x="2" y="20" width="3" height="3" fill="#14281f" />
+                </svg>
+                <div class="codigo-grande">RB-4K7Q</div>
+                <div class="xs">
+                  <span lang="es">Maqueta: este QR no se puede escanear</span
+                  ><span lang="en">Mockup: this QR is not scannable</span>
+                </div>
+              </div>
+              <div class="fila">
+                <span class="sec"
+                  ><span lang="es">Neto estimado</span><span lang="en">Estimated net</span></span
+                ><span class="importe l">Bs 212</span>
+              </div>
+              <div class="espacio"></div>
+              <a class="btn s bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#historial" /></svg
+                ><span lang="es">Ver mis ventas</span><span lang="en">See my sales</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">9 · Código y QR</span><span lang="en">9 · Code and QR</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1"><span lang="es">Mis ventas</span><span lang="en">My sales</span></h1>
+              <div class="tarjeta">
+                <div class="fila top">
+                  <div>
+                    <div class="h2">
+                      <span lang="es">Cartón</span><span lang="en">Cardboard</span> · Acopio Sur
+                    </div>
+                    <div class="xs">RB-4K7Q</div>
+                  </div>
+                  <span class="chip ok"
+                    ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                    ><span lang="es">Confirmado</span><span lang="en">Confirmed</span></span
+                  >
+                </div>
+                <table class="desglose" aria-label="Estimado frente a real">
+                  <tr>
+                    <td>
+                      <span lang="es">Estimado · 80 kg</span
+                      ><span lang="en">Estimated · 80 kg</span>
+                    </td>
+                    <td>Bs 212</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span lang="es">Confirmado · 76 kg</span
+                      ><span lang="en">Confirmed · 76 kg</span>
+                    </td>
+                    <td>Bs 201</td>
+                  </tr>
+                  <tr class="menos">
+                    <td><span lang="es">Diferencia</span><span lang="en">Difference</span></td>
+                    <td>− Bs 11</td>
+                  </tr>
+                </table>
+              </div>
+              <div class="tarjeta">
+                <div class="fila top">
+                  <div>
+                    <div class="h2">PET · Recicla Norte</div>
+                    <div class="xs">RB-9M2D</div>
+                  </div>
+                  <span class="chip al"
+                    ><svg class="icono" aria-hidden="true"><use href="#sincronizar" /></svg
+                    ><span lang="es">Esperando al centro</span
+                    ><span lang="en">Waiting for the center</span></span
+                  >
+                </div>
+                <div class="fila">
+                  <span class="sec"
+                    ><span lang="es">Estimado · 35 kg</span
+                    ><span lang="en">Estimated · 35 kg</span></span
+                  ><span class="importe l">Bs 96</span>
+                </div>
+              </div>
+              <div class="espacio"></div>
+              <nav class="nav" aria-label="Principal">
+                <a href="#"
+                  ><svg class="icono" aria-hidden="true"><use href="#camara" /></svg
+                  ><span lang="es">Registrar</span><span lang="en">Register</span></a
+                ><a href="#" aria-current="page"
+                  ><svg class="icono" aria-hidden="true"><use href="#historial" /></svg
+                  ><span lang="es">Mis ventas</span><span lang="en">My sales</span></a
+                >
+              </nav>
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">11 · Historial: estimado frente a real</span
+            ><span lang="en">11 · History: estimated vs real</span>
+          </div>
+        </div>
+      </div>
+
+      <h2><span lang="es">Reciclador · estados</span><span lang="en">Recycler · states</span></h2>
+      <p class="nota">
+        <span lang="es"
+          >Carga, error de la IA (cae al formulario sin IA), vacíos y sin conexión.</span
+        ><span lang="en"
+          >Loading, AI error (falls back to the no-AI form), empty states and offline.</span
+        >
+      </p>
+      <div class="fila-tel">
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">Analizando tu foto…</span
+                ><span lang="en">Analyzing your photo…</span>
+              </h1>
+              <div class="foto" role="img" aria-label="Foto de ejemplo del lote">
+                <span class="escaneo"></span>
+              </div>
+              <div class="tarjeta" aria-busy="true">
+                <div class="esq l1"></div>
+                <div class="esq l2"></div>
+                <div class="esq l3"></div>
+              </div>
+              <p class="sec" role="status">
+                <span lang="es">Casi listo. Si tarda mucho puedes llenarlo a mano.</span
+                ><span lang="en"
+                  >Almost there. If it takes too long you can fill it in by hand.</span
+                >
+              </p>
+              <div class="espacio"></div>
+              <a class="btn s bloque" href="#"
+                ><span lang="es">Llenar a mano</span><span lang="en">Fill in by hand</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">3 · Estado: cargando</span><span lang="en">3 · State: loading</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">No pudimos reconocer tu lote</span
+                ><span lang="en">We couldn't recognize your batch</span>
+              </h1>
+              <div class="aviso er" role="alert">
+                <svg class="icono" aria-hidden="true"><use href="#alerta" /></svg>
+                <div>
+                  <span lang="es">La foto salió oscura o borrosa. No pasa nada.</span
+                  ><span lang="en">The photo is dark or blurry. No problem.</span>
+                </div>
+              </div>
+              <div class="foto sm" role="img" aria-label="Foto de ejemplo del lote"></div>
+              <p>
+                <span lang="es"
+                  >Puedes tomar otra foto o llenar material y calidad tú mismo, con una guía.</span
+                ><span lang="en"
+                  >You can take another photo or fill in material and quality yourself, with a
+                  guide.</span
+                >
+              </p>
+              <div class="espacio"></div>
+              <a class="btn p bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#editar" /></svg
+                ><span lang="es">Llenar a mano</span><span lang="en">Fill in by hand</span></a
+              >
+              <a class="btn s bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#camara" /></svg
+                ><span lang="es">Tomar otra foto</span><span lang="en">Take another photo</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">5 · Estado: error de IA (cae al formulario)</span
+            ><span lang="en">5 · State: AI error (falls back to form)</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h1 class="h1">
+                  <span lang="es">Buscando ofertas…</span><span lang="en">Looking for offers…</span>
+                </h1>
+                <p class="sec">
+                  <span lang="es">80 kg · Cartón · Apto</span
+                  ><span lang="en">80 kg · Cardboard · Clean</span>
+                </p>
+              </div>
+              <div class="tarjeta" aria-busy="true">
+                <div class="esq l1"></div>
+                <div class="esq l2"></div>
+                <div class="esq l3"></div>
+              </div>
+              <div class="tarjeta">
+                <div class="esq l1"></div>
+                <div class="esq l2"></div>
+                <div class="esq l3"></div>
+              </div>
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">7 · Estado: cargando ofertas</span
+            ><span lang="en">7 · State: loading offers</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h1 class="h1"><span lang="es">Ofertas</span><span lang="en">Offers</span></h1>
+                <p class="sec">
+                  <span lang="es">80 kg · Aluminio · Contaminado</span
+                  ><span lang="en">80 kg · Aluminum · Dirty</span>
+                </p>
+              </div>
+              <div class="vacio">
+                <div class="icono-gr">
+                  <svg class="icono" aria-hidden="true"><use href="#hoja" /></svg>
+                </div>
+                <div class="h2">
+                  <span lang="es">Ningún centro lo acepta así</span
+                  ><span lang="en">No center accepts it like this</span>
+                </div>
+                <p class="sec">
+                  <span lang="es">Si lo limpias o lo separas, más centros te comprarán.</span
+                  ><span lang="en">If you clean or sort it, more centers will buy it.</span>
+                </p>
+              </div>
+              <div class="espacio"></div>
+              <a class="btn p bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#editar" /></svg
+                ><span lang="es">Cambiar la calidad</span
+                ><span lang="en">Change the quality</span></a
+              >
+              <a class="btn s bloque" href="#"
+                ><span lang="es">Guardar para después</span><span lang="en">Save for later</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">8 · Estado: sin ofertas</span
+            ><span lang="en">8 · State: no offers</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="aviso red" role="status">
+                <svg class="icono" aria-hidden="true"><use href="#sin-conexion" /></svg>
+                <div>
+                  <span lang="es">Sin conexión. Todo se guarda en tu celular.</span
+                  ><span lang="en">No connection. Everything is saved on your phone.</span>
+                </div>
+              </div>
+              <h1 class="h1" style="text-align: center">
+                <span lang="es">Tu código funciona sin internet</span
+                ><span lang="en">Your code works offline</span>
+              </h1>
+              <div class="tarjeta" style="align-items: center">
+                <svg class="qr" viewBox="-1 -1 27 27" role="img" aria-label="QR RB-4K7Q (maqueta)">
+                  <rect x="-1" y="-1" width="27" height="27" fill="#fff" />
+                  <rect x="8" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="0" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="1" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="2" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="3" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="4" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="5" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="5" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="5" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="6" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="7" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="7" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="7" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="8" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="9" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="10" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="1" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="11" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="12" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="13" width="1" height="1" fill="#14281f" />
+                  <rect x="2" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="4" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="5" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="14" width="1" height="1" fill="#14281f" />
+                  <rect x="1" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="6" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="7" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="15" width="1" height="1" fill="#14281f" />
+                  <rect x="3" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="16" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="17" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="18" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="19" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="20" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="21" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="22" width="1" height="1" fill="#14281f" />
+                  <rect x="8" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="9" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="11" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="17" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="19" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="23" width="1" height="1" fill="#14281f" />
+                  <rect x="10" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="12" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="13" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="14" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="15" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="16" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="18" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="20" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="21" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="22" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="23" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="24" y="24" width="1" height="1" fill="#14281f" />
+                  <rect x="0" y="0" width="7" height="7" fill="#14281f" />
+                  <rect x="1" y="1" width="5" height="5" fill="#fff" />
+                  <rect x="2" y="2" width="3" height="3" fill="#14281f" />
+                  <rect x="18" y="0" width="7" height="7" fill="#14281f" />
+                  <rect x="19" y="1" width="5" height="5" fill="#fff" />
+                  <rect x="20" y="2" width="3" height="3" fill="#14281f" />
+                  <rect x="0" y="18" width="7" height="7" fill="#14281f" />
+                  <rect x="1" y="19" width="5" height="5" fill="#fff" />
+                  <rect x="2" y="20" width="3" height="3" fill="#14281f" />
+                </svg>
+                <div class="codigo-grande">RB-4K7Q</div>
+              </div>
+              <div class="aviso ok">
+                <svg class="icono" aria-hidden="true"><use href="#sincronizar" /></svg>
+                <div>
+                  <span lang="es">Se sincroniza solo cuando vuelva la señal.</span
+                  ><span lang="en">It syncs by itself when the signal returns.</span>
+                </div>
+              </div>
+              <div class="espacio"></div>
+              <a class="btn s bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#historial" /></svg
+                ><span lang="es">Ver mis ventas</span><span lang="en">See my sales</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">10 · Estado: sin conexión</span
+            ><span lang="en">10 · State: offline</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1"><span lang="es">Mis ventas</span><span lang="en">My sales</span></h1>
+              <div class="vacio">
+                <div class="icono-gr">
+                  <svg class="icono" aria-hidden="true"><use href="#hoja" /></svg>
+                </div>
+                <div class="h2">
+                  <span lang="es">Aún no tienes ventas</span><span lang="en">No sales yet</span>
+                </div>
+                <p class="sec">
+                  <span lang="es"
+                    >Cuando entregues tu primer lote, aquí verás lo estimado y lo confirmado.</span
+                  ><span lang="en"
+                    >After your first delivery, you'll see estimated vs confirmed here.</span
+                  >
+                </p>
+                <a class="btn p" href="#"
+                  ><svg class="icono" aria-hidden="true"><use href="#camara" /></svg
+                  ><span lang="es">Registrar un lote</span
+                  ><span lang="en">Register a batch</span></a
+                >
+              </div>
+              <div class="espacio"></div>
+              <nav class="nav" aria-label="Principal">
+                <a href="#"
+                  ><svg class="icono" aria-hidden="true"><use href="#camara" /></svg
+                  ><span lang="es">Registrar</span><span lang="en">Register</span></a
+                ><a href="#" aria-current="page"
+                  ><svg class="icono" aria-hidden="true"><use href="#historial" /></svg
+                  ><span lang="es">Mis ventas</span><span lang="en">My sales</span></a
+                >
+              </nav>
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">12 · Estado: historial vacío</span
+            ><span lang="en">12 · State: empty history</span>
+          </div>
+        </div>
+      </div>
+
+      <h2><span lang="es">Centro de acopio</span><span lang="en">Collection center</span></h2>
+      <p class="nota">
+        <span lang="es"
+          >Buscar por código o QR, confirmar peso, calidad y precio. Funciona sin conexión con cola
+          de envío.</span
+        ><span lang="en"
+          >Find by code or QR, confirm weight, quality and price. Works offline with an upload
+          queue.</span
+        >
+      </p>
+      <div class="fila-tel">
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">Recibir un lote</span><span lang="en">Receive a batch</span>
+              </h1>
+              <div class="campo">
+                <label for="cod"
+                  ><span lang="es">Código del reciclador</span
+                  ><span lang="en">Recycler's code</span></label
+                ><input class="entrada codigo" id="cod" value="RB-4K7Q" autocomplete="off" />
+              </div>
+              <a class="btn p bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#flecha" /></svg
+                ><span lang="es">Buscar lote</span><span lang="en">Find batch</span></a
+              >
+              <a class="btn s bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#qr" /></svg
+                ><span lang="es">Escanear QR</span><span lang="en">Scan QR</span></a
+              >
+              <div class="espacio"></div>
+              <p class="xs" style="text-align: center">
+                <span lang="es">Acopio Sur · Sesión de demostración</span
+                ><span lang="en">Acopio Sur · Demo session</span>
+              </p>
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">13 · Centro: buscar por código</span
+            ><span lang="en">13 · Center: find by code</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">Recibir un lote</span><span lang="en">Receive a batch</span>
+              </h1>
+              <div class="campo">
+                <label for="cod2"
+                  ><span lang="es">Código del reciclador</span
+                  ><span lang="en">Recycler's code</span></label
+                ><input
+                  class="entrada codigo err"
+                  id="cod2"
+                  value="RB-4K7X"
+                  aria-invalid="true"
+                  aria-describedby="e1"
+                  autocomplete="off"
+                />
+                <div class="msg-err" id="e1">
+                  <svg class="icono" aria-hidden="true"><use href="#alerta" /></svg
+                  ><span lang="es">No encontramos RB-4K7X. Revisa las letras.</span
+                  ><span lang="en">We couldn't find RB-4K7X. Check the letters.</span>
+                </div>
+              </div>
+              <a class="btn p bloque" href="#"
+                ><span lang="es">Buscar lote</span><span lang="en">Find batch</span></a
+              >
+              <a class="btn s bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#qr" /></svg
+                ><span lang="es">Escanear QR</span><span lang="en">Scan QR</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">14 · Estado: código no encontrado</span
+            ><span lang="en">14 · State: code not found</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">Confirmar el lote</span><span lang="en">Confirm the batch</span>
+              </h1>
+              <div class="tarjeta">
+                <div class="fila top">
+                  <div>
+                    <div class="xs">
+                      <span lang="es">Reciclador</span><span lang="en">Recycler</span>
+                    </div>
+                    <div class="h2">Rosa M. · RB-4K7Q</div>
+                  </div>
+                  <span class="chip ia"
+                    ><svg class="icono" aria-hidden="true"><use href="#ia" /></svg
+                    ><span lang="es">IA · 90 %</span><span lang="en">AI · 90%</span></span
+                  >
+                </div>
+                <div class="xs">
+                  <span lang="es">Declarado: Cartón · Apto · 80 kg</span
+                  ><span lang="en">Declared: Cardboard · Clean · 80 kg</span>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="pr"
+                  ><span lang="es">Peso real (kg)</span
+                  ><span lang="en">Actual weight (kg)</span></label
+                ><input class="entrada" id="pr" inputmode="decimal" value="76" />
+              </div>
+              <fieldset class="grupo">
+                <legend>
+                  <span lang="es">Calidad real</span><span lang="en">Actual quality</span>
+                </legend>
+                <div class="opciones tres">
+                  <label class="op"
+                    ><input type="radio" name="calr1" value="apto" checked /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                      ><span lang="es">Apto</span><span lang="en">Clean</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="calr1" value="cont" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#alerta" /></svg
+                      ><span lang="es">Contaminado</span><span lang="en">Dirty</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="calr1" value="mez" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#hoja" /></svg
+                      ><span lang="es">Mezclado</span><span lang="en">Mixed</span></span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <div class="campo">
+                <label for="pk"
+                  ><span lang="es">Precio final por kg (Bs)</span
+                  ><span lang="en">Final price per kg (Bs)</span></label
+                ><input class="entrada" id="pk" inputmode="decimal" value="3,20" />
+              </div>
+              <table class="desglose">
+                <tr>
+                  <td>76 kg × Bs 3,20</td>
+                  <td>Bs 243,20</td>
+                </tr>
+                <tr class="menos">
+                  <td>
+                    <span lang="es">Descuento por calidad</span
+                    ><span lang="en">Quality discount</span>
+                  </td>
+                  <td>− Bs 12,00</td>
+                </tr>
+                <tr class="total">
+                  <td>
+                    <span lang="es">Total del centro</span><span lang="en">Center total</span>
+                  </td>
+                  <td>Bs 231,20</td>
+                </tr>
+              </table>
+              <div class="espacio"></div>
+              <a class="btn p bloque" href="#"
+                ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                ><span lang="es">Confirmar y cerrar</span
+                ><span lang="en">Confirm and close</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">15 · Centro: confirmar peso, calidad y precio</span
+            ><span lang="en">15 · Center: confirm weight, quality and price</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="aviso red" role="status">
+                <svg class="icono" aria-hidden="true"><use href="#sin-conexion" /></svg>
+                <div>
+                  <span lang="es">Sin conexión. Todo se guarda en tu celular.</span
+                  ><span lang="en">No connection. Everything is saved on your phone.</span>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">Confirmar el lote</span><span lang="en">Confirm the batch</span>
+              </h1>
+              <div class="tarjeta">
+                <div class="fila top">
+                  <div>
+                    <div class="xs">
+                      <span lang="es">Reciclador</span><span lang="en">Recycler</span>
+                    </div>
+                    <div class="h2">Rosa M. · RB-4K7Q</div>
+                  </div>
+                  <span class="chip ia"
+                    ><svg class="icono" aria-hidden="true"><use href="#ia" /></svg
+                    ><span lang="es">IA · 90 %</span><span lang="en">AI · 90%</span></span
+                  >
+                </div>
+                <div class="xs">
+                  <span lang="es">Declarado: Cartón · Apto · 80 kg</span
+                  ><span lang="en">Declared: Cardboard · Clean · 80 kg</span>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="pr"
+                  ><span lang="es">Peso real (kg)</span
+                  ><span lang="en">Actual weight (kg)</span></label
+                ><input class="entrada" id="pr" inputmode="decimal" value="76" />
+              </div>
+              <fieldset class="grupo">
+                <legend>
+                  <span lang="es">Calidad real</span><span lang="en">Actual quality</span>
+                </legend>
+                <div class="opciones tres">
+                  <label class="op"
+                    ><input type="radio" name="calr2" value="apto" checked /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                      ><span lang="es">Apto</span><span lang="en">Clean</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="calr2" value="cont" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#alerta" /></svg
+                      ><span lang="es">Contaminado</span><span lang="en">Dirty</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="calr2" value="mez" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#hoja" /></svg
+                      ><span lang="es">Mezclado</span><span lang="en">Mixed</span></span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <div class="campo">
+                <label for="pk"
+                  ><span lang="es">Precio final por kg (Bs)</span
+                  ><span lang="en">Final price per kg (Bs)</span></label
+                ><input class="entrada" id="pk" inputmode="decimal" value="3,20" />
+              </div>
+              <table class="desglose">
+                <tr>
+                  <td>76 kg × Bs 3,20</td>
+                  <td>Bs 243,20</td>
+                </tr>
+                <tr class="menos">
+                  <td>
+                    <span lang="es">Descuento por calidad</span
+                    ><span lang="en">Quality discount</span>
+                  </td>
+                  <td>− Bs 12,00</td>
+                </tr>
+                <tr class="total">
+                  <td>
+                    <span lang="es">Total del centro</span><span lang="en">Center total</span>
+                  </td>
+                  <td>Bs 231,20</td>
+                </tr>
+              </table>
+              <div class="espacio"></div>
+              <div class="aviso al" role="status">
+                <svg class="icono" aria-hidden="true"><use href="#sincronizar" /></svg>
+                <div>
+                  <b
+                    ><span lang="es">Guardado. Pendiente de envío.</span
+                    ><span lang="en">Saved. Pending upload.</span></b
+                  ><br /><span lang="es">Se enviará solo cuando vuelva la red.</span
+                  ><span lang="en">It will upload by itself when the network returns.</span>
+                </div>
+              </div>
+              <a class="btn s bloque" href="#"
+                ><span lang="es">Recibir otro lote</span
+                ><span lang="en">Receive another batch</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">16 · Estado: sin conexión, guardado en cola</span
+            ><span lang="en">16 · State: offline, queued</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="telefono">
+            <div class="pantalla">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+              <h1 class="h1">
+                <span lang="es">Confirmar el lote</span><span lang="en">Confirm the batch</span>
+              </h1>
+              <div class="tarjeta">
+                <div class="fila top">
+                  <div>
+                    <div class="xs">
+                      <span lang="es">Reciclador</span><span lang="en">Recycler</span>
+                    </div>
+                    <div class="h2">Rosa M. · RB-4K7Q</div>
+                  </div>
+                  <span class="chip ia"
+                    ><svg class="icono" aria-hidden="true"><use href="#ia" /></svg
+                    ><span lang="es">IA · 90 %</span><span lang="en">AI · 90%</span></span
+                  >
+                </div>
+                <div class="xs">
+                  <span lang="es">Declarado: Cartón · Apto · 80 kg</span
+                  ><span lang="en">Declared: Cardboard · Clean · 80 kg</span>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="pr"
+                  ><span lang="es">Peso real (kg)</span
+                  ><span lang="en">Actual weight (kg)</span></label
+                ><input class="entrada" id="pr" inputmode="decimal" value="76" />
+              </div>
+              <fieldset class="grupo">
+                <legend>
+                  <span lang="es">Calidad real</span><span lang="en">Actual quality</span>
+                </legend>
+                <div class="opciones tres">
+                  <label class="op"
+                    ><input type="radio" name="calr3" value="apto" checked /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                      ><span lang="es">Apto</span><span lang="en">Clean</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="calr3" value="cont" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#alerta" /></svg
+                      ><span lang="es">Contaminado</span><span lang="en">Dirty</span></span
+                    ></label
+                  ><label class="op"
+                    ><input type="radio" name="calr3" value="mez" /><span
+                      ><svg class="icono" aria-hidden="true"><use href="#hoja" /></svg
+                      ><span lang="es">Mezclado</span><span lang="en">Mixed</span></span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <div class="campo">
+                <label for="pk"
+                  ><span lang="es">Precio final por kg (Bs)</span
+                  ><span lang="en">Final price per kg (Bs)</span></label
+                ><input class="entrada" id="pk" inputmode="decimal" value="3,20" />
+              </div>
+              <table class="desglose">
+                <tr>
+                  <td>76 kg × Bs 3,20</td>
+                  <td>Bs 243,20</td>
+                </tr>
+                <tr class="menos">
+                  <td>
+                    <span lang="es">Descuento por calidad</span
+                    ><span lang="en">Quality discount</span>
+                  </td>
+                  <td>− Bs 12,00</td>
+                </tr>
+                <tr class="total">
+                  <td>
+                    <span lang="es">Total del centro</span><span lang="en">Center total</span>
+                  </td>
+                  <td>Bs 231,20</td>
+                </tr>
+              </table>
+              <div class="espacio"></div>
+              <div class="aviso ok" role="status">
+                <svg class="icono" aria-hidden="true"><use href="#check" /></svg>
+                <div>
+                  <b
+                    ><span lang="es">Enviado y cerrado.</span
+                    ><span lang="en">Sent and closed.</span></b
+                  ><br /><span lang="es">El reciclador ya ve el valor confirmado.</span
+                  ><span lang="en">The recycler can now see the confirmed value.</span>
+                </div>
+              </div>
+              <a class="btn s bloque" href="#"
+                ><span lang="es">Recibir otro lote</span
+                ><span lang="en">Receive another batch</span></a
+              >
+            </div>
+          </div>
+          <div class="etq">
+            <span lang="es">17 · Estado: sincronizado</span
+            ><span lang="en">17 · State: synced</span>
+          </div>
+        </div>
+      </div>
+
+      <h2><span lang="es">Escritorio</span><span lang="en">Desktop</span></h2>
+      <p class="nota">
+        <span lang="es"
+          >Dos columnas a partir de 1080 px; en pantallas menores se usa el diseño móvil.</span
+        ><span lang="en">Two columns from 1080 px; narrower screens use the mobile layout.</span>
+      </p>
+      <div class="item">
+        <div class="scroll-x" style="max-width: 100%">
+          <div class="navegador">
+            <div class="cromo"><i></i><i></i><i></i></div>
+            <div style="padding: var(--esp-4) var(--esp-5) 0">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="escritorio">
+              <div class="col">
+                <div>
+                  <h1 class="h1">
+                    <span lang="es">Mejores ofertas</span><span lang="en">Best offers</span>
+                  </h1>
+                  <p class="sec">
+                    <span lang="es">80 kg · Cartón · Apto</span
+                    ><span lang="en">80 kg · Cardboard · Clean</span>
+                  </p>
+                </div>
+                <div class="tarjeta mejor">
+                  <div class="fila top">
+                    <div>
+                      <div class="h2">Acopio Sur</div>
+                      <div class="xs">
+                        <svg class="icono" aria-hidden="true"><use href="#ubicacion" /></svg> 4 km ·
+                        <span lang="es">precio del</span><span lang="en">price of</span> 14 abr
+                      </div>
+                    </div>
+                    <div style="text-align: right">
+                      <div class="xs">
+                        <span lang="es">Neto estimado</span><span lang="en">Estimated net</span>
+                      </div>
+                      <div class="importe l">Bs 212</div>
+                    </div>
+                  </div>
+                  <span class="chip mejor"
+                    ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                    ><span lang="es">Mejor neto</span><span lang="en">Best net</span></span
+                  >
+                </div>
+                <div class="tarjeta">
+                  <div class="fila top">
+                    <div>
+                      <div class="h2">Recicla Norte</div>
+                      <div class="xs">
+                        <svg class="icono" aria-hidden="true"><use href="#ubicacion" /></svg> 9 km ·
+                        <span lang="es">precio del</span><span lang="en">price of</span> 12 abr
+                      </div>
+                    </div>
+                    <div style="text-align: right">
+                      <div class="xs">
+                        <span lang="es">Neto estimado</span><span lang="en">Estimated net</span>
+                      </div>
+                      <div class="importe l">Bs 188</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="tarjeta">
+                  <div class="h2">
+                    <span lang="es">Cómo se calcula Acopio Sur</span
+                    ><span lang="en">How Acopio Sur is calculated</span>
+                  </div>
+                  <table class="desglose">
+                    <tr>
+                      <td>80 kg × Bs 3,20</td>
+                      <td>Bs 256,00</td>
+                    </tr>
+                    <tr class="menos">
+                      <td>
+                        <span lang="es">Transporte estimado</span
+                        ><span lang="en">Estimated transport</span>
+                      </td>
+                      <td>− Bs 30,00</td>
+                    </tr>
+                    <tr class="menos">
+                      <td>
+                        <span lang="es">Descuento por calidad</span
+                        ><span lang="en">Quality discount</span>
+                      </td>
+                      <td>− Bs 14,00</td>
+                    </tr>
+                    <tr class="total">
+                      <td>
+                        <span lang="es">Neto estimado</span><span lang="en">Estimated net</span>
+                      </td>
+                      <td>Bs 212,00</td>
+                    </tr>
+                  </table>
+                  <p class="xs">
+                    <span lang="es"
+                      >Precio con fuente y fecha: Acopio Sur, 14 abr. Cifras de ejemplo.</span
+                    ><span lang="en"
+                      >Price with source and date: Acopio Sur, 14 Apr. Example figures.</span
+                    >
+                  </p>
+                </div>
+                <a class="btn p bloque" href="#"
+                  ><span lang="es">Elegir Acopio Sur</span
+                  ><span lang="en">Choose Acopio Sur</span></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="etq">
+          <span lang="es">D1 · Escritorio: comparador de ofertas</span
+          ><span lang="en">D1 · Desktop: offer comparison</span>
+        </div>
+      </div>
+      <div style="height: var(--esp-6)"></div>
+      <div class="item">
+        <div class="scroll-x" style="max-width: 100%">
+          <div class="navegador">
+            <div class="cromo"><i></i><i></i><i></i></div>
+            <div style="padding: var(--esp-4) var(--esp-5) 0">
+              <div class="barra">
+                <div class="marca">
+                  <img src="../recursos/logo/rebloom-icono.svg" alt="" />ReBloom
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <button class="btn-idioma" type="button" data-idioma>
+                    <svg class="icono" aria-hidden="true"><use href="#idioma" /></svg
+                    ><span lang="es">ES</span><span lang="en">EN</span
+                    ><span class="sr"
+                      ><span lang="es">Cambiar idioma</span
+                      ><span lang="en">Change language</span></span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="escritorio">
+              <div class="col">
+                <h1 class="h1">
+                  <span lang="es">Lotes por recibir</span><span lang="en">Batches to receive</span>
+                </h1>
+                <div class="campo">
+                  <label for="c3"
+                    ><span lang="es">Buscar por código</span
+                    ><span lang="en">Search by code</span></label
+                  >
+                  <div style="display: flex; gap: 8px">
+                    <input class="entrada codigo" id="c3" value="RB-4K7Q" /><button
+                      class="btn s"
+                      type="button"
+                    >
+                      <svg class="icono" aria-hidden="true"><use href="#qr" /></svg
+                      ><span class="sr">QR</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="lista-op">
+                  <div class="tarjeta mejor">
+                    <div class="fila">
+                      <div>
+                        <b>RB-4K7Q</b>
+                        <div class="xs">
+                          Rosa M. · <span lang="es">Cartón · 80 kg</span
+                          ><span lang="en">Cardboard · 80 kg</span>
+                        </div>
+                      </div>
+                      <span class="chip al"
+                        ><span lang="es">Por confirmar</span><span lang="en">To confirm</span></span
+                      >
+                    </div>
+                  </div>
+                  <div class="tarjeta">
+                    <div class="fila">
+                      <div>
+                        <b>RB-7T3P</b>
+                        <div class="xs">Luis A. · PET · 35 kg</div>
+                      </div>
+                      <span class="chip al"
+                        ><span lang="es">Por confirmar</span><span lang="en">To confirm</span></span
+                      >
+                    </div>
+                  </div>
+                  <div class="tarjeta">
+                    <div class="fila">
+                      <div>
+                        <b>RB-2Q8W</b>
+                        <div class="xs">
+                          Ana C. · <span lang="es">Aluminio</span><span lang="en">Aluminum</span> ·
+                          12 kg
+                        </div>
+                      </div>
+                      <span class="chip ok"
+                        ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                        ><span lang="es">Cerrado</span><span lang="en">Closed</span></span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="aviso red" role="status">
+                  <svg class="icono" aria-hidden="true"><use href="#sin-conexion" /></svg>
+                  <div>
+                    <span lang="es">Sin conexión. Todo se guarda en tu celular.</span
+                    ><span lang="en">No connection. Everything is saved on your phone.</span>
+                  </div>
+                </div>
+                <h2 class="h1">
+                  <span lang="es">Confirmar RB-4K7Q</span><span lang="en">Confirm RB-4K7Q</span>
+                </h2>
+                <div class="tarjeta">
+                  <div class="fila">
+                    <div class="campo" style="flex: 1">
+                      <label for="pr2"
+                        ><span lang="es">Peso real (kg)</span
+                        ><span lang="en">Actual weight (kg)</span></label
+                      ><input class="entrada" id="pr2" value="76" />
+                    </div>
+                    <div class="campo" style="flex: 1">
+                      <label for="pk2"
+                        ><span lang="es">Precio por kg (Bs)</span
+                        ><span lang="en">Price per kg (Bs)</span></label
+                      ><input class="entrada" id="pk2" value="3,20" />
+                    </div>
+                  </div>
+                  <fieldset class="grupo">
+                    <legend>
+                      <span lang="es">Calidad real</span><span lang="en">Actual quality</span>
+                    </legend>
+                    <div class="opciones tres">
+                      <label class="op"
+                        ><input type="radio" name="calr2" value="apto" checked /><span
+                          ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                          ><span lang="es">Apto</span><span lang="en">Clean</span></span
+                        ></label
+                      ><label class="op"
+                        ><input type="radio" name="calr2" value="cont" /><span
+                          ><svg class="icono" aria-hidden="true"><use href="#alerta" /></svg
+                          ><span lang="es">Contaminado</span><span lang="en">Dirty</span></span
+                        ></label
+                      ><label class="op"
+                        ><input type="radio" name="calr2" value="mez" /><span
+                          ><svg class="icono" aria-hidden="true"><use href="#hoja" /></svg
+                          ><span lang="es">Mezclado</span><span lang="en">Mixed</span></span
+                        ></label
+                      >
+                    </div>
+                  </fieldset>
+                  <table class="desglose">
+                    <tr>
+                      <td>76 kg × Bs 3,20</td>
+                      <td>Bs 243,20</td>
+                    </tr>
+                    <tr class="menos">
+                      <td>
+                        <span lang="es">Descuento por calidad</span
+                        ><span lang="en">Quality discount</span>
+                      </td>
+                      <td>− Bs 12,00</td>
+                    </tr>
+                    <tr class="total">
+                      <td>
+                        <span lang="es">Total del centro</span><span lang="en">Center total</span>
+                      </td>
+                      <td>Bs 231,20</td>
+                    </tr>
+                  </table>
+                </div>
+                <a class="btn p bloque" href="#"
+                  ><svg class="icono" aria-hidden="true"><use href="#check" /></svg
+                  ><span lang="es">Confirmar y cerrar</span
+                  ><span lang="en">Confirm and close</span></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="etq">
+          <span lang="es"
+            >D2 · Escritorio: panel del centro (aquí se ve el estado sin conexión)</span
+          ><span lang="en">D2 · Desktop: center panel (offline state shown)</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('[data-idioma]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var h = document.documentElement
+          var n = h.dataset.lang === 'es' ? 'en' : 'es'
+          h.dataset.lang = n
+          h.lang = n
+        })
+      })
+    </script>
+  </body>
+</html>

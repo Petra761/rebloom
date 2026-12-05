@@ -1,0 +1,41 @@
+.app-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.app-logo {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+}
+
+.app-conexion {
+  flex: 1;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-bosque);
+}
+
+.app-conexion[data-en-linea='false'] {
+  color: var(--color-naranja-oscuro);
+}
+
+.app-contenido {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: var(--esp-5) var(--esp-4);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

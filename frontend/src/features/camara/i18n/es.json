@@ -1,0 +1,25 @@
+{
+  "titulo": "Foto del lote",
+  "aviso_provisional": "Pantalla de prueba: su diseño definitivo llegará con el prototipo.",
+  "activar": "Activar cámara",
+  "capturar": "Tomar foto",
+  "elegir_archivo": "Elegir una foto",
+  "repetir": "Repetir",
+  "enviar": "Enviar",
+  "enviando": "Enviando…",
+  "otra_foto": "Tomar otra foto",
+  "vista_previa_alt": "Vista previa de la cámara",
+  "foto_alt": "Foto capturada del lote",
+  "errores": {
+    "permiso": "No hay permiso para usar la cámara. Puedes elegir una foto.",
+    "sin_camara": "No se encontró una cámara. Puedes elegir una foto.",
+    "no_soportada": "Este navegador no permite usar la cámara aquí. Puedes elegir una foto.",
+    "desconocido": "No se pudo abrir la cámara. Puedes elegir una foto."
+  },
+  "estado": {
+    "enviado": "Foto enviada.",
+    "pendiente": "Sin conexión: la foto se enviará cuando vuelva la red.",
+    "simulado": "Modo simulado: no hay servidor configurado, la foto no salió del dispositivo.",
+    "error": "El servidor rechazó la foto ({{codigo}})."
+  }
+}

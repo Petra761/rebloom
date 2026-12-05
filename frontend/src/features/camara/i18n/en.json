@@ -1,0 +1,25 @@
+{
+  "titulo": "Batch photo",
+  "aviso_provisional": "Test screen: its final design will come with the prototype.",
+  "activar": "Turn on camera",
+  "capturar": "Take photo",
+  "elegir_archivo": "Choose a photo",
+  "repetir": "Retake",
+  "enviar": "Send",
+  "enviando": "Sending…",
+  "otra_foto": "Take another photo",
+  "vista_previa_alt": "Camera preview",
+  "foto_alt": "Captured photo of the batch",
+  "errores": {
+    "permiso": "Camera permission was denied. You can choose a photo instead.",
+    "sin_camara": "No camera was found. You can choose a photo instead.",
+    "no_soportada": "This browser can't use the camera here. You can choose a photo instead.",
+    "desconocido": "The camera couldn't be opened. You can choose a photo instead."
+  },
+  "estado": {
+    "enviado": "Photo sent.",
+    "pendiente": "Offline: the photo will be sent when the connection is back.",
+    "simulado": "Simulated mode: no server is configured, the photo didn't leave the device.",
+    "error": "The server rejected the photo ({{codigo}})."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "app": {
+    "nombre": "ReBloom"
+  },
+  "conexion": {
+    "en_linea": "Online",
+    "sin_conexion": "Offline"
+  },
+  "pendientes_one": "{{count}} pending upload",
+  "pendientes_other": "{{count}} pending uploads",
+  "idioma": {
+    "etiqueta": "Language",
+    "es": "Español",
+    "en": "English"
+  }
+}

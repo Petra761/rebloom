@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReBloom · Etapa 1 · Propuestas de dirección visual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #f3f1ea;
+        color: #1b1b14;
+        padding: 24px 16px 64px;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      header img {
+        height: 120px;
+        width: auto;
+      }
+      h1 {
+        font-size: 1.6rem;
+        line-height: 1.2;
+      }
+      .lead {
+        max-width: 70ch;
+        color: #3d4a43;
+        margin: 4px 0 20px;
+      }
+      .logo-colors {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+      .logo-colors span {
+        font:
+          600 0.75rem/1 ui-monospace,
+          monospace;
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: #fff;
+      }
+      .dir {
+        background: #fff;
+        border: 1px solid #ddd8c8;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 28px;
+      }
+      @media (max-width: 900px) {
+        .dir {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tag {
+        display: inline-block;
+        font: 700 0.72rem/1 system-ui;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 6px 10px;
+        border-radius: 99px;
+        background: #e3efd6;
+        color: #05583a;
+        margin-bottom: 8px;
+      }
+      .tag.rec {
+        background: #05583a;
+        color: #fff;
+      }
+      .dir h2 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        margin-bottom: 6px;
+      }
+      .dir p.c {
+        color: #3d4a43;
+        margin-bottom: 14px;
+        max-width: 62ch;
+      }
+      h3 {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #6b6a5c;
+        margin: 18px 0 8px;
+      }
+      .sw {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 8px;
+      }
+      .sw div {
+        border: 1px solid #e5e1d3;
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 0.78rem;
+      }
+      .sw i {
+        display: block;
+        height: 40px;
+      }
+      .sw b {
+        display: block;
+        padding: 6px 8px 0;
+        font-size: 0.8rem;
+      }
+      .sw span {
+        display: block;
+        padding: 0 8px 8px;
+        color: #5a5a4d;
+        line-height: 1.3;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.8rem;
+      }
+      td,
+      th {
+        padding: 5px 8px;
+        border-bottom: 1px solid #eee9d9;
+        text-align: left;
+      }
+      .ok {
+        color: #05583a;
+        font-weight: 700;
+      }
+      ul.l {
+        padding-left: 18px;
+        font-size: 0.88rem;
+        color: #2c3a33;
+      }
+      ul.l li {
+        margin: 3px 0;
+      }
+      .fonts {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .fonts div {
+        flex: 1 1 200px;
+        border: 1px solid #e5e1d3;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .fonts small {
+        color: #6b6a5c;
+        font-size: 0.72rem;
+        display: block;
+      }
+      /* ---- teléfono ---- */
+      .phone {
+        width: 320px;
+        margin: 0 auto;
+        border: 8px solid #1b1b14;
+        border-radius: 34px;
+        overflow: hidden;
+        align-self: start;
+        position: sticky;
+        top: 12px;
+      }
+      .screen {
+        padding: 14px;
+        min-height: 560px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 0.72rem;
+      }
+      .chip {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 99px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .photo {
+        height: 110px;
+        border-radius: var(--r);
+        margin-bottom: 10px;
+        background: repeating-linear-gradient(45deg, #b79a6b 0 10px, #a98a5c 10px 20px);
+        display: flex;
+        align-items: flex-end;
+        padding: 8px;
+      }
+      .card {
+        border-radius: var(--r);
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        border-radius: var(--r);
+        font-weight: 700;
+        width: 100%;
+        border: 0;
+        font-size: 1rem;
+        margin-top: 6px;
+      }
+      .offer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .neto {
+        font-size: 1.35rem;
+        line-height: 1;
+      }
+      .mini {
+        font-size: 0.72rem;
+        opacity: 0.8;
+      }
+      /* ---- A ---- */
+      .A {
+        --r: 20px;
+        background: #f6fbef;
+        color: #14281f;
+        font-family: Nunito, sans-serif;
+      }
+      .A .t {
+        font-family: 'Baloo 2', sans-serif;
+        font-weight: 800;
+      }
+      .A .card {
+        background: #fff;
+        box-shadow:
+          0 2px 0 #d9e7c6,
+          0 6px 14px rgba(5, 88, 58, 0.08);
+      }
+      .A .chip.ia {
+        background: #8cc026;
+        color: #1b1b14;
+      }
+      .A .btn {
+        background: #f57407;
+        color: #1b1b14;
+        box-shadow: 0 4px 0 #b84a00;
+      }
+      .A .best {
+        border: 3px solid #05583a;
+      }
+      .A .neto {
+        color: #05583a;
+        font-family: 'Baloo 2', sans-serif;
+        font-weight: 800;
+      }
+      /* ---- B ---- */
+      .B {
+        --r: 8px;
+        background: #fff;
+        color: #14201a;
+        font-family: 'IBM Plex Sans', sans-serif;
+      }
+      .B .t {
+        font-family: Outfit, sans-serif;
+        font-weight: 600;
+      }
+      .B .card {
+        background: #fff;
+        border: 1px solid #cfd8d2;
+      }
+      .B .chip.ia {
+        background: #e6efe9;
+        color: #05583a;
+        border: 1px solid #05583a;
+      }
+      .B .btn {
+        background: #05583a;
+        color: #fff;
+      }
+      .B .best {
+        border: 2px solid #05583a;
+      }
+      .B .neto {
+        color: #05583a;
+        font-family: 'IBM Plex Mono', monospace;
+        font-weight: 600;
+        font-size: 1.25rem;
+      }
+      .B .acc {
+        color: #b84a00;
+        font-weight: 600;
+      }
+      /* ---- C ---- */
+      .C {
+        --r: 26px 8px 26px 8px;
+        background: #fff8ec;
+        color: #14281f;
+        font-family: 'DM Sans', sans-serif;
+        background-image:
+          radial-gradient(circle at 105% -5%, #f5740722 0 90px, transparent 91px),
+          radial-gradient(circle at -10% 105%, #8cc02633 0 110px, transparent 111px);
+      }
+      .C .t {
+        font-family: Fraunces, serif;
+        font-weight: 700;
+      }
+      .C .card {
+        background: #fffdf7;
+        border: 1.5px solid #e6d9bd;
+      }
+      .C .chip.ia {
+        background: #05583a;
+        color: #fff8ec;
+      }
+      .C .btn {
+        background: #05583a;
+        color: #fff8ec;
+      }
+      .C .best {
+        border: 2px solid #b84a00;
+      }
+      .C .neto {
+        color: #05583a;
+        font-family: Fraunces, serif;
+        font-weight: 700;
+      }
+      .C .acc {
+        color: #b84a00;
+        font-weight: 700;
+      }
+      .btn:focus-visible {
+        outline: 3px solid #ffb116;
+        outline-offset: 3px;
+      }
+      .rec-box {
+        background: #fff;
+        border: 2px solid #05583a;
+        border-radius: 16px;
+        padding: 18px 22px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <img src="logo-original.png" alt="Logo de ReBloom" />
+        <div>
+          <h1>Etapa 1 · Dirección visual — tres propuestas</h1>
+          <p class="lead">
+            Basadas en el logo. Público: recicladores independientes que usan el celular (a menudo
+            al sol, con red inestable) y encargados de centros de acopio. Decisión: un solo modo,
+            <b>claro</b>. Todos los contrastes son calculados (WCAG 2.x), no estimados.
+          </p>
+        </div>
+      </header>
+
+      <div class="logo-colors" aria-label="Colores del logo">
+        <span style="background: #05583a">Verde bosque #05583A</span>
+        <span style="background: #4a9a2e">Verde hoja #4A9A2E</span>
+        <span style="background: #8cc026; color: #1b1b14">Lima #8CC026</span>
+        <span style="background: #f57407; color: #1b1b14">Naranja #F57407</span>
+        <span style="background: #ffb116; color: #1b1b14">Ámbar #FFB116</span>
+      </div>
+
+      <div class="rec-box" style="margin-bottom: 28px">
+        <b>Hallazgo clave de accesibilidad:</b> el naranja del logo sobre blanco da solo
+        <b>2,84:1</b> y blanco sobre naranja igual: no sirve para texto ni para botones con letra
+        blanca. En las tres propuestas el naranja se usa
+        <b>como fondo con texto oscuro (6,08:1)</b> o se oscurece a <b>#B84A00 (5,23:1)</b> cuando
+        es texto. El lima nunca va como texto sobre blanco.
+      </div>
+
+      <!-- ================= A ================= -->
+      <section class="dir">
+        <div>
+          <span class="tag rec">Recomendada</span>
+          <h2>A · Campo vivo</h2>
+          <p class="c">
+            <b>Concepto:</b> la interfaz se siente como el logo: redonda, cálida y de buen tamaño.
+            Verde bosque para leer, naranja solo para la acción que lleva al dinero, lima para lo
+            que sugiere la IA. Encaja con quien trabaja con guantes, al sol y apurado: botones
+            enormes, letras grandes, pocas decisiones por pantalla.
+          </p>
+
+          <h3>Paleta</h3>
+          <div class="sw">
+            <div>
+              <i style="background: #f6fbef"></i><b>Fondo #F6FBEF</b><span>Fondo de pantalla</span>
+            </div>
+            <div>
+              <i style="background: #fff"></i><b>Superficie #FFFFFF</b><span>Tarjetas</span>
+            </div>
+            <div>
+              <i style="background: #14281f"></i><b>Tinta #14281F</b><span>Texto principal</span>
+            </div>
+            <div>
+              <i style="background: #05583a"></i><b>Bosque #05583A</b
+              ><span>Títulos, neto, marca</span>
+            </div>
+            <div>
+              <i style="background: #f57407"></i><b>Naranja #F57407</b
+              ><span>Botón principal (texto oscuro)</span>
+            </div>
+            <div>
+              <i style="background: #8cc026"></i><b>Lima #8CC026</b
+              ><span>Sugerencia IA, éxito</span>
+            </div>
+            <div>
+              <i style="background: #b84a00"></i><b>Naranja oscuro #B84A00</b
+              ><span>Texto de alerta/énfasis, sombra del botón</span>
+            </div>
+            <div>
+              <i style="background: #4b5a52"></i><b>Gris #4B5A52</b><span>Texto secundario</span>
+            </div>
+          </div>
+
+          <h3>Contraste comprobado</h3>
+          <table>
+            <tr>
+              <th>Combinación</th>
+              <th>Ratio</th>
+              <th>Uso</th>
+            </tr>
+            <tr>
+              <td>Bosque sobre blanco</td>
+              <td class="ok">8,52</td>
+              <td>Texto y cifras (AAA)</td>
+            </tr>
+            <tr>
+              <td>Tinta #1B1B14 sobre naranja</td>
+              <td class="ok">6,08</td>
+              <td>Texto del botón (AA)</td>
+            </tr>
+            <tr>
+              <td>Tinta #1B1B14 sobre lima</td>
+              <td class="ok">7,98</td>
+              <td>Etiqueta IA (AAA)</td>
+            </tr>
+            <tr>
+              <td>Gris #4B5A52 sobre blanco</td>
+              <td class="ok">7,28</td>
+              <td>Texto secundario (AAA)</td>
+            </tr>
+            <tr>
+              <td>Naranja oscuro sobre blanco</td>
+              <td class="ok">5,23</td>
+              <td>Texto de énfasis (AA)</td>
+            </tr>
+          </table>
+
+          <h3>Tipografías (Google Fonts, licencia OFL)</h3>
+          <div class="fonts">
+            <div>
+              <span style="font: 800 1.6rem 'Baloo 2'">Baloo 2</span
+              ><small>Títulos y cifras · cercana al logotipo redondeado</small>
+            </div>
+            <div>
+              <span style="font: 700 1.3rem Nunito">Nunito</span
+              ><small>Texto · legible a tamaño grande, buen soporte de tildes y ñ</small>
+            </div>
+          </div>
+
+          <h3>Forma y estilo</h3>
+          <ul class="l">
+            <li>
+              Radios grandes (20 px), bordes suaves, sombra “apoyada” abajo, como un botón físico.
+            </li>
+            <li>
+              Íconos con trazo grueso (2,5 px) y esquinas redondeadas; hoja y gota del logo como
+              motivos sueltos (vacíos, éxito).
+            </li>
+            <li>Fotografía real del lote como protagonista; sin ilustraciones decorativas.</li>
+            <li>Tamaño mínimo táctil 52 px, texto base 17 px.</li>
+          </ul>
+          <h3>Tono</h3>
+          <ul class="l">
+            <li>
+              ES: tuteo directo y corto — “Toma una foto de tu lote”, “Te conviene Acopio Sur: Bs
+              212”.
+            </li>
+            <li>EN: simple and plain — “Snap your batch”, “Best for you: Acopio Sur, Bs 212”.</li>
+          </ul>
+          <h3>Se evita</h3>
+          <ul class="l">
+            <li>
+              Naranja como texto sobre blanco o botones con letra blanca (no pasan contraste).
+            </li>
+            <li>
+              Verdes “eco” genéricos con hojas por todos lados: la hoja se reserva para momentos
+              clave.
+            </li>
+            <li>Más de una acción naranja por pantalla.</li>
+          </ul>
+        </div>
+        <div class="phone">
+          <div class="screen A">
+            <div class="bar">
+              <span class="t" style="font-size: 1.1rem; color: #05583a">ReBloom</span
+              ><span class="chip" style="background: #fff; border: 1px solid #d9e7c6">ES · EN</span>
+            </div>
+            <div class="photo"><span class="chip ia">IA · 90%</span></div>
+            <div class="card">
+              <div class="mini">Material · Calidad</div>
+              <div class="t" style="font-size: 1.3rem">Cartón · Apto</div>
+              <div class="mini" style="margin-top: 2px">
+                80 kg aprox. · <a style="color: #b84a00; font-weight: 700">Corregir</a>
+              </div>
+            </div>
+            <div class="card best offer">
+              <div>
+                <div class="t">Acopio Sur</div>
+                <div class="mini">4 km · precio 14 abr</div>
+              </div>
+              <div class="neto">Bs 212</div>
+            </div>
+            <div class="card offer">
+              <div>
+                <div class="t">Recicla Norte</div>
+                <div class="mini">9 km · precio 12 abr</div>
+              </div>
+              <div class="neto">Bs 188</div>
+            </div>
+            <button class="btn" type="button">Elegir Acopio Sur</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= B ================= -->
+      <section class="dir">
+        <div>
+          <span class="tag">Alternativa</span>
+          <h2>B · Taller limpio</h2>
+          <p class="c">
+            <b>Concepto:</b> una herramienta de precisión. Fondo blanco, rejilla clara, cifras
+            monoespaciadas que alinean decimales. Pensada para comparar ofertas y para el encargado
+            del centro, que revisa muchos números. Menos calidez, más confianza.
+          </p>
+
+          <h3>Paleta</h3>
+          <div class="sw">
+            <div>
+              <i style="background: #fff; border-bottom: 1px solid #ddd"></i><b>Fondo #FFFFFF</b
+              ><span>Pantalla y tarjetas</span>
+            </div>
+            <div>
+              <i style="background: #14201a"></i><b>Tinta #14201A</b><span>Texto principal</span>
+            </div>
+            <div>
+              <i style="background: #05583a"></i><b>Bosque #05583A</b
+              ><span>Acción principal, cifras</span>
+            </div>
+            <div>
+              <i style="background: #e6efe9"></i><b>Menta #E6EFE9</b
+              ><span>Fondos de estado, IA</span>
+            </div>
+            <div>
+              <i style="background: #cfd8d2"></i><b>Línea #CFD8D2</b
+              ><span>Bordes y separadores</span>
+            </div>
+            <div>
+              <i style="background: #b84a00"></i><b>Naranja oscuro #B84A00</b
+              ><span>Acento: diferencias, avisos</span>
+            </div>
+            <div>
+              <i style="background: #f57407"></i><b>Naranja #F57407</b
+              ><span>Solo detalles gráficos</span>
+            </div>
+          </div>
+
+          <h3>Contraste comprobado</h3>
+          <table>
+            <tr>
+              <th>Combinación</th>
+              <th>Ratio</th>
+              <th>Uso</th>
+            </tr>
+            <tr>
+              <td>Blanco sobre bosque</td>
+              <td class="ok">8,52</td>
+              <td>Botón principal (AAA)</td>
+            </tr>
+            <tr>
+              <td>Bosque sobre blanco</td>
+              <td class="ok">8,52</td>
+              <td>Cifras y enlaces</td>
+            </tr>
+            <tr>
+              <td>Naranja oscuro sobre blanco</td>
+              <td class="ok">5,23</td>
+              <td>Acentos de texto (AA)</td>
+            </tr>
+            <tr>
+              <td>Bosque sobre menta #EAF5D3</td>
+              <td class="ok">7,51</td>
+              <td>Chips de estado</td>
+            </tr>
+          </table>
+
+          <h3>Tipografías (OFL)</h3>
+          <div class="fonts">
+            <div>
+              <span style="font: 600 1.5rem Outfit">Outfit</span
+              ><small>Títulos · geométrica, cercana al logotipo</small>
+            </div>
+            <div>
+              <span style="font: 400 1.2rem 'IBM Plex Sans'">IBM Plex Sans</span
+              ><small>Texto de interfaz</small>
+            </div>
+            <div>
+              <span style="font: 600 1.2rem 'IBM Plex Mono'">123.456,00</span
+              ><small>IBM Plex Mono · importes y códigos RB-4K7Q</small>
+            </div>
+          </div>
+
+          <h3>Forma y estilo</h3>
+          <ul class="l">
+            <li>
+              Radio pequeño (8 px), bordes de 1 px, sin sombras; jerarquía por peso y espacio.
+            </li>
+            <li>Íconos de línea fina (1,75 px), geométricos.</li>
+            <li>Tablas y listas densas pero con filas de 56 px táctiles.</li>
+          </ul>
+          <h3>Tono</h3>
+          <ul class="l">
+            <li>ES: neutro y exacto — “Neto estimado: Bs 212,00. Fuente: Acopio Sur, 14 abr”.</li>
+            <li>EN: “Estimated net: Bs 212.00. Source: Acopio Sur, 14 Apr”.</li>
+          </ul>
+          <h3>Se evita</h3>
+          <ul class="l">
+            <li>Parecer un banco o un ERP: se pierde la calidez del logo y del público.</li>
+            <li>
+              El naranja como protagonista: aquí queda casi ausente, lo que debilita la marca.
+            </li>
+          </ul>
+        </div>
+        <div class="phone">
+          <div class="screen B">
+            <div class="bar">
+              <span class="t" style="font-size: 1.1rem; color: #05583a">ReBloom</span
+              ><span class="chip" style="border: 1px solid #cfd8d2">ES · EN</span>
+            </div>
+            <div class="photo"><span class="chip ia">IA · 90%</span></div>
+            <div class="card">
+              <div class="mini">Material · Calidad</div>
+              <div class="t" style="font-size: 1.2rem">Cartón · Apto</div>
+              <div class="mini" style="margin-top: 2px">
+                80 kg aprox. · <span class="acc">Corregir</span>
+              </div>
+            </div>
+            <div class="card best offer">
+              <div>
+                <div class="t">Acopio Sur</div>
+                <div class="mini">4 km · 14 abr</div>
+              </div>
+              <div class="neto">212,00</div>
+            </div>
+            <div class="card offer">
+              <div>
+                <div class="t">Recicla Norte</div>
+                <div class="mini">9 km · 12 abr</div>
+              </div>
+              <div class="neto">188,00</div>
+            </div>
+            <button class="btn" type="button">Elegir Acopio Sur</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= C ================= -->
+      <section class="dir">
+        <div>
+          <span class="tag">Alternativa</span>
+          <h2>C · Brote editorial</h2>
+          <p class="c">
+            <b>Concepto:</b> el reciclaje como oficio con orgullo. Fondo crema como papel, títulos
+            con serif suave, formas de hoja y gotas del logo como patrón. Más emotiva y memorable
+            para el jurado, pero con más riesgo de lectura al sol y de recargar.
+          </p>
+
+          <h3>Paleta</h3>
+          <div class="sw">
+            <div>
+              <i style="background: #fff8ec; border-bottom: 1px solid #e6d9bd"></i
+              ><b>Crema #FFF8EC</b><span>Fondo</span>
+            </div>
+            <div>
+              <i style="background: #fffdf7; border-bottom: 1px solid #e6d9bd"></i
+              ><b>Papel #FFFDF7</b><span>Tarjetas</span>
+            </div>
+            <div>
+              <i style="background: #14281f"></i><b>Tinta #14281F</b><span>Texto principal</span>
+            </div>
+            <div>
+              <i style="background: #05583a"></i><b>Bosque #05583A</b><span>Botón, títulos</span>
+            </div>
+            <div>
+              <i style="background: #b84a00"></i><b>Terracota #B84A00</b
+              ><span>Énfasis, mejor oferta</span>
+            </div>
+            <div>
+              <i style="background: #ffb116"></i><b>Ámbar #FFB116</b
+              ><span>Gotas decorativas, foco</span>
+            </div>
+            <div>
+              <i style="background: #8cc026"></i><b>Lima #8CC026</b><span>Patrón de hojas</span>
+            </div>
+            <div><i style="background: #e6d9bd"></i><b>Arena #E6D9BD</b><span>Bordes</span></div>
+          </div>
+
+          <h3>Contraste comprobado</h3>
+          <table>
+            <tr>
+              <th>Combinación</th>
+              <th>Ratio</th>
+              <th>Uso</th>
+            </tr>
+            <tr>
+              <td>Tinta sobre crema</td>
+              <td class="ok">14,70</td>
+              <td>Texto (AAA)</td>
+            </tr>
+            <tr>
+              <td>Bosque sobre crema</td>
+              <td class="ok">8,07</td>
+              <td>Títulos y cifras (AAA)</td>
+            </tr>
+            <tr>
+              <td>Terracota sobre crema</td>
+              <td class="ok">4,95</td>
+              <td>Énfasis (AA, solo ≥14 px negrita)</td>
+            </tr>
+          </table>
+
+          <h3>Tipografías (OFL)</h3>
+          <div class="fonts">
+            <div>
+              <span style="font: 700 1.5rem Fraunces">Fraunces</span
+              ><small>Títulos · serif suave con carácter</small>
+            </div>
+            <div>
+              <span style="font: 500 1.2rem 'DM Sans'">DM Sans</span
+              ><small>Texto · limpia, buena lectura en pantalla</small>
+            </div>
+          </div>
+
+          <h3>Forma y estilo</h3>
+          <ul class="l">
+            <li>Esquinas asimétricas (hoja): 26 px y 8 px alternadas.</li>
+            <li>Íconos de trazo medio con terminaciones redondeadas; gotas ámbar como adorno.</li>
+            <li>Patrón de hoja muy tenue de fondo, sin tocar la zona de texto.</li>
+          </ul>
+          <h3>Tono</h3>
+          <ul class="l">
+            <li>ES: cálido y con orgullo — “Tu lote vale más de lo que crees”.</li>
+            <li>EN: “Your batch is worth more than you think”.</li>
+          </ul>
+          <h3>Se evita</h3>
+          <ul class="l">
+            <li>Serif en cifras pequeñas y tablas: se leen peor al sol y en celulares viejos.</li>
+            <li>Adornos que compitan con la foto del lote y los importes.</li>
+          </ul>
+        </div>
+        <div class="phone">
+          <div class="screen C">
+            <div class="bar">
+              <span class="t" style="font-size: 1.15rem; color: #05583a">ReBloom</span
+              ><span class="chip" style="border: 1.5px solid #e6d9bd">ES · EN</span>
+            </div>
+            <div class="photo"><span class="chip ia">IA · 90%</span></div>
+            <div class="card">
+              <div class="mini">Material · Calidad</div>
+              <div class="t" style="font-size: 1.3rem">Cartón · Apto</div>
+              <div class="mini" style="margin-top: 2px">
+                80 kg aprox. · <span class="acc">Corregir</span>
+              </div>
+            </div>
+            <div class="card best offer">
+              <div>
+                <div class="t">Acopio Sur</div>
+                <div class="mini">4 km · 14 abr</div>
+              </div>
+              <div class="neto">Bs 212</div>
+            </div>
+            <div class="card offer">
+              <div>
+                <div class="t">Recicla Norte</div>
+                <div class="mini">9 km · 12 abr</div>
+              </div>
+              <div class="neto">Bs 188</div>
+            </div>
+            <button class="btn" type="button">Elegir Acopio Sur</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="rec-box">
+        <b>Recomendación: A · Campo vivo.</b> Es la más fiel al logo (redondeado, verde + naranja),
+        la que mejor resiste el sol y los guantes, y el naranja queda reservado a la acción de
+        dinero. Si quieres, se puede tomar la tabla monoespaciada de B para el panel del centro. Las
+        cifras de las maquetas (Bs 212, 80 kg, 90 %) son ejemplos, no datos medidos.
+      </div>
+    </div>
+  </body>
+</html>

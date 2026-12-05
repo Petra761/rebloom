@@ -1,0 +1,109 @@
+# Plantilla de CI. Copiar a .github/workflows/ci.yml y borrar los jobs
+# de las aplicaciones que no existan. El CD no va aquí: lo hace el servicio.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  DOTNET_VERSION: "10.0.x"
+
+jobs:
+  formato:
+    name: Formato (Prettier y CSharpier)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: pnpm install --frozen-lockfile
+      - run: dotnet tool restore
+      - name: Prettier
+        run: pnpm exec prettier --check .
+      - name: CSharpier
+        run: dotnet csharpier check .
+
+  secretos:
+    name: Secretos (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest \
+            detect --source /repo --redact --verbose
+
+  frontend:
+    name: Frontend (lint, idiomas, build, pruebas)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm i18n:check
+      - run: pnpm build
+      - run: pnpm test --run
+
+  # Copiar el job "frontend" para landing/ y mobile/ si existen,
+  # cambiando working-directory y los comandos que correspondan.
+
+  backend:
+    name: Backend (build y pruebas)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: dotnet restore
+      - run: dotnet build --no-restore --configuration Release
+      - name: Pruebas rápidas
+        run: dotnet test --no-build --configuration Release --filter "Category!=Diagnostico"
+
+  diagnostico:
+    name: Pruebas de diagnóstico (no bloquean)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: dotnet test --filter "Category=Diagnostico" --logger "trx;LogFileName=diagnostico.trx" --results-directory resultados
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informe-diagnostico
+          path: backend/resultados

@@ -47,13 +47,11 @@ Lo comprobamos mediante pruebas de clasificación de materiales, comparación de
 
 Cifras citadas por la organización del reto:
 
-| Dato | Fuente |
-|---|---|
-| 300 de los 343 municipios depositan sus residuos en botaderos ilegales; solo 43 tienen relleno sanitario | Correo del Sur, 26/07/2026 y eju.tv, 28/07/2026 |
-| Cerca del 48 % de los residuos corresponde a material seco, como plástico, papel, vidrio, textiles y metales | Diagnóstico Nacional de la Gestión Integral de Residuos Sólidos (2025), MMAyA |
-| El 1 de mayo de 2026 se detuvo la recolección de basura en Cochabamba debido al cierre del botadero de K'ara K'ara | Los Tiempos, 05/05/2026 |
-
-
+| Dato                                                                                                               | Fuente                                                                        |
+| ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| 300 de los 343 municipios depositan sus residuos en botaderos ilegales; solo 43 tienen relleno sanitario           | Correo del Sur, 26/07/2026 y eju.tv, 28/07/2026                               |
+| Cerca del 48 % de los residuos corresponde a material seco, como plástico, papel, vidrio, textiles y metales       | Diagnóstico Nacional de la Gestión Integral de Residuos Sólidos (2025), MMAyA |
+| El 1 de mayo de 2026 se detuvo la recolección de basura en Cochabamba debido al cierre del botadero de K'ara K'ara | Los Tiempos, 05/05/2026                                                       |
 
 ### Problema específico
 
@@ -121,12 +119,12 @@ El valor del sistema está en combinar:
 
 El MVP contempla cuatro actores principales.
 
-| Actor | Responsabilidades | Funcionalidades |
-|---|---|---|
-| **Negocio generador** | Ofrecer materiales reciclables disponibles | Publicar mediante fotografía o texto, confirmar clasificación y consultar el estado de retiro |
-| **Persona recicladora de base** | Encontrar, reservar y recoger materiales | Consultar lotes cercanos, filtrar por material, reservar, confirmar recogida y consultar precios |
-| **Centro de acopio** | Comprar y recibir materiales reciclables | Publicar precios, requisitos de calidad y cantidades mínimas; confirmar peso y recepción |
-| **Administrador** | Supervisar el funcionamiento de la plataforma | Administrar usuarios, verificar organizaciones, revisar incidencias y consultar indicadores |
+| Actor                           | Responsabilidades                             | Funcionalidades                                                                                  |
+| ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Negocio generador**           | Ofrecer materiales reciclables disponibles    | Publicar mediante fotografía o texto, confirmar clasificación y consultar el estado de retiro    |
+| **Persona recicladora de base** | Encontrar, reservar y recoger materiales      | Consultar lotes cercanos, filtrar por material, reservar, confirmar recogida y consultar precios |
+| **Centro de acopio**            | Comprar y recibir materiales reciclables      | Publicar precios, requisitos de calidad y cantidades mínimas; confirmar peso y recepción         |
+| **Administrador**               | Supervisar el funcionamiento de la plataforma | Administrar usuarios, verificar organizaciones, revisar incidencias y consultar indicadores      |
 
 ### Consideraciones sobre los actores
 
@@ -197,17 +195,17 @@ El sistema actualiza los indicadores con los kilogramos efectivamente recibidos 
 
 ### Estados de un lote
 
-| Estado | Descripción |
-|---|---|
-| Borrador | Registro todavía no publicado |
-| Publicado | Material disponible para recuperación |
-| Reserva pendiente | Solicitud esperando validación del servidor |
-| Reservado | Reserva confirmada |
-| Recogido | El reciclador confirmó que retiró el material |
-| Entregado | Material presentado en el centro de acopio |
-| Recibido | El centro confirmó el peso y la recepción |
+| Estado                 | Descripción                                   |
+| ---------------------- | --------------------------------------------- |
+| Borrador               | Registro todavía no publicado                 |
+| Publicado              | Material disponible para recuperación         |
+| Reserva pendiente      | Solicitud esperando validación del servidor   |
+| Reservado              | Reserva confirmada                            |
+| Recogido               | El reciclador confirmó que retiró el material |
+| Entregado              | Material presentado en el centro de acopio    |
+| Recibido               | El centro confirmó el peso y la recepción     |
 | Rechazado parcialmente | Parte del material no cumplió las condiciones |
-| Cerrado | Operación finalizada |
+| Cerrado                | Operación finalizada                          |
 
 Los kilogramos publicados, recogidos y aceptados se contabilizan por separado.
 
@@ -217,17 +215,17 @@ Los kilogramos publicados, recogidos y aceptados se contabilizan por separado.
 
 La IA debe mejorar la experiencia de publicación y clasificación. No debe controlar operaciones que pueden resolverse mediante reglas convencionales.
 
-| Módulo | IA | Justificación |
-|---|---|---|
-| Identificación de materiales mediante fotografías | Sí | Permite identificar materiales sin exigir conocimientos técnicos al generador |
-| Detección de contaminación visible | Sí | Ayuda a reconocer posibles mezclas y residuos no aprovechables |
-| Interpretación de descripciones | Sí | Convierte texto o instrucciones en registros estructurados |
-| Transcripción de audio | Sí, opcional | Facilita publicar sin escribir |
-| Cálculo de precios | No | Se realiza mediante datos vigentes de los centros de acopio |
-| Cálculo de valores estimados | No | Se obtiene mediante fórmulas y cantidades declaradas o pesadas |
-| Geolocalización | No | Se utilizan coordenadas y servicios geográficos |
-| Reservas y estados | No | Se implementan mediante lógica del backend |
-| Sincronización offline | No | Se implementa mediante almacenamiento local y reglas de sincronización |
+| Módulo                                            | IA           | Justificación                                                                 |
+| ------------------------------------------------- | ------------ | ----------------------------------------------------------------------------- |
+| Identificación de materiales mediante fotografías | Sí           | Permite identificar materiales sin exigir conocimientos técnicos al generador |
+| Detección de contaminación visible                | Sí           | Ayuda a reconocer posibles mezclas y residuos no aprovechables                |
+| Interpretación de descripciones                   | Sí           | Convierte texto o instrucciones en registros estructurados                    |
+| Transcripción de audio                            | Sí, opcional | Facilita publicar sin escribir                                                |
+| Cálculo de precios                                | No           | Se realiza mediante datos vigentes de los centros de acopio                   |
+| Cálculo de valores estimados                      | No           | Se obtiene mediante fórmulas y cantidades declaradas o pesadas                |
+| Geolocalización                                   | No           | Se utilizan coordenadas y servicios geográficos                               |
+| Reservas y estados                                | No           | Se implementan mediante lógica del backend                                    |
+| Sincronización offline                            | No           | Se implementa mediante almacenamiento local y reglas de sincronización        |
 
 ### Clasificación mediante IA
 
@@ -319,12 +317,12 @@ Los datos de los materiales tendrán identificadores estandarizados para evitar 
 
 Ejemplo:
 
-| Identificador | Español | Inglés |
-|---|---|---|
-| PET | Botellas PET | PET bottles |
-| CARDBOARD | Cartón | Cardboard |
-| MIXED | Material mezclado | Mixed material |
-| CONTAMINATED | Contaminado | Contaminated |
+| Identificador | Español           | Inglés         |
+| ------------- | ----------------- | -------------- |
+| PET           | Botellas PET      | PET bottles    |
+| CARDBOARD     | Cartón            | Cardboard      |
+| MIXED         | Material mezclado | Mixed material |
+| CONTAMINATED  | Contaminado       | Contaminated   |
 
 El idioma seleccionado también se enviará al asistente de IA para que responda correctamente.
 
@@ -374,13 +372,13 @@ El funcionamiento offline será limitado y transparente.
 
 ### Tecnologías propuestas
 
-| Tecnología | Uso |
-|---|---|
-| PWA | Aplicación web instalable |
-| Service Worker | Almacenamiento de recursos de la aplicación |
-| IndexedDB | Datos locales y operaciones pendientes |
-| Dexie.js | Administración de IndexedDB |
-| Sincronización al recuperar conexión | Envío de operaciones pendientes |
+| Tecnología                           | Uso                                         |
+| ------------------------------------ | ------------------------------------------- |
+| PWA                                  | Aplicación web instalable                   |
+| Service Worker                       | Almacenamiento de recursos de la aplicación |
+| IndexedDB                            | Datos locales y operaciones pendientes      |
+| Dexie.js                             | Administración de IndexedDB                 |
+| Sincronización al recuperar conexión | Envío de operaciones pendientes             |
 
 El funcionamiento offline no reemplaza al servidor: permite continuar determinadas tareas y sincronizarlas posteriormente.
 
@@ -436,21 +434,21 @@ La zona piloto se seleccionará según la disponibilidad de negocios, reciclador
 
 ### Funcionalidades esenciales
 
-| Funcionalidad | Prioridad |
-|---|---|
-| Registro de los tres tipos de usuario | Esencial |
-| Publicación con fotografía y texto | Esencial |
-| Clasificación mediante IA | Esencial |
-| Confirmación humana | Esencial |
-| Mapa y listado de oportunidades | Esencial |
-| Reservas con validación del servidor | Esencial |
-| Confirmación de recolección | Esencial |
-| Tablero de precios de centros de acopio | Esencial |
-| Confirmación de peso y recepción | Esencial |
-| Dashboard de impacto | Esencial |
-| Español e inglés | Esencial |
-| Consulta offline de datos guardados | Esencial |
-| Borradores y sincronización | Esencial |
+| Funcionalidad                           | Prioridad |
+| --------------------------------------- | --------- |
+| Registro de los tres tipos de usuario   | Esencial  |
+| Publicación con fotografía y texto      | Esencial  |
+| Clasificación mediante IA               | Esencial  |
+| Confirmación humana                     | Esencial  |
+| Mapa y listado de oportunidades         | Esencial  |
+| Reservas con validación del servidor    | Esencial  |
+| Confirmación de recolección             | Esencial  |
+| Tablero de precios de centros de acopio | Esencial  |
+| Confirmación de peso y recepción        | Esencial  |
+| Dashboard de impacto                    | Esencial  |
+| Español e inglés                        | Esencial  |
+| Consulta offline de datos guardados     | Esencial  |
+| Borradores y sincronización             | Esencial  |
 
 ### Funcionalidades secundarias
 
@@ -483,14 +481,14 @@ El impacto se medirá utilizando operaciones verificables.
 
 ### Indicadores principales
 
-| Indicador | Qué mide |
-|---|---|
-| Lotes publicados | Material ofrecido por los generadores |
-| Lotes reservados | Oportunidades tomadas por recicladores |
-| Lotes recogidos | Material retirado de su origen |
-| Kg recogidos | Peso declarado o pesado durante la recogida |
-| Kg aceptados | Peso confirmado por los centros de acopio |
-| Kg rechazados | Material que no cumple los requisitos |
+| Indicador                   | Qué mide                                        |
+| --------------------------- | ----------------------------------------------- |
+| Lotes publicados            | Material ofrecido por los generadores           |
+| Lotes reservados            | Oportunidades tomadas por recicladores          |
+| Lotes recogidos             | Material retirado de su origen                  |
+| Kg recogidos                | Peso declarado o pesado durante la recogida     |
+| Kg aceptados                | Peso confirmado por los centros de acopio       |
+| Kg rechazados               | Material que no cumple los requisitos           |
 | Valor comercial referencial | Valor calculado según peso y precios publicados |
 
 El indicador principal será:
@@ -503,15 +501,15 @@ Tampoco se afirmará que todo el material aceptado fue transformado en nuevos pr
 
 ### Supuestos por validar
 
-| Supuesto | Método de validación |
-|---|---|
-| Los negocios tienen materiales reciclables que ofrecerían gratuitamente si el retiro fuera sencillo | Entrevistas a negocios |
-| Las personas recicladoras utilizan smartphones | Entrevistas o pruebas con recicladores |
-| Las recicladoras consideran útil consultar oportunidades cercanas | Prueba con usuarios |
-| Los centros de acopio publicarán precios y requisitos | Entrevista y cotización |
-| La IA facilita la clasificación | Pruebas comparativas |
-| El modo offline es útil | Simulación de pérdida de conexión |
-| Las publicaciones permiten reducir recorridos improductivos | Seguimiento de operaciones piloto |
+| Supuesto                                                                                            | Método de validación                   |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Los negocios tienen materiales reciclables que ofrecerían gratuitamente si el retiro fuera sencillo | Entrevistas a negocios                 |
+| Las personas recicladoras utilizan smartphones                                                      | Entrevistas o pruebas con recicladores |
+| Las recicladoras consideran útil consultar oportunidades cercanas                                   | Prueba con usuarios                    |
+| Los centros de acopio publicarán precios y requisitos                                               | Entrevista y cotización                |
+| La IA facilita la clasificación                                                                     | Pruebas comparativas                   |
+| El modo offline es útil                                                                             | Simulación de pérdida de conexión      |
+| Las publicaciones permiten reducir recorridos improductivos                                         | Seguimiento de operaciones piloto      |
 
 ### Validación inicial
 
@@ -571,19 +569,19 @@ No se condicionará el acceso básico de los recicladores a una suscripción de 
 
 ## 13. Riesgos y mitigaciones
 
-| Riesgo | Mitigación |
-|---|---|
-| La IA clasifica incorrectamente | Confirmación humana y clasificación manual |
-| La fotografía no permite determinar el peso | Cantidad declarada y pesaje físico |
-| Los negocios no quieren utilizar aplicaciones | Publicación simplificada y posibilidad de ayuda por el reciclador |
+| Riesgo                                           | Mitigación                                                            |
+| ------------------------------------------------ | --------------------------------------------------------------------- |
+| La IA clasifica incorrectamente                  | Confirmación humana y clasificación manual                            |
+| La fotografía no permite determinar el peso      | Cantidad declarada y pesaje físico                                    |
+| Los negocios no quieren utilizar aplicaciones    | Publicación simplificada y posibilidad de ayuda por el reciclador     |
 | Los recicladores no encuentran suficientes lotes | Piloto en una zona reducida y con generadores previamente contactados |
-| Los precios están desactualizados | Mostrar fecha de actualización y vigencia |
-| Dos recicladores reservan el mismo lote | Validación atómica de la reserva en el servidor |
-| Se pierde la conexión | Datos locales y sincronización posterior |
-| Una reserva offline entra en conflicto | Marcarla como pendiente hasta su validación en servidor |
-| Se publica información privada | Ubicación aproximada y acceso controlado |
-| El material está contaminado | Inspección física al recoger |
-| No existe una acopiadora interesada | Validar compradores antes de presentar el modelo de operación |
+| Los precios están desactualizados                | Mostrar fecha de actualización y vigencia                             |
+| Dos recicladores reservan el mismo lote          | Validación atómica de la reserva en el servidor                       |
+| Se pierde la conexión                            | Datos locales y sincronización posterior                              |
+| Una reserva offline entra en conflicto           | Marcarla como pendiente hasta su validación en servidor               |
+| Se publica información privada                   | Ubicación aproximada y acceso controlado                              |
+| El material está contaminado                     | Inspección física al recoger                                          |
+| No existe una acopiadora interesada              | Validar compradores antes de presentar el modelo de operación         |
 
 ---
 
@@ -641,8 +639,6 @@ Durante la demo también se mostrará:
 - Registro de una acción pendiente.
 - Recuperación de la conexión.
 - Sincronización y confirmación del servidor.
-
-
 
 ---
 

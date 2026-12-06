@@ -1,0 +1,146 @@
+/*
+ * Sistema de movimiento de ReBloom.
+ * - Duraciones y curva base: tokens.css. Aquí solo se agregan curvas y keyframes.
+ * - Solo se anima transform y opacity (se mantienen en el compositor).
+ * - El movimiento se activa dentro de prefers-reduced-motion: no-preference; sin él,
+ *   todo queda quieto en su estado final.
+ */
+:root {
+  /* Rebote corto, tipo resorte, escrito con linear() */
+  --curva-rebote: linear(0, 0.22 8%, 0.55 17%, 0.9 28%, 1.07 37%, 1.11 44%, 1.05 56%, 0.99 68%, 1);
+  --curva-salida: cubic-bezier(0.4, 0, 1, 1);
+  --duracion-icono: 640ms;
+  --escalonado: 50ms;
+}
+
+@keyframes mv-aparecer {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes mv-surgir {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@keyframes mv-bajar {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes mv-elegido {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 0.94;
+  }
+  70% {
+    scale: 1.04;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes mv-sacudir {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+
+@keyframes mv-salir-izquierda {
+  to {
+    opacity: 0;
+    translate: -18% 0;
+  }
+}
+@keyframes mv-entrar-derecha {
+  from {
+    opacity: 0;
+    translate: 18% 0;
+  }
+}
+@keyframes mv-salir-derecha {
+  to {
+    opacity: 0;
+    translate: 18% 0;
+  }
+}
+@keyframes mv-entrar-izquierda {
+  from {
+    opacity: 0;
+    translate: -18% 0;
+  }
+}
+@keyframes mv-desvanecer {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mv-aparecer-suave {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Entrada de un bloque; --i escalona hermanos (lo pone el componente) */
+.mv-entrar {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mv-aparecer var(--duracion-lenta) var(--curva) both;
+    animation-delay: calc(var(--i, 0) * var(--escalonado));
+  }
+}
+
+.mv-surgir {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mv-surgir var(--duracion-lenta) var(--curva-rebote) both;
+    animation-delay: calc(var(--i, 0) * var(--escalonado));
+  }
+}
+
+/* ---- Transiciones entre pantallas (View Transitions) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) {
+    animation-duration: var(--duracion-lenta);
+    animation-timing-function: var(--curva);
+  }
+
+  html[data-direccion='avanzar']::view-transition-old(root) {
+    animation: var(--duracion-normal) var(--curva-salida) both mv-salir-izquierda;
+  }
+  html[data-direccion='avanzar']::view-transition-new(root) {
+    animation: var(--duracion-lenta) var(--curva) both mv-entrar-derecha;
+  }
+  html[data-direccion='volver']::view-transition-old(root) {
+    animation: var(--duracion-normal) var(--curva-salida) both mv-salir-derecha;
+  }
+  html[data-direccion='volver']::view-transition-new(root) {
+    animation: var(--duracion-lenta) var(--curva) both mv-entrar-izquierda;
+  }
+  /* Entre pestañas de la misma barra: fundido corto, sin desplazamiento */
+  html[data-direccion='lado']::view-transition-old(root) {
+    animation: var(--duracion-rapida) linear both mv-desvanecer;
+  }
+  html[data-direccion='lado']::view-transition-new(root) {
+    animation: var(--duracion-normal) var(--curva) both mv-aparecer-suave;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

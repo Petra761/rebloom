@@ -1,10 +1,15 @@
 @import './fuentes.css';
 @import './tokens.css';
+@import '../movimiento/movimiento.css';
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -30,56 +35,31 @@ h1 {
   font-size: var(--texto-2xl);
 }
 
-/* Botón principal: naranja con texto oscuro y sombra "apoyada". Una sola acción naranja por pantalla. */
-button {
-  min-height: var(--tactil-min);
-  padding: 0 var(--esp-5);
+h2 {
+  font-size: var(--texto-xl);
+}
+
+p {
+  margin: 0;
+}
+
+/* Los botones y campos toman su aspecto de src/components; aquí solo se normalizan */
+button,
+input,
+select,
+textarea {
   font: inherit;
-  font-weight: var(--peso-fuerte);
-  color: var(--color-tinta-sobre-acento);
-  background: var(--color-accion);
-  border: none;
-  border-radius: var(--radio-md);
-  box-shadow: var(--sombra-boton);
-  cursor: pointer;
-  transition: transform var(--duracion-rapida) var(--curva);
-}
-
-button:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: var(--sombra-boton-presionado);
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-button.secundario {
-  color: var(--color-bosque);
-  background: var(--color-superficie);
-  border: var(--borde-fuerte) solid var(--color-borde);
-  box-shadow: none;
-}
-
-select {
-  min-height: var(--tactil-min);
-  padding: 0 var(--esp-3);
-  font: inherit;
-  color: var(--color-tinta);
-  background: var(--color-superficie);
-  border: var(--borde-fuerte) solid var(--color-borde);
-  border-radius: var(--radio-sm);
+  color: inherit;
 }
 
 :focus-visible {
   outline: var(--borde-fuerte) solid var(--color-foco);
   outline-offset: 2px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
+/* El título recibe el foco al navegar para el lector de pantalla; no es un control */
+[data-titulo-pagina]:focus-visible {
+  outline: none;
 }
+
+/* El movimiento se activa caso por caso dentro de cada componente
+   (prefers-reduced-motion: no-preference); no hay un apagado global. */

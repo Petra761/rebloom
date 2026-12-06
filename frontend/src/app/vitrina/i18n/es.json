@@ -1,0 +1,111 @@
+{
+  "titulo": "Vitrina",
+  "bajada": "Componentes y animaciones de ReBloom. Solo existe en modo desarrollo.",
+  "nav": {
+    "etiqueta": "Secciones de la vitrina",
+    "iconos": "Íconos",
+    "componentes": "Componentes",
+    "movimiento": "Movimiento"
+  },
+  "iconos": {
+    "ayuda": "Pasa el puntero o toca un ícono para ver su animación.",
+    "repetir": "Animar todos",
+    "continuas": "Animaciones continuas",
+    "continuas_ayuda": "Solo mientras algo dura: sincronizar, cuenta regresiva, escuchar, IA pensando.",
+    "logo": "Logo",
+    "repetir_logo": "Repetir el logo"
+  },
+  "secciones": {
+    "botones": "Botones",
+    "chips": "Chips de estado y material",
+    "avisos": "Avisos y bandas",
+    "formulario": "Formulario",
+    "tarjetas": "Tarjetas",
+    "carga": "Carga",
+    "resultado": "Resultado"
+  },
+  "botones": {
+    "principal": "Publicar lote",
+    "secundario": "Agregar foto",
+    "texto": "Corregir algo",
+    "cargando": "Enviando…",
+    "simular_carga": "Simular envío",
+    "deshabilitado": "Sin conexión",
+    "editar": "Editar"
+  },
+  "chips": {
+    "siguiente_estado": "Siguiente estado",
+    "siguiente_material": "Siguiente material",
+    "ia": "Sugerencia de la IA",
+    "estimado": "Estimado",
+    "confirmado": "Confirmado",
+    "prueba": "Datos de prueba",
+    "pendiente_envio": "Pendiente de enviar"
+  },
+  "estados": {
+    "borrador": "Borrador",
+    "publicado": "Publicado",
+    "pendiente": "Pendiente de validar",
+    "reservado": "Reservado",
+    "recogido": "Recogido",
+    "entregado": "Entregado",
+    "recibido": "Recibido",
+    "rechazado": "Rechazado en parte",
+    "cerrado": "Cerrado"
+  },
+  "materiales": {
+    "PET": "PET",
+    "CARDBOARD": "Cartón",
+    "MIXED": "Mezclado",
+    "CONTAMINATED": "Contaminado",
+    "UNKNOWN": "No identificado"
+  },
+  "avisos": {
+    "info_titulo": "Una foto ayuda",
+    "info": "El reciclador decide mejor si ve el material.",
+    "alerta_titulo": "El reciclador avisó: no coincidía",
+    "alerta": "\"Eran 3 bolsas, no 5.\"",
+    "error_titulo": "No pudimos publicar",
+    "error": "Revisa los datos e intenta de nuevo.",
+    "exito_titulo": "Recepción confirmada",
+    "exito": "70 kg aceptados.",
+    "banda_prueba": "Datos de prueba",
+    "banda_sin_conexion": "Sin conexión: precios guardados hoy 15:00"
+  },
+  "formulario": {
+    "correo": "Correo",
+    "correo_ayuda": "Lo usarás para entrar.",
+    "correo_error": "Escribe un correo válido.",
+    "validar": "Validar",
+    "material": "1. Material",
+    "no_se": "No sé",
+    "tipo": "2. ¿Qué tipo de PET?",
+    "tipo_agua": "Botellas de agua",
+    "tipo_soda": "Botellas de soda",
+    "tipo_aceite": "Botellones de aceite",
+    "limpieza": "¿Está limpio?",
+    "limpio": "Limpio",
+    "algo_sucio": "Algo sucio",
+    "sucio": "Sucio",
+    "bolsas": "Bolsas"
+  },
+  "tarjetas": {
+    "recargar": "Volver a cargar",
+    "lote": "{{cantidad}} bolsas · {{material}}",
+    "zona": "a {{km}} km",
+    "elegir": "Toca una tarjeta para elegirla."
+  },
+  "resultado": {
+    "titulo": "¡Tu lote está publicado!",
+    "texto": "Los recicladores de tu zona ya lo pueden ver.",
+    "repetir": "Repetir"
+  },
+  "movimiento": {
+    "ayuda": "Avanzar desliza la pantalla nueva desde la derecha; volver la trae desde la izquierda. Entre pestañas hay un fundido corto.",
+    "avanzar": "Ver el detalle de un lote",
+    "detalle_titulo": "Detalle del lote",
+    "detalle_texto": "Usa la flecha de arriba para volver: la pantalla anterior entra desde la izquierda.",
+    "volver": "Volver a la vitrina",
+    "reducir": "Con \"reducir movimiento\" activado en el sistema, todo queda quieto en su estado final."
+  }
+}

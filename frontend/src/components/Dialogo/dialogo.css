@@ -1,0 +1,55 @@
+.dialogo {
+  width: min(100% - 2 * var(--esp-4), 400px);
+  padding: var(--esp-5);
+  color: var(--color-tinta);
+  background: var(--color-superficie);
+  border: 0;
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-flotante);
+  text-align: center;
+}
+.dialogo[open] {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+}
+/* Sin esto, desplazar sobre el fondo o dentro del diálogo mueve la página de atrás */
+.dialogo:modal {
+  overscroll-behavior: contain;
+}
+.dialogo::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--color-tinta) 45%, transparent);
+}
+
+.dialogo-icono {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: var(--color-alerta);
+  background: var(--color-alerta-fondo);
+  border-radius: var(--radio-pildora);
+}
+.dialogo-titulo {
+  font-size: var(--texto-xl);
+}
+.dialogo-texto {
+  color: var(--color-texto-secundario);
+}
+.dialogo-acciones {
+  display: grid;
+  gap: var(--esp-2);
+  width: 100%;
+  margin-top: var(--esp-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialogo[open] {
+    animation: mv-surgir var(--duracion-lenta) var(--curva-rebote);
+  }
+  .dialogo[open]::backdrop {
+    animation: mv-aparecer-suave var(--duracion-normal) var(--curva);
+  }
+}

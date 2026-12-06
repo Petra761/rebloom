@@ -1,0 +1,271 @@
+/* ---- Barra superior ---- */
+.barra-app {
+  position: sticky;
+  top: 0;
+  z-index: var(--capa-barra);
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 64px;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-tarjeta);
+  /* Grupo propio: no se desliza con el contenido al cambiar de pantalla */
+  view-transition-name: barra-app;
+}
+.barra-app .logo {
+  height: 40px;
+}
+.barra-app .espacio,
+.barra-app-titulo {
+  flex: 1;
+}
+.barra-app-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-titulo);
+  line-height: 1.1;
+  color: var(--color-bosque);
+}
+.barra-app-fin {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+/* La flecha del sprite apunta a la derecha: volver la refleja */
+.boton-volver .icono {
+  scale: -1 1;
+}
+
+/* ---- Estado de red ---- */
+.estado-red {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-1) var(--esp-2);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-bosque);
+}
+.estado-red[data-en-linea='false'] {
+  color: var(--color-naranja-oscuro);
+}
+.estado-red-punto {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-lima);
+  transition: background-color var(--duracion-normal) var(--curva);
+}
+.estado-red[data-en-linea='false'] .estado-red-punto {
+  background: var(--color-naranja);
+}
+/* Un halo que se expande al recuperar o perder la red */
+.estado-red-punto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: punto-halo 900ms var(--curva) 2;
+  }
+}
+@keyframes punto-halo {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+.estado-red-pendientes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+/* ---- Selector de idioma ---- */
+.selector-idioma {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  background: var(--estado-borrador-fondo);
+  border-radius: var(--radio-pildora);
+}
+.selector-idioma button {
+  position: relative;
+  z-index: 1;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 var(--esp-2);
+  font: inherit;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-titulo);
+  color: var(--color-texto-secundario);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radio-pildora);
+  cursor: pointer;
+  transition: color var(--duracion-normal) var(--curva);
+}
+.selector-idioma button[aria-pressed='true'] {
+  color: var(--color-tinta-sobre-acento);
+}
+.selector-idioma button:focus-visible {
+  outline: var(--borde-fuerte) solid var(--color-foco);
+}
+.selector-idioma-marca {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  background: var(--color-lima);
+  border-radius: var(--radio-pildora);
+  transition: translate var(--duracion-lenta) var(--curva-rebote);
+}
+.selector-idioma[data-elegido='1'] .selector-idioma-marca {
+  translate: 100% 0;
+}
+
+/* ---- Navegación por rol ---- */
+.nav-inferior {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--capa-barra);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-superficie);
+  box-shadow: 0 -2px 0 var(--color-borde);
+  view-transition-name: nav-inferior;
+}
+.nav-item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: var(--esp-2) var(--esp-1);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duracion-normal) var(--curva);
+}
+/* Marca de la pestaña activa: crece desde el centro */
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 4px;
+  border-radius: 0 0 var(--radio-pildora) var(--radio-pildora);
+  background: var(--color-bosque);
+  scale: 0 1;
+  transition: scale var(--duracion-lenta) var(--curva-rebote);
+}
+.nav-item[aria-current='page'] {
+  color: var(--color-bosque);
+}
+.nav-item[aria-current='page']::before {
+  scale: 1 1;
+}
+.nav-item:active .icono {
+  scale: 0.88;
+}
+.nav-item:focus-visible {
+  outline: var(--borde-fuerte) solid var(--color-foco);
+  outline-offset: -3px;
+}
+
+.nav-lateral {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-1);
+  padding: var(--esp-4) var(--esp-3);
+  background: var(--color-superficie);
+  box-shadow: 2px 0 0 var(--color-borde);
+  view-transition-name: nav-lateral;
+}
+.nav-lateral .nav-item {
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: var(--esp-3);
+  min-height: var(--tactil-min);
+  padding: 0 var(--esp-4);
+  font-size: var(--texto-base);
+  border-radius: var(--radio-md);
+}
+.nav-lateral .nav-item::before {
+  top: 22%;
+  bottom: 22%;
+  left: 0;
+  right: auto;
+  width: 4px;
+  height: auto;
+  border-radius: 0 var(--radio-pildora) var(--radio-pildora) 0;
+  scale: 1 0;
+}
+.nav-lateral .nav-item[aria-current='page'] {
+  background: var(--color-exito-fondo);
+}
+.nav-lateral .nav-item[aria-current='page']::before {
+  scale: 1 1;
+}
+@media (hover: hover) {
+  .nav-lateral .nav-item:hover {
+    background: var(--color-exito-fondo);
+  }
+}
+
+/* ---- Página ---- */
+.pagina {
+  display: grid;
+  gap: var(--esp-4);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--esp-5) var(--esp-4);
+}
+.pagina-movil {
+  max-width: var(--ancho-contenido);
+}
+.pagina-escritorio {
+  max-width: var(--ancho-escritorio);
+  padding: var(--esp-6);
+}
+.pagina-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+.pagina-titulo {
+  font-size: var(--texto-2xl);
+  outline: none;
+}
+.pagina-bajada {
+  margin: var(--esp-1) 0 0;
+  color: var(--color-texto-secundario);
+}
+.pagina-contenido {
+  display: grid;
+  gap: var(--esp-4);
+}
+.pagina-pie {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-3) 0 var(--esp-4);
+  background: linear-gradient(transparent, var(--color-fondo) 24%);
+}

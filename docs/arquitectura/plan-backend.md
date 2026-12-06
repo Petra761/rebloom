@@ -1,0 +1,202 @@
+# Plan del backend por partes
+
+Fecha de redacción: 05-12-2026
+
+Divide el trabajo de `backend/` en partes que se implementan, prueban e integran una a una. **No reemplaza al contrato:** rutas, DTOs, códigos de error y estados están en [contrato.md](contrato.md) (Parte A), y el modelo de datos en [base-de-datos.dbml](base-de-datos.dbml). Si una parte necesita cambiar algo de eso, se cambia primero el contrato por PR revisado por los tres.
+
+Dueño: Arnold, salvo `backend/Services/Ia/` (excepto la interfaz) y `backend/Plantillas/`, que son de Kevin.
+
+## Índice
+
+- [Cómo se trabaja cada parte](#cómo-se-trabaja-cada-parte)
+- [Dependencias](#dependencias)
+- [Parte 0: proyecto base](#parte-0-proyecto-base)
+- [Parte 1: base de datos, idempotencia y seed](#parte-1-base-de-datos-idempotencia-y-seed)
+- [Parte 2: autenticación y fotos](#parte-2-autenticación-y-fotos)
+- [Parte 3: IA con clasificador falso](#parte-3-ia-con-clasificador-falso)
+- [Parte 4: lotes](#parte-4-lotes)
+- [Parte 5: reservas](#parte-5-reservas)
+- [Parte 6: recogida, entrega y recepción](#parte-6-recogida-entrega-y-recepción)
+- [Parte 7: centros, precios e impacto](#parte-7-centros-precios-e-impacto)
+- [Parte 8: CI y despliegue](#parte-8-ci-y-despliegue)
+- [Opcional: entrar con Google](#opcional-entrar-con-google)
+- [Archivos compartidos](#archivos-compartidos)
+
+## Cómo se trabaja cada parte
+
+1. Rama `feature/backend-<parte>` desde `develop`.
+2. Propuesta aprobada antes de escribir código (skill `crear-endpoint`).
+3. Orden por capas: `Models → Data → Dtos → Repositories → Services → Controllers → Program.cs`. Un archivo por clase; los controladores solo llaman al servicio; la API devuelve DTOs, nunca entidades.
+4. Errores: el servicio lanza `ErrorDeNegocio(CodigosError.X, estado, detalle)`; el manejador global lo convierte en `ProblemDetails` con `codigo`. No se arman respuestas de error en los controladores.
+5. Autorización: sin atributo, todo endpoint pide token. Los públicos llevan `[AllowAnonymous]`; los de un rol, `[Authorize(Policy = Politicas.X)]`. Lo que depende del dueño del recurso (por ejemplo, "el reciclador que reservó") se comprueba en el servicio y responde `403 sin_permiso` o `404 no_encontrado`.
+6. Un ejemplo por endpoint en `backend/Rebloom.Api.http`.
+7. Terminado = compila, `pnpm test:backend` pasa, `dotnet csharpier check backend` pasa, se probó a mano un caso correcto, un error y (si aplica) una repetición con la misma `Idempotency-Key`. Después se recomienda el commit y se abre el PR.
+
+## Dependencias
+
+```mermaid
+flowchart LR
+    P0[0 Base] --> P1[1 BD, idempotencia, seed]
+    P1 --> P2[2 Auth y fotos]
+    P2 --> P3[3 IA falsa]
+    P2 --> P4[4 Lotes]
+    P3 --> P4
+    P4 --> P5[5 Reservas]
+    P5 --> P6[6 Recogida, entrega, recepción]
+    P4 --> P7[7 Centros, precios, impacto]
+    P6 --> P7
+    P7 --> P8[8 CI y despliegue]
+    P3 -.desbloquea.-> K[Kevin: IA real]
+    P2 -.desbloquea.-> H[Herberth: auth y publicar]
+```
+
+La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo pronto.
+
+---
+
+## Parte 0: proyecto base
+
+**Estado: hecha** (rama `backend`).
+
+| Pieza                                                          | Dónde                                                                                             |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Solución .NET 10 con controladores                             | `backend/Rebloom.slnx`, `backend/Rebloom.Api.csproj`                                              |
+| Arranque y dependencias                                        | `backend/Program.cs`                                                                              |
+| Errores con `codigo`                                           | `Infraestructura/ErrorDeNegocio.cs`, `CodigosError.cs`, `Problemas.cs`, `ManejadorErrores.cs`     |
+| JWT con claim `rol`, políticas y token obligatorio por defecto | `Infraestructura/JwtOpciones.cs`, `Roles.cs`, `Politicas.cs`, `ExtensionesServicios.cs`           |
+| CORS desde `CORS_ORIGENES`                                     | `Infraestructura/ExtensionesServicios.cs`                                                         |
+| OpenAPI con Bearer + interfaz Scalar en desarrollo             | `/openapi/v1.json`, `/scalar`                                                                     |
+| EF Core + Npgsql                                               | `Data/AppDbContext.cs` (sin entidades todavía)                                                    |
+| `GET /api/salud`                                               | `Controllers/SaludController.cs`, `Dtos/SaludDto.cs`                                              |
+| Variables                                                      | `backend/.env.example`; se cargan con DotNetEnv                                                   |
+| PostgreSQL local                                               | `docker-compose.yml` en la raíz                                                                   |
+| Pruebas                                                        | `backend/backend.Tests/` (xUnit + `WebApplicationFactory`)                                        |
+| Herramientas                                                   | `.config/dotnet-tools.json` (CSharpier, dotnet-ef)                                                |
+| Scripts                                                        | `pnpm dev:backend`, `build:backend`, `test:backend`; `format` y `format:check` incluyen CSharpier |
+
+`error_interno` (500) es un código nuevo que no está en el contrato: hay que sumarlo a la tabla de errores y a los idiomas del frontend.
+
+## Parte 1: base de datos, idempotencia y seed
+
+**Rama:** `feature/backend-base-datos`. **Desbloquea:** todo lo demás.
+
+- **Models:** una entidad por tabla del DBML (`Usuario`, `Organizacion`, `MiembroOrganizacion`, `Zona`, `Material`, `Foto`, `ClasificacionIa`, `Lote`, `UbicacionLote`, `Reserva`, `Recogida`, `Entrega`, `PrecioCentro`, `Incidencia`, `HistorialEstadoLote`, `ClaveIdempotencia`; las de evaluación de la IA, si Kevin las necesita). Enums de C# con los valores del contrato (`GENERATOR`, `PUBLISHED`…).
+- **Data:** una clase `IEntityTypeConfiguration<T>` por entidad (en `Data/Configuraciones/`, a aprobar) que fija nombres `snake_case`, tipos (`numeric`, `bytea`, `citext`), enums como texto, índices únicos parciales (`uq_reserva_activa_por_lote`, `uq_precio_vigente`) y `version` como token de concurrencia.
+- **Migración inicial:** `dotnet ef migrations add Inicial --project backend/Rebloom.Api.csproj`. Avisar al equipo al empezar y al integrar.
+- **Idempotencia:** filtro de acción para `POST` y `PUT` autenticados.
+  - Sin encabezado `Idempotency-Key` válido → `400 datos_invalidos` con `campos: ["Idempotency-Key"]`.
+  - Clave + usuario ya guardados con la misma ruta y el mismo hash del cuerpo → devuelve el estado y la respuesta guardados sin ejecutar.
+  - Misma clave con otra ruta u otro cuerpo → `409 clave_en_uso`.
+  - Se guardan las respuestas 2xx (y las 4xx de negocio); las 5xx no, para que el reintento vuelva a ejecutar.
+  - Claves de más de 24 h se ignoran y se borran al consultar.
+  - En `auth/registro` y `auth/login` (sin usuario) no aplica.
+- **Seed** (solo si la base está vacía, marcado `es_dato_prueba`): materiales, zona piloto en Santa Cruz, una cuenta por rol (incluido `ADMIN`), 2 centros con precios de PET y cartón (`esDemo: true`, o reales con fuente y fecha si Kevin los consigue) y 3 lotes `PUBLISHED`. Las contraseñas de demo van en `backend/.env.example` como variable, no en el código.
+- **Pruebas:** idempotencia (repetición devuelve lo mismo; otro cuerpo da 409).
+- **Docs:** actualizar `explicacion-base-de-datos.md` si algo cambió.
+
+## Parte 2: autenticación y fotos
+
+**Rama:** `feature/backend-auth-fotos`. **Desbloquea:** a Herberth (`auth` y la cámara, que ya envía fotos).
+
+| Endpoint                    | Reglas                                                                                                                                                                                                             | Errores                                                                                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/auth/registro`   | Rol distinto de `ADMIN`. Crea usuario, organización (`negocio` o `centro_acopio` con los datos de `centro`) y membresía responsable, en una transacción. Email sin distinguir mayúsculas. Devuelve `201 SesionDto` | `400 datos_invalidos`, `409 email_en_uso`                                                                                               |
+| `POST /api/auth/login`      | Verifica el hash. Devuelve `SesionDto`                                                                                                                                                                             | `401 credenciales_invalidas`                                                                                                            |
+| `GET /api/auth/yo`          | `UsuarioDto` con `centroId` si es centro                                                                                                                                                                           | `401 no_autenticado`                                                                                                                    |
+| `POST /api/lotes/fotos`     | Solo `GENERATOR`. Multipart con `foto`, `idCliente`, `capturadaEn`. El id de la foto es `idCliente`. Si ya existe con el mismo usuario, devuelve la misma respuesta                                                | `400 foto_invalida`, `413 foto_muy_grande` (> 2 MB), `415 formato_no_soportado` (no JPEG, se mira la firma `FF D8 FF`, no solo el tipo) |
+| `GET /api/lotes/fotos/{id}` | Con token. Devuelve `image/jpeg` con caché                                                                                                                                                                         | `404 no_encontrado` (también si está oculta)                                                                                            |
+
+- **Services:** `AutenticacionService` (hash con `PasswordHasher<T>` de `Microsoft.Extensions.Identity.Core`, dependencia a aprobar), `TokenService` (firma con `JwtOpciones`; claims `sub`, `rol`, `idioma`, `centroId`), `FotoService`.
+- **Límite de tamaño:** `[RequestSizeLimit]` algo mayor que 2 MB para poder responder `413` con código.
+- **Pruebas:** registro con email repetido, login incorrecto, foto no JPEG.
+
+## Parte 3: IA con clasificador falso
+
+**Rama:** `feature/backend-ia-falsa`. **Desbloquea:** a Kevin (implementación real) y la pantalla de publicar.
+
+- `Services/Ia/IClasificadorMateriales.cs` (archivo de Arnold y Kevin): recibe bytes de foto opcionales, descripción opcional e idioma; devuelve un resultado interno (no el DTO).
+- `Services/Ia/ClasificadorFalso.cs`: respuesta fija `OK / CARDBOARD / NONE` con textos en `es` o `en`. Se elige por configuración (`IA_PROVEEDOR=falso`, nueva variable en `.env.example`).
+- `ClasificacionService`: valida la entrada (al menos `fotoId` o `descripcion`; la foto debe ser del usuario), llama al clasificador con tiempo límite, guarda `clasificaciones_ia` con quién la pidió y devuelve `201 ClasificacionDto`.
+- `IaController`: `POST /api/ia/clasificaciones`, solo `GENERATOR`.
+- Si el clasificador lanza tiempo agotado o "sin proveedor" → `503 ia_no_disponible` y no se guarda nada.
+- **Pruebas:** con el falso devuelve `OK`; un clasificador que falla da `503`.
+
+## Parte 4: lotes
+
+**Rama:** `feature/backend-lotes`.
+
+| Endpoint                      | Reglas                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/lotes`             | Solo `GENERATOR`. Id del cliente (si ya existe del mismo usuario, idempotente). La foto debe existir y ser suya; la clasificación, si viene, también. Guarda lo confirmado por el negocio y marca la decisión en la clasificación (`aceptada` o `corregida`). `metodo_publicacion` según haya `clasificacionId`. Redondea la ubicación a la cuadrícula de ~200 m (`latitud_aprox`, `longitud_aprox`) y guarda la exacta en `ubicaciones_lote`. Registra el historial `→ PUBLISHED` |
+| `GET /api/lotes`              | Solo `RECYCLER`. Solo `PUBLISHED`, filtro por `material`; con `lat`/`lng` calcula `distanciaKm` (Haversine) y filtra por `radioKm` (5 por defecto). Máximo 100, más recientes primero                                                                                                                                                                                                                                                                                              |
+| `GET /api/lotes/mios`         | `GENERATOR`: los que publicó. `RECYCLER`: los que reservó                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `GET /api/lotes/{id}`         | Visibilidad: `ubicacionExacta` y `reserva` solo para el dueño y el reciclador con reserva `CONFIRMED`; `clasificacion` solo para el dueño                                                                                                                                                                                                                                                                                                                                          |
+| `POST /api/lotes/{id}/cierre` | Solo el dueño y solo desde `PUBLISHED` → `CLOSED`                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+- **Máquina de estados:** una clase (`Services/Lotes/TransicionesLote.cs`) con las transiciones del diagrama del contrato. Cualquier otra lanza `409 transicion_invalida` con `detalle.estadoActual`. Cada cambio incrementa `version` y escribe `historial_estados_lote`. La usan también las partes 5 y 6.
+- **`valorEstimado`:** si hay `kgDeclarados`, `kg × mejor precio vigente` del material; `null` si no hay precio.
+- **Vencimiento de reservas:** antes de leer un lote, se vencen las reservas `CONFIRMED` con `expira_en` pasada (ver parte 5); conviene dejar el método listo aquí.
+- **Pruebas:** ubicación aproximada nunca igual a la exacta en listados; cierre desde un estado no permitido da 409.
+
+## Parte 5: reservas
+
+**Rama:** `feature/backend-reservas`.
+
+| Endpoint                                 | Reglas                                                                                                                                                                                                           | Errores                                                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `POST /api/lotes/{id}/reservas`          | Solo `RECYCLER`. En una transacción: vence reservas pasadas, comprueba que el lote está `PUBLISHED`, crea la reserva `CONFIRMED` (`expira_en = ahora + 30 min`), pasa el lote a `RESERVED` comprobando `version` | `409 lote_no_disponible` si no está `PUBLISHED` o si otra transacción ganó (choque de concurrencia o índice único) |
+| `DELETE /api/lotes/{id}/reservas/actual` | Solo el reciclador que reservó. Reserva `CANCELLED`, lote vuelve a `PUBLISHED`. `204`                                                                                                                            | `404 no_encontrado` si no tiene reserva vigente                                                                    |
+
+- Vencimiento sin tareas programadas: al leer o reservar, una reserva `CONFIRMED` vencida pasa a `EXPIRED` y el lote vuelve a `PUBLISHED`, con historial `origen = sistema`.
+- **Pruebas:** dos reservas simultáneas sobre el mismo lote: una `201` y otra `409` (prueba con base real o con dos contextos); reserva vencida libera el lote.
+
+## Parte 6: recogida, entrega y recepción
+
+**Rama:** `feature/backend-operacion`.
+
+| Endpoint                         | Reglas                                                                                                                                                                                                                                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST /api/lotes/{id}/recogida`  | Solo el reciclador que reservó. Sin `reporte` o con `CONTENT_MISMATCH`: crea `recogidas`, reserva `COMPLETED`, lote `COLLECTED`; con `CONTENT_MISMATCH` además crea la incidencia. Con `NOT_AVAILABLE`: crea la incidencia, no crea recogida, reserva `COMPLETED`, lote `CLOSED`                                                                 |
+| `POST /api/lotes/{id}/entrega`   | Solo el reciclador de la recogida. El centro debe existir. Crea `entregas` (`entregada`), lote `DELIVERED`                                                                                                                                                                                                                                       |
+| `POST /api/lotes/{id}/recepcion` | Solo `COLLECTION_CENTER` miembro del centro de la entrega. `kgAceptados ≤ kgRecibidos`; `kgRechazados = recibidos − aceptados`; si es > 0, `motivoRechazo` obligatorio (`400 datos_invalidos`) y lote `PARTIALLY_REJECTED`, si no `RECEIVED`. Calcula `valor_referencial_bob` con el precio aplicado o el vigente del centro. `201 RecepcionDto` |
+
+- Todas pasan por `TransicionesLote` (409 `transicion_invalida` si el estado no corresponde).
+- **Pruebas:** recepción con rechazo sin motivo da 400; `NOT_AVAILABLE` deja el lote `CLOSED`; entrega antes de recogida da 409.
+
+## Parte 7: centros, precios e impacto
+
+**Rama:** `feature/backend-centros-impacto`.
+
+| Endpoint                                  | Reglas                                                                                                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/centros`                        | Organizaciones `centro_acopio` activas, con `verificado` y `esDemo`                                                                                                      |
+| `GET /api/precios?material=`              | Precios vigentes (`vigente_hasta IS NULL`), de mayor a menor                                                                                                             |
+| `PUT /api/centros/mio/precios/{material}` | Solo `COLLECTION_CENTER`. En una transacción cierra el vigente (`vigente_hasta = ahora`) e inserta uno nuevo. Material válido y comerciable, si no `400 datos_invalidos` |
+| `GET /api/centros/mio/entregas`           | Lotes `DELIVERED` hacia mi centro                                                                                                                                        |
+| `GET /api/impacto`                        | Conteos y kg por separado (publicados, recogidos, aceptados, rechazados), `valorReferencialBs` sumando recepciones, `incluyeDatosDemo` si entra algún dato de prueba     |
+
+- **Pruebas:** el `PUT` deja un solo precio vigente; el impacto no mezcla kg publicados con aceptados.
+
+## Parte 8: CI y despliegue
+
+**Rama:** `feature/backend-ci` (puede ir justo después de la parte 0).
+
+- Trabajo `backend` en el workflow de `.github/workflows/` (archivo de Herberth; se agrega el trabajo avisando), con la skill `configurar-ci-cd`: `setup-dotnet` 10, `dotnet tool restore`, `dotnet csharpier check backend`, `dotnet build backend/Rebloom.slnx`, `dotnet test backend/Rebloom.slnx`.
+- Despliegue en Render (skill `render:render-deploy`): servicio web del backend y PostgreSQL gestionado. Variables cargadas en el panel (las de `.env.example`), migraciones aplicadas al desplegar.
+- Comprobar `GET /api/salud` en la URL pública y pasarle la URL a Herberth para `VITE_API_URL`.
+
+## Opcional: entrar con Google
+
+Solo si sobra tiempo y los tres lo aprueban por PR al contrato: `POST /api/auth/google` recibe el `id_token` de Google, lo valida y emite **el mismo JWT** de la parte 2. Nueva variable `GOOGLE_CLIENT_ID`. Sin conexión no se puede usar, así que el login con email sigue siendo el principal.
+
+## Archivos compartidos
+
+| Archivo                                          | Regla                                                     |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| `backend/Program.cs`                             | De Arnold. Kevin avisa antes de registrar su clasificador |
+| `backend/Data/` y migraciones                    | Solo Arnold crea migraciones, una a la vez                |
+| `backend/.env.example`                           | De Arnold; Kevin agrega sus variables avisando            |
+| `backend/Services/Ia/IClasificadorMateriales.cs` | Se cambia de acuerdo entre Arnold y Kevin                 |
+| `package.json` de la raíz                        | De Herberth; los scripts del backend se tocan avisando    |
+| `.github/workflows/`                             | De Herberth; Arnold agrega el trabajo `backend`           |
+| `docs/arquitectura/contrato.md`                  | Solo por PR revisado por los tres                         |

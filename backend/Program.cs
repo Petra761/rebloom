@@ -56,6 +56,21 @@ builder.Services.AddSingleton(proveedor =>
 builder.Services.AddKeyedScoped<IClasificadorMateriales, ClasificadorFalso>(
     ClasificadorFalso.Nombre
 );
+builder.Services.AddSingleton<PromptProvider>();
+builder.Services.AddHttpClient<GroqClient>(cliente =>
+    cliente.BaseAddress = new Uri("https://api.groq.com/openai/v1/")
+);
+builder.Services.AddKeyedScoped<IClasificadorMateriales, GroqClasificadorMaterialesService>(
+    GroqClasificadorMaterialesService.Nombre
+);
+// Transcripción de audio: misma clave IA_PROVEEDOR que el clasificador.
+builder.Services.AddKeyedScoped<ITranscriptor, TranscriptorFalso>(TranscriptorFalso.Nombre);
+builder.Services.AddHttpClient<GroqTranscriptionClient>();
+builder.Services.AddKeyedScoped<ITranscriptor>(
+    GroqTranscriptionClient.Nombre,
+    (proveedor, _) => proveedor.GetRequiredService<GroqTranscriptionClient>()
+);
+builder.Services.AddScoped<ITranscripcionService, TranscripcionService>();
 builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 builder.Services.AddScoped<IClasificacionRepository, ClasificacionRepository>();
 builder.Services.AddScoped<IClasificacionService, ClasificacionService>();

@@ -19,6 +19,7 @@ public static class CodigosError
     public const string FotoMuyGrande = "foto_muy_grande";
     public const string FormatoNoSoportado = "formato_no_soportado";
     public const string IaNoDisponible = "ia_no_disponible";
+    public const string AudioMuyGrande = "audio_muy_grande";
 
     /// <summary>Fallo inesperado del servidor (5xx). El frontend reintenta la acción.</summary>
     public const string ErrorInterno = "error_interno";

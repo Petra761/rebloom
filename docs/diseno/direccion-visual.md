@@ -146,9 +146,9 @@ El 4,71 de "pendiente" pasa AA solo para texto de 14 px en negrita o de 17 px no
 
 ## Estado de las etapas
 
-| Etapa               | Estado                                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------------------------- |
-| 1. Dirección visual | Aprobada y ampliada con la idea definida (la ampliación espera tu visto bueno)                                  |
-| 2. Recursos         | Logo, íconos de app, 32 íconos, tokens ampliados y página de muestra; esperan tu visto bueno                    |
-| 3. Prototipos       | 36 pantallas en `prototipos/index.html` (centro: escritorio primero, móvil provisional); esperan tu visto bueno |
-| 4. Vistas reales    | Otra sesión                                                                                                     |
+| Etapa               | Estado                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------- |
+| 1. Dirección visual | Aprobada y ampliada con la idea definida (la ampliación espera tu visto bueno)                    |
+| 2. Recursos         | Logo, íconos de app, 32 íconos, tokens ampliados y página de muestra; esperan tu visto bueno      |
+| 3. Prototipos       | Aprobada: 36 pantallas en `prototipos/index.html` (centro: escritorio primero, móvil provisional) |
+| 4. Vistas reales    | Otra sesión                                                                                       |

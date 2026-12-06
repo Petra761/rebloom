@@ -12,6 +12,7 @@ public class LoteRepository(AppDbContext db) : ILoteRepository
             .Lotes.Include(l => l.Ubicacion)
             .Include(l => l.Clasificacion)
             .Include(l => l.Reservas)
+                .ThenInclude(r => r.Recogida)
             .Include(l => l.Entrega)
             .AsSplitQuery()
             .FirstOrDefaultAsync(l => l.Id == id, cancelacion);
@@ -155,6 +156,12 @@ public class LoteRepository(AppDbContext db) : ILoteRepository
     }
 
     public void AgregarReserva(Reserva reserva) => db.Reservas.Add(reserva);
+
+    public void AgregarRecogida(Recogida recogida) => db.Recogidas.Add(recogida);
+
+    public void AgregarEntrega(Entrega entrega) => db.Entregas.Add(entrega);
+
+    public void AgregarIncidencia(Incidencia incidencia) => db.Incidencias.Add(incidencia);
 
     private const string IndiceReservaActiva = "uq_reserva_activa_por_lote";
 }

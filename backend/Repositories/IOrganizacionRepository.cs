@@ -8,4 +8,7 @@ public interface IOrganizacionRepository
 
     /// <summary>True si el usuario es miembro de la organización.</summary>
     Task<bool> EsMiembroAsync(Guid usuarioId, Guid organizacionId, CancellationToken cancelacion);
+
+    /// <summary>True si existe una organización de tipo centro de acopio con ese id.</summary>
+    Task<bool> EsCentroAsync(Guid organizacionId, CancellationToken cancelacion);
 }

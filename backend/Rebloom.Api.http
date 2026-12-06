@@ -121,6 +121,33 @@ Idempotency-Key: 4d6f8a0b-2c4e-4f6a-8b0d-2e4f6a8c0e2f
 DELETE {{base}}/api/lotes/{{loteId}}/reservas/actual
 Authorization: Bearer {{token}}
 
+### Recogida (el RECYCLER con la reserva vigente). reporte: null, CONTENT_MISMATCH o NOT_AVAILABLE (deja el lote CLOSED)
+# Con la reserva vencida o ya usada: 409 transicion_invalida
+POST {{base}}/api/lotes/{{loteId}}/recogida
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 5e7a9c1d-3f5b-4d7e-9a1c-3e5f7a9c1e3b
+
+{ "kgRecogidos": 76.5, "reporte": null, "nota": "Cajas secas" }
+
+### Entrega en un centro (el RECYCLER de la recogida). Antes de la recogida: 409; centro inexistente: 400
+@centroId = 1b3d5f7a-9c1e-4a3b-8d5f-7a9c1e3b5d7f
+POST {{base}}/api/lotes/{{loteId}}/entrega
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 6f8b0d2e-4a6c-4e8f-0b2d-4f6a8c0e2a4c
+
+{ "centroId": "{{centroId}}" }
+
+### Recepción (COLLECTION_CENTER del centro de la entrega). Con kg rechazados, motivoRechazo es obligatorio
+# Sin precioPorKgAplicado se usa el precio vigente del centro para el material
+POST {{base}}/api/lotes/{{loteId}}/recepcion
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 7a9c1e3f-5b7d-4f9a-1c3e-5a7b9d1f3b5d
+
+{ "kgRecibidos": 76.0, "kgAceptados": 70.0, "motivoRechazo": "Cartón húmedo", "precioPorKgAplicado": 1.2 }
+
 ### Retirar lote (solo el dueño, solo desde PUBLISHED). Repetirlo con otra clave da 409 transicion_invalida
 POST {{base}}/api/lotes/{{loteId}}/cierre
 Authorization: Bearer {{token}}

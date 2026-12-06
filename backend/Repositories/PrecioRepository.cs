@@ -28,4 +28,19 @@ public class PrecioRepository(AppDbContext db) : IPrecioRepository
                 g => g.OrderByDescending(p => p.PrecioPorKg).ThenBy(p => p.Id).First()
             );
     }
+
+    public Task<PrecioCentro?> BuscarVigenteAsync(
+        Guid centroId,
+        string material,
+        CancellationToken cancelacion
+    ) =>
+        db
+            .PreciosCentro.AsNoTracking()
+            .FirstOrDefaultAsync(
+                p =>
+                    p.CentroId == centroId
+                    && p.MaterialCodigo == material
+                    && p.VigenteHasta == null,
+                cancelacion
+            );
 }

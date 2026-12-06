@@ -70,6 +70,9 @@ builder.Services.AddScoped<ILoteService, LoteService>();
 // Parte 5: reservas (sin función SQL: la atomicidad la da SaveChanges con version e índice único).
 builder.Services.AddScoped<IReservaService, ReservaService>();
 
+// Parte 6: recogida, entrega y recepción.
+builder.Services.AddScoped<IOperacionLoteService, OperacionLoteService>();
+
 var app = builder.Build();
 
 // Migraciones y datos de demostración al arrancar, solo si se pide (DB_INICIALIZAR=true).

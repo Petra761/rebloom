@@ -25,4 +25,10 @@ public class OrganizacionRepository(AppDbContext db) : IOrganizacionRepository
             m => m.UsuarioId == usuarioId && m.OrganizacionId == organizacionId,
             cancelacion
         );
+
+    public Task<bool> EsCentroAsync(Guid organizacionId, CancellationToken cancelacion) =>
+        db.Organizaciones.AnyAsync(
+            o => o.Id == organizacionId && o.Tipo == TipoOrganizacion.CentroAcopio,
+            cancelacion
+        );
 }

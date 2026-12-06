@@ -13,4 +13,11 @@ public interface IPrecioRepository
         IReadOnlyCollection<string> materiales,
         CancellationToken cancelacion
     );
+
+    /// <summary>El precio vigente de un centro para un material, o null si no tiene.</summary>
+    Task<PrecioCentro?> BuscarVigenteAsync(
+        Guid centroId,
+        string material,
+        CancellationToken cancelacion
+    );
 }

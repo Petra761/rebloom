@@ -5,7 +5,7 @@ namespace Rebloom.Api.Repositories;
 /// <summary>Acceso a <c>lotes</c>, con su ubicación exacta, reservas, entrega e historial.</summary>
 public interface ILoteRepository
 {
-    /// <summary>Con seguimiento, para poder cambiarlo. Incluye ubicación, clasificación, reservas y entrega.</summary>
+    /// <summary>Con seguimiento, para poder cambiarlo. Incluye ubicación, clasificación, reservas (con su recogida) y entrega.</summary>
     Task<Lote?> BuscarAsync(Guid id, CancellationToken cancelacion);
 
     /// <summary>
@@ -61,6 +61,15 @@ public interface ILoteRepository
 
     /// <summary>Agrega una reserva; se guarda con <see cref="GuardarCambiosAsync"/>, junto al lote.</summary>
     void AgregarReserva(Reserva reserva);
+
+    /// <summary>Agrega una recogida; se guarda junto al lote.</summary>
+    void AgregarRecogida(Recogida recogida);
+
+    /// <summary>Agrega una entrega; se guarda junto al lote.</summary>
+    void AgregarEntrega(Entrega entrega);
+
+    /// <summary>Agrega una incidencia (reporte de la recogida); se guarda junto al lote.</summary>
+    void AgregarIncidencia(Incidencia incidencia);
 
     /// <summary>
     /// Guarda los cambios pendientes. Devuelve false si otra petición cambió un lote antes

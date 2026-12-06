@@ -39,6 +39,18 @@ public static class CodigosLote
             _ => null,
         };
 
+    /// <summary>
+    /// Reporte de la recogida (<c>NOT_AVAILABLE</c>, <c>CONTENT_MISMATCH</c>) como tipo de incidencia.
+    /// Devuelve null si el código no es un reporte del contrato.
+    /// </summary>
+    public static TipoIncidencia? AReporte(string? codigo) =>
+        codigo switch
+        {
+            "NOT_AVAILABLE" => TipoIncidencia.NoDisponible,
+            "CONTENT_MISMATCH" => TipoIncidencia.ContenidoNoCoincide,
+            _ => null,
+        };
+
     public static string DeEstadoReserva(EstadoReserva estado) =>
         estado switch
         {

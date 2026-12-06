@@ -334,7 +334,9 @@ public class LoteService(
             lote.Descripcion,
             vePrivado && lote.Ubicacion is { } u ? new UbicacionDto(u.Latitud, u.Longitud) : null,
             vePrivado && reserva is not null ? ReservaService.ADto(reserva) : null,
-            lote.Entrega is { RecibidoEn: not null } entrega ? ARecepcion(entrega) : null,
+            lote.Entrega is { RecibidoEn: not null } entrega
+                ? OperacionLoteService.ARecepcion(entrega)
+                : null,
             esDueno && lote.Clasificacion is { } c ? ClasificacionService.ADto(c) : null,
             lote.Version
         );
@@ -389,19 +391,6 @@ public class LoteService(
                 precio.EsDatoPrueba
             )
             : null;
-
-    private static RecepcionDto ARecepcion(Entrega e) =>
-        new(
-            e.Id,
-            e.LoteId,
-            e.CentroId,
-            e.PesoRecibidoKg ?? 0,
-            e.PesoAceptadoKg ?? 0,
-            e.PesoRechazadoKg ?? 0,
-            e.MotivoRechazo,
-            e.PrecioPorKgAplicado,
-            e.RecibidoEn!.Value
-        );
 
     private static ErrorDeNegocio NoEncontrado() =>
         new(CodigosError.NoEncontrado, StatusCodes.Status404NotFound);

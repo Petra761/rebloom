@@ -227,7 +227,26 @@ Decisiones que el contrato no detallaba:
 
 ## Parte 6: recogida, entrega y recepción
 
-**Rama:** `feature/backend-operacion`.
+**Estado: hecha** (rama `backend`). Sin migración.
+
+| Pieza        | Dónde                                                                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controlador  | `Controllers/OperacionLoteController.cs` (`api/lotes/{loteId}/recogida`, `/entrega`, `/recepcion`)                                                        |
+| Servicio     | `Services/OperacionLoteService.cs` (usa `TransicionesLote`, `IVencimientoReservas` e `ILoteService.ObtenerAsync`)                                         |
+| Repositorios | `ILoteRepository.AgregarRecogida`, `AgregarEntrega`, `AgregarIncidencia`; `IPrecioRepository.BuscarVigenteAsync`; `IOrganizacionRepository.EsCentroAsync` |
+| DTOs         | `RegistrarRecogidaDto`, `RegistrarEntregaDto`, `RegistrarRecepcionDto`; `CodigosLote.AReporte`                                                            |
+| Pruebas      | `backend.Tests/BaseDatos/OperacionLoteTests.cs`                                                                                                           |
+
+Decisiones que el contrato no detallaba:
+
+- Recogida sin reserva del reciclador en el lote → `404`; con una reserva que ya no está vigente (vencida, cancelada o usada) → `409 transicion_invalida` con `estadoActual`.
+- `peso_fue_medido` queda `false`: el contrato no dice si se pesó con balanza. Con `NOT_AVAILABLE` se ignora `kgRecogidos`.
+- La incidencia (`no_disponible` o `contenido_no_coincide`) guarda la `nota` como descripción y apunta a la reserva.
+- Entrega: sin reserva del reciclador → `404`; lote que no está `COLLECTED` → `409`; recogida de otro reciclador → `404`; `centroId` que no es un `centro_acopio` → `400 datos_invalidos` (no se exige que esté verificado).
+- Recepción: `kgRecibidos > 0`, `0 ≤ kgAceptados ≤ kgRecibidos`, pesos y precio con 2 decimales como máximo (para cumplir el `CHECK` aceptado + rechazado = recibido). Otro centro → `404`.
+- Sin `precioPorKgAplicado` se usa el vigente del centro para el material y se guarda `precio_aplicado_id`; sin precio, precio y valor quedan `null`. `valor_referencial_bob = kgAceptados × precio`, redondeado a 2 decimales.
+- Un reintento con otra `Idempotency-Key` cuando el lote ya cambió recibe `409 transicion_invalida`.
+- Las incidencias no se pueden revisar ni resolver por la API (el contrato no lo pide).
 
 | Endpoint                         | Reglas                                                                                                                                                                                                                                                                                                                                           |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

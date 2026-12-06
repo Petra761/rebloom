@@ -1,6 +1,7 @@
 // =====================================================================
 // ReBloom — Modelo de datos (DBML)
-// Fuente: rebloom_schema.sql (PostgreSQL 16)
+// Detalle del "Modelo de datos" de docs/arquitectura/contrato.md (PostgreSQL 16)
+// Explicación: docs/arquitectura/explicacion-base-de-datos.md
 // Abrir en https://dbdiagram.io  →  Import / pegar este archivo
 // =====================================================================
 
@@ -9,9 +10,11 @@ Project ReBloom {
   Note: '''
   MVP ReBloom — Hackathon Nacional 2026.
   Conecta negocios generadores, personas recicladoras de base y centros de acopio.
+  Manda el contrato: los nombres de columna pueden variar, los DTOs no.
   Principios: kg publicados / recogidos / aceptados por separado; la IA propone y la
-  persona decide; reservas atómicas; idempotencia offline con client_id; ubicación
-  exacta oculta hasta confirmar la reserva; datos de prueba marcados.
+  persona decide; reservas atómicas de 30 minutos; idempotencia con Idempotency-Key;
+  ubicación exacta oculta hasta confirmar la reserva; datos de prueba marcados.
+  Los valores de los enums que salen en la API usan los códigos del contrato.
   '''
 }
 
@@ -20,10 +23,10 @@ Project ReBloom {
 // ---------------------------------------------------------------------
 
 Enum rol_usuario {
-  generador
-  reciclador
-  centro_acopio
-  admin
+  GENERATOR
+  RECYCLER
+  COLLECTION_CENTER
+  ADMIN [note: 'Solo en los datos iniciales; el registro no lo permite']
 }
 
 Enum estado_usuario {
@@ -41,45 +44,45 @@ Enum tipo_organizacion {
   centro_acopio
 }
 
+Enum contaminacion {
+  NONE [note: 'No se observa']
+  POSSIBLE [note: 'Posible']
+  VISIBLE [note: 'Evidente']
+}
+
 Enum estado_lote {
-  borrador
-  publicado
-  reservado
-  recogido
-  entregado
-  recibido
-  rechazado_parcialmente
-  cerrado
-  cancelado [note: 'El generador retira la oferta o el lote no existía']
+  PUBLISHED
+  RESERVED
+  COLLECTED
+  DELIVERED
+  RECEIVED
+  PARTIALLY_REJECTED
+  CLOSED [note: 'Retirado por el negocio o reportado NOT_AVAILABLE']
 }
 
 Enum unidad_cantidad {
-  kg
-  caja
-  bolsa
-  saco
-  unidad
+  KG
+  BAG
+  BOX
+  SACK
 }
 
 Enum estado_reserva {
-  confirmada
-  expirada
-  cancelada
-  completada
+  CONFIRMED
+  EXPIRED
+  CANCELLED
+  COMPLETED
 }
 
 Enum tipo_entrada_ia {
   foto
   texto
-  audio
 }
 
-Enum estado_clasificacion {
-  pendiente [note: 'Creada offline, espera conexión']
-  completada
-  requiere_manual
-  requiere_otra_foto
-  fallida
+Enum resultado_ia {
+  OK
+  NEED_NEW_PHOTO [note: 'Foto insuficiente, cerrada o borrosa']
+  UNRECOGNIZED [note: 'No reconoce el material: formulario manual']
 }
 
 Enum decision_humana {
@@ -89,15 +92,14 @@ Enum decision_humana {
 }
 
 Enum estado_entrega {
-  entregada
-  recibida
-  rechazada_parcial
-  rechazada_total
+  entregada [note: 'Lote DELIVERED']
+  recibida [note: 'Lote RECEIVED']
+  rechazada_parcial [note: 'Lote PARTIALLY_REJECTED, incluye 0 kg aceptados']
 }
 
 Enum tipo_incidencia {
-  no_disponible
-  contenido_no_coincide
+  no_disponible [note: 'Reporte NOT_AVAILABLE de la recogida']
+  contenido_no_coincide [note: 'Reporte CONTENT_MISMATCH de la recogida']
   contaminado
   informacion_privada
   otro
@@ -115,12 +117,6 @@ Enum origen_cambio {
   sync_offline
   sistema
   admin
-}
-
-Enum estado_sync {
-  aplicada
-  rechazada
-  conflicto
 }
 
 Enum metodo_publicacion {
@@ -143,15 +139,15 @@ Table zonas [headercolor: #6B7280] {
   indexes {
     (departamento, municipio, nombre) [unique]
   }
-  Note: 'Zona piloto en Santa Cruz y futuras zonas (§10)'
+  Note: 'La zona en texto del registro se busca por nombre en Santa Cruz; si no existe, se crea'
 }
 
 Table usuarios [headercolor: #2563EB] {
   id uuid [pk, default: `gen_random_uuid()`]
   rol rol_usuario [not null]
   nombre_visible text [not null]
-  email citext [unique]
-  telefono text [note: 'Privado, nunca se publica']
+  email citext [not null, unique, note: 'Inicio de sesión']
+  telefono text [note: 'Opcional y privado, nunca se publica']
   password_hash text [not null]
   idioma_preferido idioma [not null, default: 'es']
   estado estado_usuario [not null, default: 'activo']
@@ -159,11 +155,11 @@ Table usuarios [headercolor: #2563EB] {
   es_dato_prueba boolean [not null, default: false]
   creado_en timestamptz [not null, default: `now()`]
   actualizado_en timestamptz [not null, default: `now()`]
-  Note: 'Sin columnas de domicilio (§9). CHECK: email o teléfono'
+  Note: 'Sin columnas de domicilio'
 }
 
 Table organizaciones [headercolor: #2563EB] {
-  id uuid [pk, default: `gen_random_uuid()`]
+  id uuid [pk, default: `gen_random_uuid()`, note: 'Para un centro, es el centroId de la API']
   tipo tipo_organizacion [not null]
   nombre text [not null]
   direccion text
@@ -171,13 +167,13 @@ Table organizaciones [headercolor: #2563EB] {
   longitud numeric(9,6)
   zona_id smallint [ref: > zonas.id]
   horario_atencion text
-  verificada boolean [not null, default: false]
+  verificada boolean [not null, default: false, note: 'Se muestra en CentroDto; no condiciona los precios']
   verificada_por uuid [ref: > usuarios.id]
   verificada_en timestamptz
-  es_dato_prueba boolean [not null, default: false]
+  es_dato_prueba boolean [not null, default: false, note: 'esDemo en la API']
   creado_en timestamptz [not null, default: `now()`]
   actualizado_en timestamptz [not null, default: `now()`]
-  Note: 'Negocios generadores y centros de acopio. Solo un centro verificado publica precios'
+  Note: 'El registro crea una: negocio para GENERATOR, centro_acopio (con los datos de "centro") para COLLECTION_CENTER'
 }
 
 Table miembros_organizacion [headercolor: #2563EB] {
@@ -189,6 +185,7 @@ Table miembros_organizacion [headercolor: #2563EB] {
   indexes {
     (organizacion_id, usuario_id) [pk]
   }
+  Note: 'El registro crea la membresía responsable de quien se registra'
 }
 
 // ---------------------------------------------------------------------
@@ -200,42 +197,81 @@ Table materiales [headercolor: #6B7280] {
   es_comerciable boolean [not null]
   activo boolean [not null, default: true]
   orden smallint [not null, default: 0]
-  Note: 'Nombre visible traducido por i18next con la clave materials.<codigo> (§7)'
+  Note: 'Nombre visible traducido por i18next con la clave materials.<codigo>'
 }
 
 // ---------------------------------------------------------------------
-// Lotes
+// Fotos, IA y lotes
 // ---------------------------------------------------------------------
 
-Table lotes [headercolor: #16A34A] {
+Table fotos [headercolor: #16A34A] {
+  id uuid [pk, note: 'UUID creado en el celular (idCliente); es la Idempotency-Key de la subida']
+  usuario_id uuid [not null, ref: > usuarios.id]
+  contenido bytea [not null, note: 'JPEG, lado mayor <= 1280 px']
+  mime_type text [not null, default: 'image/jpeg']
+  bytes integer [not null, note: 'CHECK: <= 2 MB']
+  oculta boolean [not null, default: false, note: 'Ocultada por moderación']
+  capturada_en timestamptz [not null, note: 'Hora del dispositivo']
+  recibida_en timestamptz [not null, default: `now()`]
+  Note: 'Se sube antes de que exista el lote (POST /api/lotes/fotos)'
+}
+
+Table clasificaciones_ia [headercolor: #9333EA] {
   id uuid [pk, default: `gen_random_uuid()`]
-  client_id uuid [not null, unique, note: 'Generado en el dispositivo: idempotencia offline']
-  organizacion_id uuid [not null, ref: > organizaciones.id]
-  creado_por uuid [not null, ref: > usuarios.id]
-  estado estado_lote [not null, default: 'borrador']
-  material_codigo text [ref: > materiales.codigo, note: 'Material CONFIRMADO por el generador']
+  solicitado_por uuid [not null, ref: > usuarios.id, note: 'Solo el dueño la ve y la usa al publicar']
+  foto_id uuid [ref: > fotos.id]
+  tipo_entrada tipo_entrada_ia [not null]
+  texto_entrada text [note: 'descripcion del pedido']
+  idioma_solicitud idioma [not null]
+  resultado resultado_ia [not null]
+  material_propuesto text [not null, ref: > materiales.codigo, note: 'UNKNOWN si resultado <> OK']
+  contaminacion contaminacion
+  confianza numeric(4,3) [note: '0 a 1; NULL si el proveedor no la da']
+  estado_visual text
+  observaciones "text[]"
+  recomendacion text
+  proveedor_modelo text [not null, note: 'modelo en ClasificacionDto']
+  respuesta_cruda jsonb
+  latencia_ms integer
+  decision decision_humana [note: 'La llena el backend al publicar el lote']
+  material_confirmado text [ref: > materiales.codigo]
+  decidido_por uuid [ref: > usuarios.id]
+  decidido_en timestamptz
+  creado_en timestamptz [not null, default: `now()`]
+  Note: 'Se crea antes del lote. CHECK: foto_id o texto_entrada. Sin IA disponible no se guarda nada (503)'
+}
+
+Table lotes [headercolor: #16A34A] {
+  id uuid [pk, note: 'UUID creado en el celular; puede llegar desde la cola sin conexión']
+  organizacion_id uuid [not null, ref: > organizaciones.id, note: 'El negocio del generador']
+  creado_por uuid [not null, ref: > usuarios.id, note: 'generadorId']
+  foto_id uuid [not null, ref: > fotos.id]
+  clasificacion_id uuid [ref: > clasificaciones_ia.id, note: 'NULL si se usó el formulario manual']
+  estado estado_lote [not null, default: 'PUBLISHED']
+  material_codigo text [not null, ref: > materiales.codigo, note: 'Material CONFIRMADO por el negocio']
+  contaminacion contaminacion [not null, note: 'Confirmada por el negocio']
   descripcion text
   recomendacion_preparacion text
-  metodo_publicacion metodo_publicacion [not null, default: 'con_ia']
-  cantidad_declarada numeric(10,2)
-  unidad_declarada unidad_cantidad
-  peso_declarado_kg numeric(10,2) [note: 'NULL = peso pendiente']
-  latitud_aprox numeric(7,4) [note: 'Ubicación pública aproximada']
-  longitud_aprox numeric(7,4)
+  metodo_publicacion metodo_publicacion [not null, note: 'con_ia si hay clasificacion_id']
+  cantidad_declarada numeric(10,2) [not null]
+  unidad_declarada unidad_cantidad [not null]
+  peso_declarado_kg numeric(10,2) [note: 'kgDeclarados; NULL = sin valor estimado']
+  latitud_aprox numeric(7,4) [not null, note: 'Cuadrícula de ~200 m; se devuelve con radioMetros 300']
+  longitud_aprox numeric(7,4) [not null]
   zona_id smallint [ref: > zonas.id]
   es_dato_prueba boolean [not null, default: false]
-  publicado_en timestamptz
+  publicado_en timestamptz [not null, default: `now()`]
   creado_en timestamptz [not null, default: `now()`]
   creado_en_cliente timestamptz
   actualizado_en timestamptz [not null, default: `now()`]
   version integer [not null, default: 1]
 
   indexes {
-    (zona_id, material_codigo) [name: 'idx_lotes_disponibles', note: 'WHERE estado = publicado']
+    (zona_id, material_codigo) [name: 'idx_lotes_disponibles', note: 'WHERE estado = PUBLISHED']
     (organizacion_id, estado) [name: 'idx_lotes_org']
     actualizado_en [name: 'idx_lotes_sync']
   }
-  Note: 'CHECK: no se publica sin material confirmado (§9)'
+  Note: 'El borrador solo existe en el celular. Las transiciones las valida el backend (409 transicion_invalida)'
 }
 
 Table ubicaciones_lote [headercolor: #DC2626] {
@@ -243,50 +279,7 @@ Table ubicaciones_lote [headercolor: #DC2626] {
   latitud numeric(9,6) [not null]
   longitud numeric(9,6) [not null]
   referencia text
-  Note: 'Ubicación exacta: solo para el reciclador con reserva confirmada (§9)'
-}
-
-Table fotos_lote [headercolor: #16A34A] {
-  id uuid [pk, default: `gen_random_uuid()`]
-  client_id uuid [not null, unique]
-  lote_id uuid [not null, ref: > lotes.id]
-  storage_key text [not null, unique]
-  mime_type text [not null]
-  bytes integer [not null]
-  orden smallint [not null, default: 0]
-  oculta boolean [not null, default: false, note: 'Ocultada por moderación']
-  subida_en timestamptz [not null, default: `now()`]
-}
-
-// ---------------------------------------------------------------------
-// IA
-// ---------------------------------------------------------------------
-
-Table clasificaciones_ia [headercolor: #9333EA] {
-  id uuid [pk, default: `gen_random_uuid()`]
-  lote_id uuid [not null, ref: > lotes.id]
-  foto_id uuid [ref: > fotos_lote.id]
-  tipo_entrada tipo_entrada_ia [not null]
-  texto_entrada text
-  idioma_solicitud idioma [not null]
-  estado estado_clasificacion [not null, default: 'pendiente']
-  material_propuesto text [ref: > materiales.codigo]
-  confianza numeric(4,3)
-  contaminacion_visible boolean [note: 'Advertencia preliminar']
-  estado_visual text
-  recomendacion text
-  observaciones text
-  proveedor_modelo text
-  version_modelo text
-  respuesta_cruda jsonb
-  latencia_ms integer
-  decision decision_humana
-  material_confirmado text [ref: > materiales.codigo]
-  decidido_por uuid [ref: > usuarios.id]
-  decidido_en timestamptz
-  creado_en timestamptz [not null, default: `now()`]
-  procesado_en timestamptz
-  Note: 'La IA propone; la decisión humana se guarda aparte (§6, §9)'
+  Note: 'ubicacionExacta: solo para el dueño y el reciclador con reserva CONFIRMED'
 }
 
 // ---------------------------------------------------------------------
@@ -295,53 +288,52 @@ Table clasificaciones_ia [headercolor: #9333EA] {
 
 Table reservas [headercolor: #EA580C] {
   id uuid [pk, default: `gen_random_uuid()`]
-  client_id uuid [not null, unique]
   lote_id uuid [not null, ref: > lotes.id]
   reciclador_id uuid [not null, ref: > usuarios.id]
-  estado estado_reserva [not null, default: 'confirmada']
-  confirmada_en timestamptz [not null, default: `now()`]
-  expira_en timestamptz [not null]
+  estado estado_reserva [not null, default: 'CONFIRMED']
+  confirmada_en timestamptz [not null, default: `now()`, note: 'creadaEn']
+  expira_en timestamptz [not null, note: 'confirmada_en + 30 minutos']
   finalizada_en timestamptz
   motivo_cancelacion text
 
   indexes {
-    lote_id [unique, name: 'uq_reserva_activa_por_lote', note: 'WHERE estado = confirmada']
+    lote_id [unique, name: 'uq_reserva_activa_por_lote', note: 'WHERE estado = CONFIRMED']
     (reciclador_id, estado)
   }
-  Note: 'Máximo una reserva activa por lote. Se crea con reservar_lote()'
+  Note: 'Máximo una reserva activa por lote. Se crea con reservar_lote(). Vence al consultar o reservar, sin tareas programadas'
 }
 
 Table recogidas [headercolor: #EA580C] {
   id uuid [pk, default: `gen_random_uuid()`]
-  client_id uuid [not null, unique]
   reserva_id uuid [not null, unique, ref: - reservas.id]
   lote_id uuid [not null, ref: > lotes.id]
   reciclador_id uuid [not null, ref: > usuarios.id]
-  peso_recogido_kg numeric(10,2)
+  peso_recogido_kg numeric(10,2) [note: 'kgRecogidos']
   peso_fue_medido boolean [not null, default: false, note: 'true = balanza']
-  notas text
-  recogido_en timestamptz [not null, note: 'Hora del dispositivo']
+  notas text [note: 'nota']
+  recogido_en timestamptz [not null, default: `now()`]
   sincronizado_en timestamptz [not null, default: `now()`]
+  Note: 'No se crea con reporte NOT_AVAILABLE (el lote pasa a CLOSED)'
 }
 
 Table entregas [headercolor: #EA580C] {
   id uuid [pk, default: `gen_random_uuid()`]
-  client_id uuid [not null, unique]
   lote_id uuid [not null, unique, ref: - lotes.id]
   recogida_id uuid [not null, unique, ref: - recogidas.id]
   centro_id uuid [not null, ref: > organizaciones.id]
   reciclador_id uuid [not null, ref: > usuarios.id]
   estado estado_entrega [not null, default: 'entregada']
   entregado_en timestamptz [not null, default: `now()`]
-  peso_recibido_kg numeric(10,2)
-  peso_aceptado_kg numeric(10,2) [note: 'INDICADOR PRINCIPAL']
-  peso_rechazado_kg numeric(10,2)
+  peso_recibido_kg numeric(10,2) [note: 'kgRecibidos']
+  peso_aceptado_kg numeric(10,2) [note: 'kgAceptados. INDICADOR PRINCIPAL']
+  peso_rechazado_kg numeric(10,2) [note: 'kgRechazados = recibidos - aceptados, lo calcula el backend']
   motivo_rechazo text
-  precio_aplicado_id bigint [ref: > precios_centro.id]
+  precio_por_kg_aplicado numeric(10,2) [note: 'precioPorKgAplicado']
+  precio_aplicado_id bigint [ref: > precios_centro.id, note: 'Precio vigente usado, si corresponde']
   valor_referencial_bob numeric(12,2) [note: 'Estimación, no pago garantizado']
   recibido_por uuid [ref: > usuarios.id]
-  recibido_en timestamptz
-  Note: 'CHECK: aceptado + rechazado = recibido; rechazo exige motivo'
+  recibido_en timestamptz [note: 'creadaEn de RecepcionDto']
+  Note: 'Guarda la entrega y la recepción. CHECK: aceptado + rechazado = recibido; rechazo exige motivo (el backend responde 400 datos_invalidos antes)'
 }
 
 // ---------------------------------------------------------------------
@@ -356,16 +348,17 @@ Table precios_centro [headercolor: #CA8A04] {
   moneda char(3) [not null, default: 'BOB']
   calidad_requerida text [not null]
   cantidad_minima_kg numeric(10,2) [not null, default: 0]
+  fuente text [not null, note: 'Ej.: Cotización telefónica']
   vigente_desde timestamptz [not null, default: `now()`]
   vigente_hasta timestamptz [note: 'NULL = vigente']
   publicado_por uuid [not null, ref: > usuarios.id]
-  es_dato_prueba boolean [not null, default: false]
-  creado_en timestamptz [not null, default: `now()`, note: 'Fecha de actualización visible']
+  es_dato_prueba boolean [not null, default: false, note: 'esDemo en la API']
+  creado_en timestamptz [not null, default: `now()`, note: 'actualizadoEn en la API']
 
   indexes {
     (centro_id, material_codigo) [unique, name: 'uq_precio_vigente', note: 'WHERE vigente_hasta IS NULL']
   }
-  Note: 'Histórico: un precio nunca se sobrescribe'
+  Note: 'Histórico: el PUT cierra el vigente e inserta uno nuevo'
 }
 
 // ---------------------------------------------------------------------
@@ -374,7 +367,6 @@ Table precios_centro [headercolor: #CA8A04] {
 
 Table incidencias [headercolor: #6B7280] {
   id uuid [pk, default: `gen_random_uuid()`]
-  client_id uuid [unique]
   lote_id uuid [not null, ref: > lotes.id]
   reserva_id uuid [ref: > reservas.id]
   reportado_por uuid [not null, ref: > usuarios.id]
@@ -385,6 +377,7 @@ Table incidencias [headercolor: #6B7280] {
   resolucion text
   creado_en timestamptz [not null, default: `now()`]
   resuelta_en timestamptz
+  Note: 'Guarda el "reporte" de la recogida'
 }
 
 Table historial_estados_lote [headercolor: #6B7280] {
@@ -398,16 +391,20 @@ Table historial_estados_lote [headercolor: #6B7280] {
   creado_en timestamptz [not null, default: `now()`]
 }
 
-Table operaciones_sync [headercolor: #6B7280] {
-  client_operation_id uuid [pk]
+Table claves_idempotencia [headercolor: #6B7280] {
+  clave uuid [not null, note: 'Idempotency-Key']
   usuario_id uuid [not null, ref: > usuarios.id]
-  tipo_operacion text [not null]
-  entidad_id uuid
-  estado estado_sync [not null]
-  resultado jsonb [note: 'Respuesta devuelta en reintentos']
-  creado_en_cliente timestamptz
-  recibido_en timestamptz [not null, default: `now()`]
-  Note: 'Idempotencia de la cola offline (§8)'
+  ruta text [not null]
+  hash_cuerpo text [not null, note: 'Para responder 409 clave_en_uso con otro cuerpo']
+  estado_http smallint [not null]
+  respuesta jsonb [note: 'Respuesta guardada que se devuelve en reintentos']
+  creada_en timestamptz [not null, default: `now()`]
+
+  indexes {
+    (clave, usuario_id) [pk]
+    creada_en [name: 'idx_claves_vencimiento']
+  }
+  Note: 'Todo POST y PUT. Se borra a las 24 h'
 }
 
 // ---------------------------------------------------------------------
@@ -422,7 +419,7 @@ Table casos_prueba_ia [headercolor: #9333EA] {
   etiquetado_por text [not null]
   notas text
   creado_en timestamptz [not null, default: `now()`]
-  Note: '20–30 fotos reales etiquetadas por una persona experta (§6)'
+  Note: '20–30 fotos reales etiquetadas por una persona'
 }
 
 Table resultados_prueba_ia [headercolor: #9333EA] {
@@ -455,10 +452,10 @@ TableGroup actores {
 
 TableGroup lotes_e_ia {
   materiales
+  fotos
+  clasificaciones_ia
   lotes
   ubicaciones_lote
-  fotos_lote
-  clasificaciones_ia
 }
 
 TableGroup operacion {
@@ -471,7 +468,7 @@ TableGroup operacion {
 TableGroup soporte {
   incidencias
   historial_estados_lote
-  operaciones_sync
+  claves_idempotencia
 }
 
 TableGroup evaluacion_ia {

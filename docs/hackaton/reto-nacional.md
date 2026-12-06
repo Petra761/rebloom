@@ -26,11 +26,11 @@ Un residuo que se aprovecha es un residuo que no llega al botadero; el reto es e
 
 Cifras y hechos citados por la organización. No los ampliamos ni agregamos otros sin fuente.
 
-| Dato | Fuente |
-| --- | --- |
-| 300 de los 343 municipios depositan sus residuos en botaderos ilegales; solo 43 tienen relleno sanitario | Correo del Sur, 26/07/2026, y eju.tv, 28/07/2026 |
-| Cerca del 52 % de los residuos es orgánico y el 48 % es material seco (plásticos, papel, vidrio, textiles, metales) | Diagnóstico Nacional de la Gestión Integral de Residuos Sólidos (2025), Ministerio de Medio Ambiente y Agua, citado por las mismas notas |
-| El 1 de mayo de 2026 se detuvo la recolección en la ciudad de Cochabamba por el cierre del botadero de K'ara K'ara; al 4 de mayo algunos barrios llevaban unos cuatro días sin recojo y los contenedores desbordaban | Los Tiempos, 05/05/2026 |
+| Dato                                                                                                                                                                                                                 | Fuente                                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 300 de los 343 municipios depositan sus residuos en botaderos ilegales; solo 43 tienen relleno sanitario                                                                                                             | Correo del Sur, 26/07/2026, y eju.tv, 28/07/2026                                                                                         |
+| Cerca del 52 % de los residuos es orgánico y el 48 % es material seco (plásticos, papel, vidrio, textiles, metales)                                                                                                  | Diagnóstico Nacional de la Gestión Integral de Residuos Sólidos (2025), Ministerio de Medio Ambiente y Agua, citado por las mismas notas |
+| El 1 de mayo de 2026 se detuvo la recolección en la ciudad de Cochabamba por el cierre del botadero de K'ara K'ara; al 4 de mayo algunos barrios llevaban unos cuatro días sin recojo y los contenedores desbordaban | Los Tiempos, 05/05/2026                                                                                                                  |
 
 Enlaces:
 
@@ -89,9 +89,9 @@ Además de la [rúbrica](rubrica.md), el pitch responde tres preguntas:
 
 ## Nuestro caso
 
-Pendiente de elegir. Se completa cuando el equipo decida y se copia a `docs/producto/problema-y-alcance.md`.
+Propuesta elegida, con la ciudad y los precios reales pendientes. Detalle en [Problema y alcance](../producto/problema-y-alcance.md).
 
-> Ayudamos a **[quién]** a **[decidir qué]** en **[este caso]**, y lo comprobamos con **[este dato o prueba]**.
+> Ayudamos a **recicladores independientes de [ciudad de la sede]** a **decidir a qué centro de acopio vender un lote de cartón, PET o latas** para obtener el mejor ingreso neto, y lo comprobamos con **el acierto de la IA al clasificar material y calidad frente a etiquetas humanas en un set de fotos reales, comparado con la autodeclaración del usuario (sin IA), y con la diferencia entre lo estimado y lo confirmado por el centro**.
 
 Criterios para elegirlo, derivados de la rúbrica:
 

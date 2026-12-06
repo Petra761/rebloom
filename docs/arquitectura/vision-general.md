@@ -38,13 +38,13 @@ backend/
 
 Flujo: `Controller → Service → Repository → DbContext → PostgreSQL`.
 
-| Regla | Detalle |
-|---|---|
-| Controladores delgados | Sin lógica de negocio ni acceso a la base |
-| Solo DTOs hacia fuera | Las entidades no salen de la API |
-| Un archivo por clase | Cada interfaz va en la carpeta de su implementación |
-| Errores | Se devuelven como ProblemDetails con un `codigo` que el frontend traduce |
-| Idempotencia | Las operaciones que crean o cambian datos aceptan `Idempotency-Key`, para la cola sin conexión |
+| Regla                  | Detalle                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------- |
+| Controladores delgados | Sin lógica de negocio ni acceso a la base                                                      |
+| Solo DTOs hacia fuera  | Las entidades no salen de la API                                                               |
+| Un archivo por clase   | Cada interfaz va en la carpeta de su implementación                                            |
+| Errores                | Se devuelven como ProblemDetails con un `codigo` que el frontend traduce                       |
+| Idempotencia           | Las operaciones que crean o cambian datos aceptan `Idempotency-Key`, para la cola sin conexión |
 
 ## Frontend
 
@@ -63,15 +63,15 @@ frontend/src/
 └── app/              rutas y layout
 ```
 
-| Regla | Detalle |
-|---|---|
-| Features aisladas | Una feature no importa de otra |
-| Compartir | Lo que usan dos o más pasa a `components/` o `shared/` |
-| Puerta de entrada | Desde fuera solo se importa por `index.ts` |
-| Dirección | `components/` y `shared/` no importan de `features/` |
-| API | Las llamadas usan el cliente HTTP de `shared/`, que encola si no hay red |
-| Textos | Ninguno escrito directo: todo pasa por `t('clave')` |
-| Estilos | Solo valores de los *design tokens* |
+| Regla             | Detalle                                                                  |
+| ----------------- | ------------------------------------------------------------------------ |
+| Features aisladas | Una feature no importa de otra                                           |
+| Compartir         | Lo que usan dos o más pasa a `components/` o `shared/`                   |
+| Puerta de entrada | Desde fuera solo se importa por `index.ts`                               |
+| Dirección         | `components/` y `shared/` no importan de `features/`                     |
+| API               | Las llamadas usan el cliente HTTP de `shared/`, que encola si no hay red |
+| Textos            | Ninguno escrito directo: todo pasa por `t('clave')`                      |
+| Estilos           | Solo valores de los _design tokens_                                      |
 
 ## Documentos
 

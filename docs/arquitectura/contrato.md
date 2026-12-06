@@ -154,6 +154,7 @@ Campos del `POST` (ya los envía `frontend/src/features/camara`):
 | Método y ruta                  | Quién       | Entrada                                                                      | Respuesta              |
 | ------------------------------ | ----------- | ---------------------------------------------------------------------------- | ---------------------- |
 | `POST /api/ia/clasificaciones` | `GENERATOR` | `{ "fotoId"?, "descripcion"?, "idioma" }` (al menos uno de los dos primeros) | `201 ClasificacionDto` |
+| `POST /api/ia/transcripciones` | `GENERATOR` | `multipart/form-data`: `audio` (archivo) e `idioma` (`es` o `en`)            | `200 TranscripcionDto` |
 
 ```jsonc
 // ClasificacionDto
@@ -174,6 +175,20 @@ Campos del `POST` (ya los envía `frontend/src/features/camara`):
 - La IA **no** devuelve peso, precio ni valor: esos datos vienen de la cantidad declarada y de los precios guardados.
 - Con `NEED_NEW_PHOTO` el frontend pide otra foto; con `UNRECOGNIZED`, pasa al formulario manual.
 - Sin IA disponible (sin cuota, sin proveedor o tiempo agotado) responde `503` con `codigo: "ia_no_disponible"` y el frontend usa el formulario manual.
+
+```jsonc
+// TranscripcionDto
+{
+  "texto": "Ocho cajas de cartón secas y aplastadas", // puede venir vacío si no se entendió nada
+  "idioma": "es",
+  "modelo": "proveedor/modelo-usado",
+}
+```
+
+- Sirve para dictar la descripción: el usuario **revisa o corrige** el texto y el frontend lo envía como `descripcion` a `POST /api/ia/clasificaciones`.
+- `audio`: webm, ogg, mp4, m4a, mp3, mpeg, wav o flac, hasta 10 MB. El formato se reconoce por la extensión del nombre del archivo (por ejemplo `voz.webm`), así que el frontend debe ponerle nombre a la grabación.
+- El audio no se guarda. Sin conexión no está disponible: el frontend muestra el campo de texto.
+- Errores: `400 datos_invalidos` con `campos: ["audio"]` y/o `["idioma"]`, `413 audio_muy_grande` y `503 ia_no_disponible` (igual que la clasificación).
 
 ### Lotes
 
@@ -302,6 +317,7 @@ Todos como `ProblemDetails` con `codigo`. El frontend tiene una traducción por 
 | 409    | `transicion_invalida`    | Acción que no corresponde al estado actual; `detalle.estadoActual` lo indica |
 | 409    | `clave_en_uso`           | La `Idempotency-Key` ya se usó con otro cuerpo o en otra ruta                |
 | 413    | `foto_muy_grande`        | La foto supera 2 MB                                                          |
+| 413    | `audio_muy_grande`       | El audio a transcribir supera 10 MB                                          |
 | 415    | `formato_no_soportado`   | La foto no es JPEG                                                           |
 | 503    | `ia_no_disponible`       | La IA no responde, no tiene cuota o no está configurada                      |
 

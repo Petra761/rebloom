@@ -83,7 +83,7 @@ La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo 
 - **Models:** una entidad por tabla del DBML (18) y los 16 enums. Los que salen en la API llevan `[PgName("PUBLISHED")]` con el código del contrato; los internos quedan en español (`centro_acopio`).
 - **Data:** enums nativos de PostgreSQL registrados en `AppDbContext.ConfigurarNpgsql`, esquema `rebloom`, extensión `citext`. Una configuración por entidad en `Data/Configuraciones/`; columnas, claves e índices pasan a `snake_case` en `AppDbContext`.
 - **Reglas en la base:** `CHECK` de pesos, motivo de rechazo, tamaño de foto, entrada de la IA y coordenadas; índices únicos parciales `uq_reserva_activa_por_lote` y `uq_precio_vigente`; `entregas.lote_id` único; `version` del lote como token de concurrencia; triggers `tocar_actualizado_en` y `validar_tipo_organizacion`.
-- **Migración `Inicial`** en `Data/Migraciones/`, con los 5 materiales. La reserva y su vencimiento se hicieron en el backend sin funciones SQL (parte 5) y las vistas en las partes 4, 7 y la IA, cada una en su migración.
+- **Migración `Inicial`** en `Data/Migraciones/`, con los 5 materiales. La reserva y su vencimiento se hicieron en el backend sin funciones SQL (parte 5) y las partes 4 y 7 no usan vistas (consultas de EF Core); solo las de evaluación de la IA quedan para su parte.
 - **Idempotencia:** `Infraestructura/IdempotenciaMiddleware.cs` → `IdempotenciaService` → `ClaveIdempotenciaRepository`, en todo `POST` y `PUT` con usuario.
   - Sin encabezado `Idempotency-Key` válido → `400 datos_invalidos` con `campos: ["Idempotency-Key"]`.
   - Misma clave y usuario, misma ruta y mismo hash del cuerpo → devuelve el estado y la respuesta guardados sin ejecutar.
@@ -259,7 +259,23 @@ Decisiones que el contrato no detallaba:
 
 ## Parte 7: centros, precios e impacto
 
-**Rama:** `feature/backend-centros-impacto`.
+**Estado: hecha** (rama `backend`). Sin migración ni vistas: todo con consultas de EF Core.
+
+| Pieza         | Dónde                                                                                                                                                                                                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controladores | `Controllers/CentrosController.cs` (`api/centros`, `mio/precios/{material}`, `mio/entregas`), `PreciosController.cs`, `ImpactoController.cs`                                                                                                                                              |
+| Servicios     | `Services/CentroService.cs`, `PrecioService.cs`, `ImpactoService.cs`; `ILoteService.ListarEntregadosAMiCentroAsync`                                                                                                                                                                       |
+| Repositorios  | `ImpactoRepository.cs` (nuevo, devuelve `TotalesImpacto`); `PrecioRepository.ListarVigentesAsync` y `ReemplazarVigenteAsync`; `OrganizacionRepository.ListarCentrosAsync` y `BuscarCentroDeAsync`; `MaterialRepository.EsComerciableAsync`; `LoteRepository.ListarEntregadosACentroAsync` |
+| DTOs          | `CentroDto`, `PrecioDto`, `ActualizarPrecioDto`, `ImpactoDto`                                                                                                                                                                                                                             |
+| Pruebas       | `backend.Tests/BaseDatos/CentrosPreciosTests.cs`, `ImpactoTests.cs` (ayudas en `ApiDePrueba.cs`)                                                                                                                                                                                          |
+
+Decisiones que el contrato no detallaba:
+
+- `organizaciones` no tiene un campo de activa: `GET /api/centros` lista todos los centros, del más reciente al más antiguo (convención de listas). `ubicacion` es `null` si el centro no tiene coordenadas.
+- `PUT` de precio: el centro es el del que el usuario es miembro (`403 sin_permiso` si no tiene). En una transacción cierra el vigente y después inserta el nuevo; si otra petición gana a la vez (`uq_precio_vigente`), reintenta hasta 3 veces. El precio nuevo es dato de prueba si el centro lo es. Precio y cantidad mínima ≥ 0 con 2 decimales; `CONTAMINATED` y `UNKNOWN` no son comerciables (`400`).
+- `GET /api/precios` con un material que no existe → `400 datos_invalidos`.
+- `GET /api/centros/mio/entregas`: lotes `DELIVERED` hacia mi centro, de la entrega más reciente a la más antigua.
+- `ImpactoDto` es global. `lotesPublicados`: todos los lotes. `lotesReservados`: lotes con al menos una reserva (aunque haya vencido o se haya cancelado). `lotesRecogidos`: lotes con recogida. `kgAceptados`, `kgRechazados` y `valorReferencialBs` salen solo de las entregas recibidas. `incluyeDatosDemo` si algún lote es dato de prueba.
 
 | Endpoint                                  | Reglas                                                                                                                                                                   |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

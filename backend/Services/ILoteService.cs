@@ -36,6 +36,12 @@ public interface ILoteService
         CancellationToken cancelacion
     );
 
+    /// <summary>Lotes DELIVERED hacia el centro del usuario; 403 si no es miembro de un centro.</summary>
+    Task<IReadOnlyList<LoteResumenDto>> ListarEntregadosAMiCentroAsync(
+        Guid usuarioId,
+        CancellationToken cancelacion
+    );
+
     /// <summary>El dueño retira el lote: solo desde PUBLISHED.</summary>
     Task<LoteDetalleDto> CerrarAsync(Guid id, Guid usuarioId, CancellationToken cancelacion);
 }

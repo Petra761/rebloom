@@ -148,6 +148,31 @@ Idempotency-Key: 7a9c1e3f-5b7d-4f9a-1c3e-5a7b9d1f3b5d
 
 { "kgRecibidos": 76.0, "kgAceptados": 70.0, "motivoRechazo": "Cartón húmedo", "precioPorKgAplicado": 1.2 }
 
+### Centros de acopio (con token)
+GET {{base}}/api/centros
+Authorization: Bearer {{token}}
+
+### Precios vigentes, de mayor a menor (material opcional; uno inexistente da 400)
+GET {{base}}/api/precios?material=PET
+Authorization: Bearer {{token}}
+
+### Actualizar el precio de mi centro (solo COLLECTION_CENTER). Cierra el vigente y crea uno nuevo
+# CONTAMINATED y UNKNOWN no son comerciables: 400
+PUT {{base}}/api/centros/mio/precios/PET
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 8b0d2f4a-6c8e-4a0b-2d4f-6b8d0f2a4c6e
+
+{ "precioPorKg": 1.5, "calidadRequerida": "Botellas limpias, sin tapa", "cantidadMinimaKg": 5, "fuente": "Cotización telefónica" }
+
+### Lotes entregados a mi centro (solo COLLECTION_CENTER)
+GET {{base}}/api/centros/mio/entregas
+Authorization: Bearer {{token}}
+
+### Impacto: conteos y kg por separado; incluyeDatosDemo si entra algún dato de prueba
+GET {{base}}/api/impacto
+Authorization: Bearer {{token}}
+
 ### Retirar lote (solo el dueño, solo desde PUBLISHED). Repetirlo con otra clave da 409 transicion_invalida
 POST {{base}}/api/lotes/{{loteId}}/cierre
 Authorization: Bearer {{token}}

@@ -232,6 +232,18 @@ public class LoteService(
         return lista.Select(l => AResumen(l, mejores, null)).ToList();
     }
 
+    public async Task<IReadOnlyList<LoteResumenDto>> ListarEntregadosAMiCentroAsync(
+        Guid usuarioId,
+        CancellationToken cancelacion
+    )
+    {
+        var centro = await organizaciones.BuscarCentroDeAsync(usuarioId, cancelacion)
+            ?? throw new ErrorDeNegocio(CodigosError.SinPermiso, StatusCodes.Status403Forbidden);
+        var lista = await lotes.ListarEntregadosACentroAsync(centro.Id, MaximoLista, cancelacion);
+        var mejores = await MejoresPreciosAsync(lista, cancelacion);
+        return lista.Select(l => AResumen(l, mejores, null)).ToList();
+    }
+
     public async Task<LoteDetalleDto> ObtenerAsync(
         Guid id,
         Guid usuarioId,

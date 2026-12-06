@@ -20,4 +20,22 @@ public interface IPrecioRepository
         string material,
         CancellationToken cancelacion
     );
+
+    /// <summary>Precios vigentes con su centro, de mayor a menor precio. Sin seguimiento.</summary>
+    Task<List<PrecioCentro>> ListarVigentesAsync(
+        string? material,
+        int maximo,
+        CancellationToken cancelacion
+    );
+
+    /// <summary>
+    /// En una transacción, cierra el precio vigente del mismo centro y material
+    /// (<c>vigente_hasta = ahora</c>) e inserta <paramref name="nuevo"/>. Devuelve false si otra
+    /// petición dejó otro precio vigente a la vez (índice <c>uq_precio_vigente</c>).
+    /// </summary>
+    Task<bool> ReemplazarVigenteAsync(
+        PrecioCentro nuevo,
+        DateTime ahora,
+        CancellationToken cancelacion
+    );
 }

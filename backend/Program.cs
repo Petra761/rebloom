@@ -73,6 +73,12 @@ builder.Services.AddScoped<IReservaService, ReservaService>();
 // Parte 6: recogida, entrega y recepción.
 builder.Services.AddScoped<IOperacionLoteService, OperacionLoteService>();
 
+// Parte 7: centros, precios e impacto (sin vistas SQL).
+builder.Services.AddScoped<IImpactoRepository, ImpactoRepository>();
+builder.Services.AddScoped<ICentroService, CentroService>();
+builder.Services.AddScoped<IPrecioService, PrecioService>();
+builder.Services.AddScoped<IImpactoService, ImpactoService>();
+
 var app = builder.Build();
 
 // Migraciones y datos de demostración al arrancar, solo si se pide (DB_INICIALIZAR=true).

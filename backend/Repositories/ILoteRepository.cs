@@ -46,6 +46,13 @@ public interface ILoteRepository
         CancellationToken cancelacion
     );
 
+    /// <summary>Lotes DELIVERED cuya entrega es al centro, de la entrega más reciente a la más antigua.</summary>
+    Task<List<Lote>> ListarEntregadosACentroAsync(
+        Guid centroId,
+        int maximo,
+        CancellationToken cancelacion
+    );
+
     /// <summary>
     /// Lotes con una reserva CONFIRMED cuyo <c>expira_en</c> ya pasó, con seguimiento y solo
     /// esas reservas cargadas. Si se da <paramref name="loteId"/>, solo ese lote.

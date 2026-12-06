@@ -31,4 +31,24 @@ public class OrganizacionRepository(AppDbContext db) : IOrganizacionRepository
             o => o.Id == organizacionId && o.Tipo == TipoOrganizacion.CentroAcopio,
             cancelacion
         );
+
+    public Task<List<Organizacion>> ListarCentrosAsync(int maximo, CancellationToken cancelacion) =>
+        db
+            .Organizaciones.AsNoTracking()
+            .Include(o => o.Zona)
+            .Where(o => o.Tipo == TipoOrganizacion.CentroAcopio)
+            .OrderByDescending(o => o.CreadoEn)
+            .ThenBy(o => o.Nombre)
+            .Take(maximo)
+            .ToListAsync(cancelacion);
+
+    public Task<Organizacion?> BuscarCentroDeAsync(Guid usuarioId, CancellationToken cancelacion) =>
+        db
+            .MiembrosOrganizacion.AsNoTracking()
+            .Where(m =>
+                m.UsuarioId == usuarioId && m.Organizacion!.Tipo == TipoOrganizacion.CentroAcopio
+            )
+            .OrderByDescending(m => m.EsResponsable)
+            .Select(m => m.Organizacion)
+            .FirstOrDefaultAsync(cancelacion);
 }

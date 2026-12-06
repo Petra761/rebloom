@@ -105,6 +105,18 @@ public class LoteRepository(AppDbContext db) : ILoteRepository
             .Select(x => x.Lote)
             .ToListAsync(cancelacion);
 
+    public Task<List<Lote>> ListarEntregadosACentroAsync(
+        Guid centroId,
+        int maximo,
+        CancellationToken cancelacion
+    ) =>
+        db
+            .Lotes.AsNoTracking()
+            .Where(l => l.Estado == EstadoLote.Delivered && l.Entrega!.CentroId == centroId)
+            .OrderByDescending(l => l.Entrega!.EntregadoEn)
+            .Take(maximo)
+            .ToListAsync(cancelacion);
+
     public Task<List<Lote>> ListarConReservaVencidaAsync(
         DateTime ahora,
         Guid? loteId,

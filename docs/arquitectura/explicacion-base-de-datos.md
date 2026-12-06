@@ -2,7 +2,7 @@
 
 > **Para quién es este documento:** para cualquier persona del equipo y también para un asistente de IA que necesite entender el modelo de datos antes de escribir código, consultas o migraciones.
 >
-> **Archivos que acompaña:** `docs/arquitectura/base-de-datos.dbml` (diagrama para dbdiagram.io). Los dos describen el mismo modelo: 18 tablas, 42 relaciones y 16 enums. El esquema ejecutable lo generan las migraciones de EF Core del backend; las funciones, vistas y triggers de la sección 9 se agregan con SQL dentro de esas migraciones. Estado actual: la migración `Inicial` crea las 18 tablas, los enums, las reglas de la sección 8 y los triggers `tocar_actualizado_en` y `validar_tipo_organizacion`; las vistas llegan con las partes del backend que las usan (ver `docs/arquitectura/plan-backend.md`). La reserva y su vencimiento no usan funciones SQL: los hace el backend con EF Core (sección 9).
+> **Archivos que acompaña:** `docs/arquitectura/base-de-datos.dbml` (diagrama para dbdiagram.io). Los dos describen el mismo modelo: 18 tablas, 42 relaciones y 16 enums. El esquema ejecutable lo generan las migraciones de EF Core del backend; las funciones, vistas y triggers de la sección 9 se agregan con SQL dentro de esas migraciones. Estado actual: la migración `Inicial` crea las 18 tablas, los enums, las reglas de la sección 8 y los triggers `tocar_actualizado_en` y `validar_tipo_organizacion`; las vistas de evaluación de la IA llegarán con esa parte (ver `docs/arquitectura/plan-backend.md`); las demás lecturas se hacen con EF Core, sin vistas. La reserva y su vencimiento no usan funciones SQL: los hace el backend con EF Core (sección 9).
 >
 > **Qué manda:** `docs/arquitectura/contrato.md`. Este modelo detalla su sección "Modelo de datos": los nombres de tablas y columnas pueden variar, los DTOs y las reglas del contrato no. Las referencias del tipo **§5** apuntan al documento _ReBloom — Problema y alcance_ (05-12-2026).
 
@@ -286,7 +286,7 @@ Al separarla:
 
 - `lotes` solo tiene `latitud_aprox` y `longitud_aprox`: el backend redondea a una cuadrícula de unos 200 m al crear el lote y la API siempre la devuelve con `radioMetros: 300`.
 - `ubicaciones_lote` puede tener permisos distintos en la base de datos.
-- La vía prevista para leerla es la vista `v_ubicacion_para_reserva`, más el caso del dueño.
+- Solo la lee el detalle del lote (`LoteService`), para el dueño y el reciclador con la reserva `CONFIRMED`.
 
 ### 7.2 ¿Por qué la foto y la clasificación existen antes que el lote?
 
@@ -305,7 +305,7 @@ Porque así es el flujo del contrato: el negocio toma la foto, la sube (`POST /a
 
 Ese dato ya se podría deducir de la reserva. Se repite a propósito por dos razones:
 
-1. **Consultas simples para el dashboard**: `v_impacto` une `lotes` con `recogidas` y `entregas` directamente, sin pasar por `reservas`.
+1. **Consultas simples para el dashboard**: el impacto (`ImpactoRepository`) suma `lotes`, `recogidas` y `entregas` directamente, sin pasar por `reservas`.
 2. **Unicidad**: `entregas.lote_id UNIQUE` garantiza en la propia base que un lote no se entregue dos veces.
 
 El riesgo de duplicar datos es que se contradigan; ver la sección 10.
@@ -379,14 +379,12 @@ Se crean con SQL dentro de las migraciones de EF Core.
 
 ### Vistas
 
-| Vista                      | Para qué sirve                                                                                                                                                                         |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `v_lotes_publicos`         | Base de `LoteResumenDto`. **No** incluye ubicación exacta ni datos personales. Muestra un valor estimado **solo si hay kg declarados**, con el mejor precio vigente del material (§6). |
-| `v_ubicacion_para_reserva` | La ubicación exacta, solo para reservas `CONFIRMED`. La API filtra por el usuario autenticado.                                                                                         |
-| `v_precios_vigentes`       | Base de `PrecioDto`: precio, calidad, cantidad mínima, fuente y fecha, ordenado de mayor a menor precio.                                                                               |
-| `v_impacto`                | Base de `ImpactoDto`: lotes publicados, reservados y recogidos, y kg publicados, recogidos, aceptados y rechazados, separando datos de prueba.                                         |
-| `v_metricas_ia`            | Comparación con IA vs. sin IA: precisión, falsas aceptaciones, detección de contaminación, % corregidos y tiempo medio.                                                                |
-| `v_precision_por_material` | Precisión desglosada por material.                                                                                                                                                     |
+Los listados, la ubicación exacta, los precios y el impacto **no usan vistas**: los arma el backend con consultas de EF Core (`LoteRepository`, `PrecioRepository`, `ImpactoRepository`), que nunca devuelven `ubicaciones_lote` en los listados y separan los kg publicados, recogidos y aceptados. Solo quedan previstas las vistas de evaluación de la IA:
+
+| Vista                      | Para qué sirve                                                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `v_metricas_ia`            | Comparación con IA vs. sin IA: precisión, falsas aceptaciones, detección de contaminación, % corregidos y tiempo medio. |
+| `v_precision_por_material` | Precisión desglosada por material.                                                                                      |
 
 ---
 
@@ -397,7 +395,7 @@ Para que nadie las descubra por sorpresa:
 1. **Datos repetidos sin validación cruzada.** `recogidas.lote_id` y `recogidas.reciclador_id` deberían coincidir con los de su reserva, y lo mismo pasa en `entregas`. Hoy lo debe garantizar el backend. Si se quiere que lo imponga la base, se puede añadir una clave foránea compuesta, por ejemplo `(reserva_id, lote_id, reciclador_id) → reservas(id, lote_id, reciclador_id)`.
 2. **Las transiciones de estado del lote no se validan en la base.** Las controla el backend (`409 transicion_invalida`) y quedan registradas en `historial_estados_lote`.
 3. **Sin PostGIS.** La distancia del filtro `radioKm` y el campo `distanciaKm` los calcula el backend con la fórmula de haversine sobre la ubicación aproximada. Alcanza para los pocos lotes del piloto.
-4. **La privacidad depende de los permisos.** La separación de `ubicaciones_lote` solo protege si la API usa las vistas y el usuario de la base no tiene acceso directo a esa tabla.
+4. **La privacidad depende de los permisos.** La separación de `ubicaciones_lote` solo protege si la API nunca la incluye en los listados y nadie más tiene acceso directo a la base.
 5. **Organización creada en el registro.** El contrato no la pide; si un negocio quisiera varios empleados, haría falta un endpoint nuevo para sumar miembros.
 6. **Decisiones fijadas por el contrato:** reservas de 30 minutos, una sola entrega por lote, 0 kg aceptados cuenta como `PARTIALLY_REJECTED`, `CLOSED` para lotes retirados o que no estaban, valor estimado con el mejor precio vigente y moneda `BOB`.
 
@@ -409,7 +407,7 @@ Para que nadie las descubra por sorpresa:
 
 **Motor y estructura**
 
-- PostgreSQL 16, esquema `rebloom`, 18 tablas, 42 claves foráneas, 16 enums, 6 vistas, 2 funciones de trigger. EF Core con Npgsql; las funciones, vistas y triggers van en las migraciones como SQL.
+- PostgreSQL 16, esquema `rebloom`, 18 tablas, 42 claves foráneas, 16 enums, 2 funciones de trigger y, cuando lleguen, 2 vistas de evaluación de la IA. EF Core con Npgsql; las funciones, vistas y triggers van en las migraciones como SQL.
 - Identificadores: `lotes.id` y `fotos.id` los crea el celular; el resto de las tablas de la app usa UUID del servidor; las internas usan `serial`/`bigserial`; `materiales` usa `codigo TEXT` como clave primaria.
 
 **Invariantes de datos**
@@ -430,8 +428,8 @@ Para que nadie las descubra por sorpresa:
 
 **Invariantes de privacidad**
 
-14. Para listados usar `v_lotes_publicos`. No exponer `ubicaciones_lote`, `usuarios.telefono` ni `usuarios.email`.
-15. La ubicación exacta solo se entrega al dueño del lote o, por `v_ubicacion_para_reserva`, al reciclador con la reserva `CONFIRMED`.
+14. Los listados (`LoteResumenDto`) nunca incluyen `ubicaciones_lote`. No exponer `usuarios.telefono` ni `usuarios.email`.
+15. La ubicación exacta solo se entrega, en el detalle del lote, al dueño o al reciclador con la reserva `CONFIRMED`.
 16. No agregar columnas de domicilio a `usuarios`.
 
 **Borrado**

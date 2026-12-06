@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { ErrorCamara, EstadoCamara } from '../types'
 import { aJpeg } from './imagen'
+
+export type ErrorCamara = 'permiso' | 'sin_camara' | 'no_soportada' | 'desconocido'
+
+export type EstadoCamara =
+  | { tipo: 'inactiva' }
+  | { tipo: 'pidiendo' }
+  | { tipo: 'activa' }
+  | { tipo: 'error'; error: ErrorCamara }
 
 function traducirError(e: unknown): ErrorCamara {
   if (e instanceof DOMException) {
@@ -18,11 +25,15 @@ function camaraSoportada() {
 export function useCamara() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const flujoRef = useRef<MediaStream | null>(null)
+  // Cada inicio o cierre cambia el turno: un flujo que llega tarde (por ejemplo,
+  // tras salir de la pantalla) se apaga en vez de quedar con la cámara encendida.
+  const turno = useRef(0)
   const [estado, setEstado] = useState<EstadoCamara>(() =>
     camaraSoportada() ? { tipo: 'inactiva' } : { tipo: 'error', error: 'no_soportada' },
   )
 
   const detener = useCallback(() => {
+    turno.current++
     flujoRef.current?.getTracks().forEach((pista) => pista.stop())
     flujoRef.current = null
     if (videoRef.current) videoRef.current.srcObject = null
@@ -34,12 +45,18 @@ export function useCamara() {
       setEstado({ tipo: 'error', error: 'no_soportada' })
       return
     }
+    const miTurno = ++turno.current
     setEstado({ tipo: 'pidiendo' })
     try {
       const flujo = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: 'environment' } },
         audio: false,
       })
+      if (miTurno !== turno.current) {
+        flujo.getTracks().forEach((pista) => pista.stop())
+        return
+      }
+      flujoRef.current?.getTracks().forEach((pista) => pista.stop())
       flujoRef.current = flujo
       if (videoRef.current) {
         videoRef.current.srcObject = flujo
@@ -47,6 +64,7 @@ export function useCamara() {
       }
       setEstado({ tipo: 'activa' })
     } catch (e) {
+      if (miTurno !== turno.current) return
       setEstado({ tipo: 'error', error: traducirError(e) })
     }
   }, [])

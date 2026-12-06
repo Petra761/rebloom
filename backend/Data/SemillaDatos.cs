@@ -47,31 +47,58 @@ public class SemillaDatos(
             return;
         }
 
+        // Todo en Santa Cruz de la Sierra. Coordenadas aproximadas de cada zona.
+        // Las cuentas y su uso están en docs/hackaton/cuentas-demo.md.
         var ahora = DateTime.UtcNow;
-        var centroCiudad = new Zona
-        {
-            Nombre = "Centro",
-            Municipio = "Santa Cruz de la Sierra",
-            Departamento = "Santa Cruz",
-            EsPiloto = true,
-        };
-        var equipetrol = new Zona
-        {
-            Nombre = "Equipetrol",
-            Municipio = "Santa Cruz de la Sierra",
-            Departamento = "Santa Cruz",
-            EsPiloto = true,
-        };
-        db.Zonas.AddRange(centroCiudad, equipetrol);
+        var centroCiudad = CrearZona("Centro");
+        var equipetrol = CrearZona("Equipetrol");
+        var plan3000 = CrearZona("Plan 3000");
+        var villa1roMayo = CrearZona("Villa 1ro de Mayo");
+        db.Zonas.AddRange(centroCiudad, equipetrol, plan3000, villa1roMayo);
 
         var admin = CrearUsuario(RolUsuario.Admin, "Administración ReBloom", "admin", contrasena);
-        var generador = CrearUsuario(RolUsuario.Generator, "Tienda Demo", "generador", contrasena);
+
+        // Negocios (GENERATOR): cada uno con su organización y sus lotes publicados.
+        var generador = CrearUsuario(
+            RolUsuario.Generator,
+            "Tienda Demo Centro",
+            "generador",
+            contrasena
+        );
+        var generador2 = CrearUsuario(
+            RolUsuario.Generator,
+            "Restaurante Demo Equipetrol",
+            "generador2",
+            contrasena
+        );
+        var generador3 = CrearUsuario(
+            RolUsuario.Generator,
+            "Minimarket Demo Plan 3000",
+            "generador3",
+            contrasena
+        );
+
+        // Recicladores (RECYCLER): no tienen organización.
         var reciclador = CrearUsuario(
             RolUsuario.Recycler,
-            "Reciclador Demo",
+            "Reciclador Demo Centro",
             "reciclador",
             contrasena
         );
+        var reciclador2 = CrearUsuario(
+            RolUsuario.Recycler,
+            "Recicladora Demo Villa 1ro de Mayo",
+            "reciclador2",
+            contrasena
+        );
+        var reciclador3 = CrearUsuario(
+            RolUsuario.Recycler,
+            "Reciclador Demo Plan 3000",
+            "reciclador3",
+            contrasena
+        );
+
+        // Centros de acopio (COLLECTION_CENTER).
         var centroNorteUsuario = CrearUsuario(
             RolUsuario.CollectionCenter,
             "Acopio Norte",
@@ -84,15 +111,48 @@ public class SemillaDatos(
             "centro2",
             contrasena
         );
-        db.Usuarios.AddRange(admin, generador, reciclador, centroNorteUsuario, centroSurUsuario);
+        var centroPlan3000Usuario = CrearUsuario(
+            RolUsuario.CollectionCenter,
+            "Acopio Plan 3000",
+            "centro3",
+            contrasena
+        );
+        db.Usuarios.AddRange(
+            admin,
+            generador,
+            generador2,
+            generador3,
+            reciclador,
+            reciclador2,
+            reciclador3,
+            centroNorteUsuario,
+            centroSurUsuario,
+            centroPlan3000Usuario
+        );
 
         var negocio = CrearOrganizacion(
             TipoOrganizacion.Negocio,
-            "Tienda Demo",
+            "Tienda Demo Centro",
             centroCiudad,
             -17.7833m,
             -63.1821m,
             generador
+        );
+        var negocio2 = CrearOrganizacion(
+            TipoOrganizacion.Negocio,
+            "Restaurante Demo Equipetrol",
+            equipetrol,
+            -17.7655m,
+            -63.1965m,
+            generador2
+        );
+        var negocio3 = CrearOrganizacion(
+            TipoOrganizacion.Negocio,
+            "Minimarket Demo Plan 3000",
+            plan3000,
+            -17.8268m,
+            -63.1275m,
+            generador3
         );
         var centroNorte = CrearOrganizacion(
             TipoOrganizacion.CentroAcopio,
@@ -110,11 +170,27 @@ public class SemillaDatos(
             -63.1750m,
             centroSurUsuario
         );
+        var centroPlan3000 = CrearOrganizacion(
+            TipoOrganizacion.CentroAcopio,
+            "Acopio Plan 3000 (demo)",
+            plan3000,
+            -17.8220m,
+            -63.1330m,
+            centroPlan3000Usuario
+        );
         centroNorte.Verificada = true;
         centroNorte.VerificadaPor = admin.Id;
         centroNorte.VerificadaEn = ahora;
-        db.Organizaciones.AddRange(negocio, centroNorte, centroSur);
+        db.Organizaciones.AddRange(
+            negocio,
+            negocio2,
+            negocio3,
+            centroNorte,
+            centroSur,
+            centroPlan3000
+        );
 
+        // Precios de demostración (se muestran con esDemo = true), no cotizaciones reales.
         db.PreciosCentro.AddRange(
             CrearPrecio(
                 centroNorte,
@@ -133,7 +209,23 @@ public class SemillaDatos(
                 centroNorteUsuario
             ),
             CrearPrecio(centroSur, "PET", 1.30m, "Botellas limpias", 3, centroSurUsuario),
-            CrearPrecio(centroSur, "CARDBOARD", 0.90m, "Cartón seco", 5, centroSurUsuario)
+            CrearPrecio(centroSur, "CARDBOARD", 0.90m, "Cartón seco", 5, centroSurUsuario),
+            CrearPrecio(
+                centroPlan3000,
+                "PET",
+                1.40m,
+                "Botellas aplastadas y sin etiqueta",
+                5,
+                centroPlan3000Usuario
+            ),
+            CrearPrecio(
+                centroPlan3000,
+                "CARDBOARD",
+                0.70m,
+                "Cartón seco, sin cinta",
+                10,
+                centroPlan3000Usuario
+            )
         );
 
         AgregarLote(
@@ -169,12 +261,65 @@ public class SemillaDatos(
             -17.7810m,
             -63.1850m
         );
+        AgregarLote(
+            negocio2,
+            generador2,
+            "PET",
+            "4 bolsas de botellas de refresco",
+            4,
+            UnidadCantidad.Bag,
+            9m,
+            -17.7655m,
+            -63.1965m
+        );
+        AgregarLote(
+            negocio2,
+            generador2,
+            "CARDBOARD",
+            "Cajas de verduras desarmadas",
+            6,
+            UnidadCantidad.Box,
+            7.5m,
+            -17.7662m,
+            -63.1958m
+        );
+        AgregarLote(
+            negocio3,
+            generador3,
+            "CARDBOARD",
+            "2 sacos de cajas de galletas",
+            2,
+            UnidadCantidad.Sack,
+            10m,
+            -17.8268m,
+            -63.1275m
+        );
+        AgregarLote(
+            negocio3,
+            generador3,
+            "PET",
+            "1 saco de botellas de agua",
+            1,
+            UnidadCantidad.Sack,
+            null,
+            -17.8275m,
+            -63.1282m
+        );
 
         await db.SaveChangesAsync(cancelacion);
         logger.LogInformation(
-            "Datos de demostración cargados: 5 usuarios, 3 organizaciones, 4 precios y 3 lotes"
+            "Datos de demostración cargados: 10 usuarios, 6 organizaciones, 6 precios y 7 lotes"
         );
     }
+
+    private static Zona CrearZona(string nombre) =>
+        new()
+        {
+            Nombre = nombre,
+            Municipio = "Santa Cruz de la Sierra",
+            Departamento = "Santa Cruz",
+            EsPiloto = true,
+        };
 
     private Usuario CrearUsuario(RolUsuario rol, string nombre, string alias, string contrasena)
     {

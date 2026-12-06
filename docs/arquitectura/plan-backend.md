@@ -92,7 +92,7 @@ La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo 
   - En multipart se hashean los campos y los archivos, no los bytes crudos, porque el separador cambia en cada envío.
   - Claves de más de 24 h se tratan como nuevas y se borran al consultar.
   - En `auth/registro` y `auth/login` (sin usuario) no aplica.
-- **Seed** (`Data/SemillaDatos.cs`): con `DB_INICIALIZAR=true` aplica las migraciones y, si no hay usuarios, carga 2 zonas de Santa Cruz, 5 cuentas `@demo.bo` (una por rol y un segundo centro), 3 organizaciones, 4 precios de PET y cartón y 3 lotes `PUBLISHED` con foto. Todo con `es_dato_prueba`. La contraseña sale de `SEED_CONTRASENA_DEMO`.
+- **Seed** (`Data/SemillaDatos.cs`): con `DB_INICIALIZAR=true` aplica las migraciones y, si no hay usuarios, carga 4 zonas de Santa Cruz, 10 cuentas `@demo.bo` (un admin y tres por actor), 6 organizaciones, 6 precios de PET y cartón y 7 lotes `PUBLISHED` con foto. Detalle en [cuentas-demo.md](../hackaton/cuentas-demo.md). Todo con `es_dato_prueba`. La contraseña sale de `SEED_CONTRASENA_DEMO`.
 - **Pruebas:** `backend.Tests/BaseDatos/` con Testcontainers (PostgreSQL 16 en Docker): materiales de la migración, reserva doble rechazada, trigger de tipo de organización, enums con los códigos del contrato, idempotencia (repetición, otro cuerpo, sin encabezado, error de validación, multipart) y seed sin duplicar. Requieren Docker en marcha.
 
 ## Parte 2: autenticación y fotos

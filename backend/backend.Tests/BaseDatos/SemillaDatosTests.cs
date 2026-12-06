@@ -50,9 +50,10 @@ public class SemillaDatosTests(ContenedorPostgres postgres) : IAsyncLifetime
             )
         );
 
-        Assert.Equal(5, usuarios);
-        Assert.Equal(3, lotes);
-        Assert.Equal(4, precios);
+        // 1 admin y 3 cuentas por actor (negocio, reciclador, centro), como en cuentas-demo.md.
+        Assert.Equal(10, usuarios);
+        Assert.Equal(7, lotes);
+        Assert.Equal(6, precios);
         Assert.True(todosDemo);
     }
 }

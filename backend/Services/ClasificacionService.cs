@@ -181,7 +181,8 @@ public class ClasificacionService(
         }
     }
 
-    private static ClasificacionDto ADto(ClasificacionIa c) =>
+    /// <summary>También lo usa el detalle del lote, para no repetir el mapeo.</summary>
+    public static ClasificacionDto ADto(ClasificacionIa c) =>
         new(
             c.Id,
             c.FotoId,

@@ -160,7 +160,29 @@ Reglas que aplica el servicio sobre la salida, sea cual sea el clasificador:
 
 ## Parte 4: lotes
 
-**Rama:** `feature/backend-lotes`.
+**Estado: hecha** (rama `backend`). Sin migración: la distancia se calcula con una caja de coordenadas en SQL y Haversine en C#.
+
+| Pieza                | Dónde                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controlador          | `Controllers/LotesController.cs` (`api/lotes`)                                                                                                                  |
+| Servicios            | `Services/LoteService.cs`; en `Services/Lotes/`: `TransicionesLote.cs`, `AccionLote.cs`, `VencimientoReservas.cs`, `Distancia.cs`, `UbicacionAproximada.cs`     |
+| Repositorios         | `LoteRepository.cs`, `PrecioRepository.cs`, `OrganizacionRepository.cs` (nuevos); `ClasificacionRepository.BuscarAsync`                                         |
+| DTOs                 | `CrearLoteDto`, `CantidadDto`, `LoteResumenDto`, `LoteDetalleDto`, `UbicacionAproximadaDto`, `ValorEstimadoDto`, `ReservaDto`, `RecepcionDto`, `FiltroLotesDto` |
+| Códigos del contrato | `Infraestructura/CodigosLote.cs` (estado del lote, unidad, estado de la reserva)                                                                                |
+| Pruebas              | `backend.Tests/TransicionesLoteTests.cs` (sin Docker) y `backend.Tests/BaseDatos/LotesTests.cs`                                                                 |
+
+**Para las partes 5 y 6:** cada cambio de estado llama `TransicionesLote.Aplicar(lote, AccionLote.X, usuarioId, origen, ahora)`, agrega el historial devuelto con `ILoteRepository.AgregarHistorial` y guarda con `GuardarCambiosAsync`. Si devuelve `false`, otra petición cambió el lote (choque de `version`): se responde `TransicionesLote.TransicionInvalida(estadoActual)`. Antes de leer o reservar se llama `IVencimientoReservas.VencerAsync(loteId)`. Para responder `LoteDetalleDto` se usa `ILoteService.ObtenerAsync`.
+
+Decisiones que el contrato no detallaba:
+
+- Las transiciones se validan por **acción**, no por estado destino: `CLOSED` se alcanza desde `PUBLISHED` (`Retirar`) y desde `RESERVED` (`ReportarNoDisponible`), y el cierre no puede cerrar un lote reservado.
+- `distanciaKm` se calcula con la ubicación **aproximada**, para no revelar la exacta. `radioKm` debe ser > 0 y ≤ 50; `lat` y `lng` van juntos.
+- Un id de lote que ya es de otro usuario responde `409 clave_en_uso` (igual que las fotos); del mismo usuario devuelve el lote existente.
+- La clasificación queda `aceptada` si el material confirmado es el propuesto y `corregida` si no (la contaminación no cuenta, por el `CHECK` de la base). Una clasificación ya decidida o de otra foto da `400 datos_invalidos` con `campos: ["clasificacionId"]`.
+- Un generador sin negocio recibe `403 sin_permiso`. `zona_id` del lote queda vacío.
+- Detalle: el dueño siempre; un reciclador si está `PUBLISHED` o tiene una reserva suya `CONFIRMED`/`COMPLETED`; un centro si hay una entrega a su centro. Si no, `404`.
+- `GET /api/lotes/mios` del reciclador: lotes con una reserva suya `CONFIRMED` o `COMPLETED`.
+- La respuesta repetida por `Idempotency-Key` pasa por `jsonb`: es el mismo JSON, pero puede cambiar espacios y orden de las claves.
 
 | Endpoint                      | Reglas                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

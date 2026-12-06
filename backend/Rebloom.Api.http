@@ -79,3 +79,40 @@ Content-Type: application/json
 Idempotency-Key: 6b1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
 
 { "fotoId": "{{fotoId}}", "descripcion": "8 cajas grandes", "idioma": "es" }
+
+### Publicar lote (solo GENERATOR). El id lo crea el celular; repetirlo devuelve el mismo lote.
+# clasificacionId es null con el formulario manual. Foto ajena: 404; id de otro usuario: 409 clave_en_uso.
+@loteId = 9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+POST {{base}}/api/lotes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: {{loteId}}
+
+{
+  "id": "{{loteId}}",
+  "fotoId": "{{fotoId}}",
+  "clasificacionId": null,
+  "material": "CARDBOARD",
+  "contaminacion": "NONE",
+  "descripcion": "8 cajas grandes",
+  "cantidad": { "valor": 8, "unidad": "BOX" },
+  "kgDeclarados": 12,
+  "ubicacion": { "lat": -17.7833, "lng": -63.1821 }
+}
+
+### Lotes disponibles (solo RECYCLER): PUBLISHED, con distancia y radio si se envía lat y lng
+GET {{base}}/api/lotes?material=CARDBOARD&lat=-17.78&lng=-63.18&radioKm=5
+Authorization: Bearer {{token}}
+
+### Mis lotes: los que publiqué (GENERATOR) o los que reservé (RECYCLER)
+GET {{base}}/api/lotes/mios
+Authorization: Bearer {{token}}
+
+### Detalle. La ubicación exacta solo la ven el dueño y quien tiene la reserva CONFIRMED
+GET {{base}}/api/lotes/{{loteId}}
+Authorization: Bearer {{token}}
+
+### Retirar lote (solo el dueño, solo desde PUBLISHED). Repetirlo con otra clave da 409 transicion_invalida
+POST {{base}}/api/lotes/{{loteId}}/cierre
+Authorization: Bearer {{token}}
+Idempotency-Key: 2c4e6a8b-1d3f-4b5a-9c7e-0f2a4c6e8b1d

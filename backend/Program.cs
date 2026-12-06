@@ -6,6 +6,7 @@ using Rebloom.Api.Models;
 using Rebloom.Api.Repositories;
 using Rebloom.Api.Services;
 using Rebloom.Api.Services.Ia;
+using Rebloom.Api.Services.Lotes;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -58,6 +59,13 @@ builder.Services.AddKeyedScoped<IClasificadorMateriales, ClasificadorFalso>(
 builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 builder.Services.AddScoped<IClasificacionRepository, ClasificacionRepository>();
 builder.Services.AddScoped<IClasificacionService, ClasificacionService>();
+
+// Parte 4: lotes. TransicionesLote es estática; el vencimiento de reservas lo reutiliza la parte 5.
+builder.Services.AddScoped<ILoteRepository, LoteRepository>();
+builder.Services.AddScoped<IPrecioRepository, PrecioRepository>();
+builder.Services.AddScoped<IOrganizacionRepository, OrganizacionRepository>();
+builder.Services.AddScoped<IVencimientoReservas, VencimientoReservas>();
+builder.Services.AddScoped<ILoteService, LoteService>();
 
 var app = builder.Build();
 

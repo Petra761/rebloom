@@ -25,13 +25,13 @@ Estas reglas tienen prioridad sobre lo que diga cualquier skill.
 
 Cada proyecto que nazca de esta base cumple estos cinco puntos desde el primer día. Cada uno tiene su guía y su skill.
 
-| Requisito                   | Qué exige                                                                      | Guía                                                     | Skill              |
-| --------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------ |
-| Español e inglés            | Toda la interfaz y todo texto que vea el usuario existe en los dos idiomas     | [Idiomas](docs/guias/idiomas.md)                         | `idiomas`          |
-| Funciona sin conexión       | Si se cae la red, la app sigue funcionando y guarda los cambios para enviarlos | [Sin conexión](docs/guias/sin-conexion.md)               | `sin-conexion`     |
-| Frontend con identidad      | Dirección visual, recursos y prototipos aprobados antes de crear vistas        | [Diseño visual](docs/guias/diseno-visual.md)             | `direccion-visual` |
-| IA dentro del producto      | Al menos un uso real de IA: asistente, análisis de datos o servidor MCP        | [IA en el producto](docs/guias/ia-en-el-producto.md)     | `ia-producto`      |
-| Secretos por aplicación     | Un `.env` por aplicación, con su `.env.example`                                | [Secretos](docs/guias/secretos.md)                       | `secretos`         |
+| Requisito               | Qué exige                                                                      | Guía                                                 | Skill              |
+| ----------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------- | ------------------ |
+| Español e inglés        | Toda la interfaz y todo texto que vea el usuario existe en los dos idiomas     | [Idiomas](docs/guias/idiomas.md)                     | `idiomas`          |
+| Funciona sin conexión   | Si se cae la red, la app sigue funcionando y guarda los cambios para enviarlos | [Sin conexión](docs/guias/sin-conexion.md)           | `sin-conexion`     |
+| Frontend con identidad  | Dirección visual, recursos y prototipos aprobados antes de crear vistas        | [Diseño visual](docs/guias/diseno-visual.md)         | `direccion-visual` |
+| IA dentro del producto  | Al menos un uso real de IA: asistente, análisis de datos o servidor MCP        | [IA en el producto](docs/guias/ia-en-el-producto.md) | `ia-producto`      |
+| Secretos por aplicación | Un `.env` por aplicación, con su `.env.example`                                | [Secretos](docs/guias/secretos.md)                   | `secretos`         |
 
 ## Arquitectura
 
@@ -51,6 +51,14 @@ Detalle en [Trabajo en equipo](docs/guias/trabajo-en-equipo.md). Lo esencial:
 - **Dueños:** cada feature y cada carpeta de aplicación tiene una persona responsable.
 - **Archivos compartidos** (configuración de arranque, `DbContext`, migraciones, rutas, estilos globales, archivos de idioma comunes, `package.json`, workflows y estas reglas): avisa antes de tocarlos, haz cambios pequeños e intégralos pronto.
 - **Migraciones:** solo una persona a la vez.
+
+## Reparto
+
+Detalle, tareas y orden en [Contrato y reparto](docs/arquitectura/contrato.md#parte-b-reparto).
+
+- **Arnold, backend:** proyecto base de `backend/`, base de datos, migraciones y todos los endpoints salvo la IA.
+- **Kevin, IA:** clasificación de materiales en `backend/Services/Ia/` y `backend/Plantillas/`, y la evidencia en `docs/ia/`.
+- **Herberth, frontend:** `frontend/`, prototipos en `docs/diseno/` y el `package.json` de la raíz.
 
 ## Commits
 
@@ -108,17 +116,17 @@ Valen para cualquier asistente. Si una skill contradice este archivo o la arquit
 
 Se elige por **nivel de tarea**, no por herramienta. Por defecto, el nivel medio.
 
-| Nivel | Cuándo | Ejemplos |
-| --- | --- | --- |
-| Alto | Una decisión cara de deshacer o que decide puntos de la rúbrica; un error que ya falló dos intentos con el nivel medio | Elegir el caso y el contrato, esquema de la base de datos, diseño de la IA del producto, dirección visual, revisión final antes del code freeze |
-| Medio | Trabajo normal | Implementar con `crear-endpoint` y `crear-feature`, investigar, diagnosticar, revisar la arquitectura, redactar documentos, evidencia de la IA, simulacro de jurado |
-| Bajo | Mecánico, de mucho volumen y bajo riesgo | Buscar en muchos archivos, compilar y probar, renombrar rutas, resumir registros |
+| Nivel | Cuándo                                                                                                                 | Ejemplos                                                                                                                                                            |
+| ----- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Alto  | Una decisión cara de deshacer o que decide puntos de la rúbrica; un error que ya falló dos intentos con el nivel medio | Elegir el caso y el contrato, esquema de la base de datos, diseño de la IA del producto, dirección visual, revisión final antes del code freeze                     |
+| Medio | Trabajo normal                                                                                                         | Implementar con `crear-endpoint` y `crear-feature`, investigar, diagnosticar, revisar la arquitectura, redactar documentos, evidencia de la IA, simulacro de jurado |
+| Bajo  | Mecánico, de mucho volumen y bajo riesgo                                                                               | Buscar en muchos archivos, compilar y probar, renombrar rutas, resumir registros                                                                                    |
 
-| Nivel | Claude Code | opencode | Copilot y Antigravity |
-| --- | --- | --- | --- |
-| Alto | `opus` | `anthropic/claude-opus-5-5` | Opus 5.5 en el selector |
-| Medio | `sonnet` | `anthropic/claude-sonnet-5-5` | Sonnet 5.5 en el selector |
-| Bajo | `haiku` | `anthropic/claude-haiku-5-5` | Haiku 5.5 en el selector (Antigravity no lo ofrece: usar el nivel medio) |
+| Nivel | Claude Code | opencode                      | Copilot y Antigravity                                                    |
+| ----- | ----------- | ----------------------------- | ------------------------------------------------------------------------ |
+| Alto  | `opus`      | `anthropic/claude-opus-5-5`   | Opus 5.5 en el selector                                                  |
+| Medio | `sonnet`    | `anthropic/claude-sonnet-5-5` | Sonnet 5.5 en el selector                                                |
+| Bajo  | `haiku`     | `anthropic/claude-haiku-5-5`  | Haiku 5.5 en el selector (Antigravity no lo ofrece: usar el nivel medio) |
 
 - Fable 5.2 no tiene nivel asignado: no hay datos de su coste ni de su capacidad frente a Opus.
 - El modelo que usa **la app** para el usuario final es otra decisión: se elige con casos de prueba (`evidencia-ia`), no con esta tabla.

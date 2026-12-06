@@ -6,12 +6,37 @@ Cuentas para probar ReBloom y para la demo ante el jurado. Todo está en **Santa
 
 ## Índice
 
+- [Levantar la app en local y en el celular](#levantar-la-app-en-local-y-en-el-celular)
 - [Cómo se cargan](#cómo-se-cargan)
 - [Cuentas](#cuentas)
 - [Zonas, negocios y centros](#zonas-negocios-y-centros)
 - [Precios](#precios)
 - [Lotes del seed](#lotes-del-seed)
 - [Recorrido para la demo](#recorrido-para-la-demo)
+
+## Levantar la app en local y en el celular
+
+Requisitos: Docker Desktop abierto, `backend/.env` y `frontend/.env` creados desde sus `.env.example`, con `VITE_API_URL=http://localhost:5080` en el del frontend.
+
+Cada comando en su propia terminal, desde la raíz del repositorio:
+
+| Paso | Comando                                                             | Queda en                                                 |
+| ---- | ------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1    | `docker compose up -d` (o `docker start <contenedor>` si ya existe) | PostgreSQL                                               |
+| 2    | `pnpm dev:backend`                                                  | `http://localhost:5080` (Scalar en `/scalar`)            |
+| 3a   | `pnpm dev` (solo en la PC)                                          | `http://localhost:5173`                                  |
+| 3b   | `pnpm dev:red` (PC y celular)                                       | `https://<ip-de-la-pc>:5173`, la línea `Network` de Vite |
+
+Para apagar: Ctrl+C en cada terminal y `docker compose stop` (o `docker stop <contenedor>`).
+
+**Desde el celular** (paso 3b):
+
+1. El celular y la PC deben estar en la **misma red wifi**.
+2. Abre en el celular la URL `Network` que imprime Vite, con `https://`.
+3. Acepta el aviso del certificado: es un certificado local, hecho para que la cámara y la ubicación funcionen (solo funcionan en HTTPS).
+4. La primera vez, Windows puede pedir permiso para Node en el firewall: permítelo solo en **redes privadas**.
+
+En este modo, el celular solo habla con el frontend. Vite reenvía las llamadas de la API (`/servidor/...`) al backend dentro de la PC, así que el backend no queda expuesto en la red y no hace falta cambiar el CORS. El reenvío solo se activa si `VITE_API_URL` apunta a `localhost`; con `VITE_API_URL` vacía, la app sigue en modo simulado.
 
 ## Cómo se cargan
 

@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "pnpm --filter frontend dev",
     "dev:backend": "dotnet watch --project backend/Rebloom.Api.csproj",
+    "dev:red": "pnpm --filter frontend dev:https",
     "build": "pnpm --filter frontend build",
     "build:backend": "dotnet build backend/Rebloom.slnx",
     "lint": "pnpm --filter frontend lint",

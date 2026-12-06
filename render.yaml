@@ -1,0 +1,105 @@
+# Blueprint de Render: API (.NET en Docker), PostgreSQL y frontend estático.
+# Guía de despliegue: docs/guias/despliegue-render.md
+# Esquema: https://render.com/schema/render.yaml.json
+
+databases:
+  - name: rebloom-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: '16'
+    databaseName: rebloom
+    user: rebloom
+
+services:
+  - type: web
+    name: rebloom-api
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: master
+    autoDeployTrigger: commit
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/salud
+    buildFilter:
+      paths:
+        - backend/**
+      ignoredPaths:
+        - backend/backend.Tests/**
+    envVars:
+      # El entrypoint arma ConnectionStrings__Default con estas cinco.
+      - key: DB_HOST
+        fromDatabase:
+          name: rebloom-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: rebloom-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: rebloom-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: rebloom-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: rebloom-db
+          property: password
+      - key: DB_INICIALIZAR
+        value: 'true'
+      - key: SEED_CONTRASENA_DEMO
+        sync: false
+      - key: JWT_CLAVE
+        generateValue: true
+      - key: JWT_EMISOR
+        value: rebloom
+      - key: JWT_HORAS
+        value: '24'
+      - key: IA_PROVEEDOR
+        value: groq
+      - key: IA_TIEMPO_LIMITE_SEGUNDOS
+        value: '15'
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        sync: false
+      - key: GROQ_TRANSCRIPTION_MODEL
+        value: whisper-large-v3-turbo
+      # URL pública del frontend, con https:// y sin barra final.
+      - key: CORS_ORIGENES
+        sync: false
+
+  - type: web
+    name: rebloom-web
+    runtime: static
+    branch: master
+    autoDeployTrigger: commit
+    # pnpm con la misma versión que usa el equipo (no depende de corepack).
+    buildCommand: npx -y pnpm@12.3.4 install --frozen-lockfile && npx -y pnpm@12.3.4 --filter frontend build
+    staticPublishPath: ./frontend/dist
+    buildFilter:
+      paths:
+        - frontend/**
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      # URL pública de la API, con https:// y sin barra final.
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      # El service worker y el HTML no se cachean, para que la PWA reciba las versiones nuevas.
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache

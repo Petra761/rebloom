@@ -52,6 +52,7 @@ El despliegue lo hace el propio servicio al detectar cambios en la rama. **No se
 - **Variables:** se cargan en el panel del servicio, copiando los nombres del `.env.example` de cada aplicación. Ver [Secretos](./secretos.md).
 - **Vistas previas por PR:** se activan si el servicio las ofrece gratis.
 - El servicio se elige al empezar el proyecto y se anota en `docs/arquitectura/decisiones.md`.
+- ReBloom usa Render para todo (API, base y frontend): pasos en [Despliegue en Render](./despliegue-render.md).
 
 ## Versiones
 

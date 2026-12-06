@@ -78,21 +78,22 @@ La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo 
 
 ## Parte 1: base de datos, idempotencia y seed
 
-**Rama:** `feature/backend-base-datos`. **Desbloquea:** todo lo demás.
+**Estado: hecha** (rama `backend`). **Desbloquea:** todo lo demás.
 
-- **Models:** una entidad por tabla del DBML (`Usuario`, `Organizacion`, `MiembroOrganizacion`, `Zona`, `Material`, `Foto`, `ClasificacionIa`, `Lote`, `UbicacionLote`, `Reserva`, `Recogida`, `Entrega`, `PrecioCentro`, `Incidencia`, `HistorialEstadoLote`, `ClaveIdempotencia`; las de evaluación de la IA, si Kevin las necesita). Enums de C# con los valores del contrato (`GENERATOR`, `PUBLISHED`…).
-- **Data:** una clase `IEntityTypeConfiguration<T>` por entidad (en `Data/Configuraciones/`, a aprobar) que fija nombres `snake_case`, tipos (`numeric`, `bytea`, `citext`), enums como texto, índices únicos parciales (`uq_reserva_activa_por_lote`, `uq_precio_vigente`) y `version` como token de concurrencia.
-- **Migración inicial:** `dotnet ef migrations add Inicial --project backend/Rebloom.Api.csproj`. Avisar al equipo al empezar y al integrar.
-- **Idempotencia:** filtro de acción para `POST` y `PUT` autenticados.
+- **Models:** una entidad por tabla del DBML (18) y los 16 enums. Los que salen en la API llevan `[PgName("PUBLISHED")]` con el código del contrato; los internos quedan en español (`centro_acopio`).
+- **Data:** enums nativos de PostgreSQL registrados en `AppDbContext.ConfigurarNpgsql`, esquema `rebloom`, extensión `citext`. Una configuración por entidad en `Data/Configuraciones/`; columnas, claves e índices pasan a `snake_case` en `AppDbContext`.
+- **Reglas en la base:** `CHECK` de pesos, motivo de rechazo, tamaño de foto, entrada de la IA y coordenadas; índices únicos parciales `uq_reserva_activa_por_lote` y `uq_precio_vigente`; `entregas.lote_id` único; `version` del lote como token de concurrencia; triggers `tocar_actualizado_en` y `validar_tipo_organizacion`.
+- **Migración `Inicial`** en `Data/Migraciones/`, con los 5 materiales. Las funciones `reservar_lote` y `expirar_reservas` llegan en la parte 5 y las vistas en las partes 4, 7 y la IA, cada una en su migración.
+- **Idempotencia:** `Infraestructura/IdempotenciaMiddleware.cs` → `IdempotenciaService` → `ClaveIdempotenciaRepository`, en todo `POST` y `PUT` con usuario.
   - Sin encabezado `Idempotency-Key` válido → `400 datos_invalidos` con `campos: ["Idempotency-Key"]`.
-  - Clave + usuario ya guardados con la misma ruta y el mismo hash del cuerpo → devuelve el estado y la respuesta guardados sin ejecutar.
+  - Misma clave y usuario, misma ruta y mismo hash del cuerpo → devuelve el estado y la respuesta guardados sin ejecutar.
   - Misma clave con otra ruta u otro cuerpo → `409 clave_en_uso`.
-  - Se guardan las respuestas 2xx (y las 4xx de negocio); las 5xx no, para que el reintento vuelva a ejecutar.
-  - Claves de más de 24 h se ignoran y se borran al consultar.
+  - Solo se guardan las respuestas 2xx: un 4xx no cambió nada y un 5xx debe reintentarse, así que repetirlos es inofensivo.
+  - En multipart se hashean los campos y los archivos, no los bytes crudos, porque el separador cambia en cada envío.
+  - Claves de más de 24 h se tratan como nuevas y se borran al consultar.
   - En `auth/registro` y `auth/login` (sin usuario) no aplica.
-- **Seed** (solo si la base está vacía, marcado `es_dato_prueba`): materiales, zona piloto en Santa Cruz, una cuenta por rol (incluido `ADMIN`), 2 centros con precios de PET y cartón (`esDemo: true`, o reales con fuente y fecha si Kevin los consigue) y 3 lotes `PUBLISHED`. Las contraseñas de demo van en `backend/.env.example` como variable, no en el código.
-- **Pruebas:** idempotencia (repetición devuelve lo mismo; otro cuerpo da 409).
-- **Docs:** actualizar `explicacion-base-de-datos.md` si algo cambió.
+- **Seed** (`Data/SemillaDatos.cs`): con `DB_INICIALIZAR=true` aplica las migraciones y, si no hay usuarios, carga 2 zonas de Santa Cruz, 5 cuentas `@demo.bo` (una por rol y un segundo centro), 3 organizaciones, 4 precios de PET y cartón y 3 lotes `PUBLISHED` con foto. Todo con `es_dato_prueba`. La contraseña sale de `SEED_CONTRASENA_DEMO`.
+- **Pruebas:** `backend.Tests/BaseDatos/` con Testcontainers (PostgreSQL 16 en Docker): materiales de la migración, reserva doble rechazada, trigger de tipo de organización, enums con los códigos del contrato, idempotencia (repetición, otro cuerpo, sin encabezado, error de validación, multipart) y seed sin duplicar. Requieren Docker en marcha.
 
 ## Parte 2: autenticación y fotos
 
@@ -106,7 +107,7 @@ La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo 
 | `POST /api/lotes/fotos`     | Solo `GENERATOR`. Multipart con `foto`, `idCliente`, `capturadaEn`. El id de la foto es `idCliente`. Si ya existe con el mismo usuario, devuelve la misma respuesta                                                | `400 foto_invalida`, `413 foto_muy_grande` (> 2 MB), `415 formato_no_soportado` (no JPEG, se mira la firma `FF D8 FF`, no solo el tipo) |
 | `GET /api/lotes/fotos/{id}` | Con token. Devuelve `image/jpeg` con caché                                                                                                                                                                         | `404 no_encontrado` (también si está oculta)                                                                                            |
 
-- **Services:** `AutenticacionService` (hash con `PasswordHasher<T>` de `Microsoft.Extensions.Identity.Core`, dependencia a aprobar), `TokenService` (firma con `JwtOpciones`; claims `sub`, `rol`, `idioma`, `centroId`), `FotoService`.
+- **Services:** `AutenticacionService` (hash con `IPasswordHasher<Usuario>`, ya registrado en la parte 1; viene con ASP.NET Core), `TokenService` (firma con `JwtOpciones`; claims `sub`, `rol`, `idioma`, `centroId`), `FotoService`.
 - **Límite de tamaño:** `[RequestSizeLimit]` algo mayor que 2 MB para poder responder `413` con código.
 - **Pruebas:** registro con email repetido, login incorrecto, foto no JPEG.
 

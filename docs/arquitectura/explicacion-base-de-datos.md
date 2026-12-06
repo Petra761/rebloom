@@ -2,7 +2,7 @@
 
 > **Para quién es este documento:** para cualquier persona del equipo y también para un asistente de IA que necesite entender el modelo de datos antes de escribir código, consultas o migraciones.
 >
-> **Archivos que acompaña:** `docs/arquitectura/base-de-datos.dbml` (diagrama para dbdiagram.io). Los dos describen el mismo modelo: 18 tablas, 42 relaciones y 16 enums. El esquema ejecutable lo generan las migraciones de EF Core del backend; las funciones, vistas y triggers de la sección 9 se agregan con SQL dentro de esas migraciones.
+> **Archivos que acompaña:** `docs/arquitectura/base-de-datos.dbml` (diagrama para dbdiagram.io). Los dos describen el mismo modelo: 18 tablas, 42 relaciones y 16 enums. El esquema ejecutable lo generan las migraciones de EF Core del backend; las funciones, vistas y triggers de la sección 9 se agregan con SQL dentro de esas migraciones. Estado actual: la migración `Inicial` crea las 18 tablas, los enums, las reglas de la sección 8 y los triggers `tocar_actualizado_en` y `validar_tipo_organizacion`; `reservar_lote`, `expirar_reservas` y las vistas llegan con las partes del backend que las usan (ver `docs/arquitectura/plan-backend.md`).
 >
 > **Qué manda:** `docs/arquitectura/contrato.md`. Este modelo detalla su sección "Modelo de datos": los nombres de tablas y columnas pueden variar, los DTOs y las reglas del contrato no. Las referencias del tipo **§5** apuntan al documento _ReBloom — Problema y alcance_ (05-12-2026).
 

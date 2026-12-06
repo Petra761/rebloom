@@ -122,6 +122,36 @@ describe('cliente HTTP', () => {
     expect(r).toMatchObject({ estado: 'error', codigo: 'lote_no_disponible' })
   })
 
+  it('un 5xx de algo no encolable conserva el código del backend', async () => {
+    const { enviar } = await cargar()
+    vi.stubGlobal('fetch', async () => respuestaJson(503, { codigo: 'ia_no_disponible' }))
+    const r = await enviar({
+      metodo: 'POST',
+      ruta: '/api/ia/transcripciones',
+      cuerpo: [],
+      encolable: false,
+    })
+    expect(r).toMatchObject({ estado: 'error', codigo: 'ia_no_disponible' })
+    expect(tablas.pendientes.size).toBe(0)
+
+    vi.stubGlobal('fetch', async () => new Response('Bad Gateway', { status: 502 }))
+    const sinCodigo = await enviar({
+      metodo: 'POST',
+      ruta: '/api/ia/transcripciones',
+      cuerpo: [],
+      encolable: false,
+    })
+    expect(sinCodigo).toMatchObject({ estado: 'error', codigo: 'servidor_no_disponible' })
+  })
+
+  it('un 5xx de algo encolable lo guarda en la cola', async () => {
+    const { pedir } = await cargar()
+    vi.stubGlobal('fetch', async () => respuestaJson(503, { codigo: 'ia_no_disponible' }))
+    const r = await pedir({ metodo: 'POST', ruta: '/api/lotes', datos: {}, id: 'lote-5' })
+    expect(r).toEqual({ estado: 'pendiente', id: 'lote-5' })
+    expect(tablas.pendientes.has('lote-5')).toBe(true)
+  })
+
   it('guarda una copia de cada lectura y la usa si falla la red', async () => {
     const { leer } = await cargar()
     vi.stubGlobal('fetch', async () => respuestaJson(200, [{ id: 'c1' }]))

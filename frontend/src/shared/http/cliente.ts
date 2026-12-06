@@ -144,7 +144,16 @@ async function escribir<T>({
   const r = await mandar(metodo, ruta, cuerpo, id)
   if (r === 'red') return encolar('servidor_no_disponible')
   if (r.status >= 200 && r.status < 300) return { estado: 'enviado', id, datos: r.datos as T }
-  if (r.status >= 500) return encolar('servidor_no_disponible')
+  if (r.status >= 500) {
+    if (encolable) return encolar('servidor_no_disponible')
+    // Lo que no se encola conserva el código del backend (por ejemplo, 503 ia_no_disponible).
+    const codigo = codigoDe(r)
+    return {
+      estado: 'error',
+      id,
+      codigo: codigo.startsWith('http_') ? 'servidor_no_disponible' : codigo,
+    }
+  }
   return { estado: 'error', id, codigo: codigoDe(r) }
 }
 

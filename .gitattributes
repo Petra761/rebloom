@@ -1,0 +1,21 @@
+# Todos los archivos de texto se guardan y se descargan con saltos de línea LF,
+# en Windows también, para que Prettier y CSharpier den el mismo resultado en
+# todas las máquinas y en el CI. Manda sobre core.autocrlf.
+* text=auto eol=lf
+
+# Scripts de Windows: CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binarios: sin conversión.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary

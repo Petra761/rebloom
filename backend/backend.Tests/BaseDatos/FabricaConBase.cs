@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using Rebloom.Api.Data;
+using Rebloom.Api.Infraestructura;
 using Rebloom.Api.Models;
 
 namespace Rebloom.Tests.BaseDatos;
@@ -67,7 +68,7 @@ public class FabricaConBase(string cadena) : WebApplicationFactory<Program>
                 Claims = new Dictionary<string, object>
                 {
                     ["sub"] = usuario.Id.ToString(),
-                    ["rol"] = usuario.Rol.ToString(),
+                    ["rol"] = Roles.DeRol(usuario.Rol),
                 },
                 SigningCredentials = new SigningCredentials(
                     new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(ClaveJwt)),

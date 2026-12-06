@@ -46,6 +46,7 @@
     "transicion_invalida": "The batch changed status. Refresh to see where it stands.",
     "clave_en_uso": "This action was already sent with different data.",
     "foto_muy_grande": "The photo is larger than 2 MB.",
+    "audio_muy_grande": "The audio is larger than 10 MB. Dictate something shorter.",
     "formato_no_soportado": "The photo must be a JPEG.",
     "ia_no_disponible": "AI isn't available right now. Fill in the form by hand.",
     "sin_conexion": "You need a connection to do this.",

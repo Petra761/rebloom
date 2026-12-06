@@ -27,10 +27,11 @@ export function CamaraPage() {
   async function usarFoto(foto: Blob) {
     const deFoto = { foto, fotoId: crypto.randomUUID(), fotoEstado: 'local' as const }
     const actual = await leerBorrador()
-    // "Agregar foto" desde la interpretación: se suma al texto ya interpretado.
-    if (actual?.volverA === 'interpretacion') {
+    // "Tomar foto del lote" desde la interpretación o el formulario: se suma a lo
+    // que ya estaba y se vuelve a esa pantalla para publicar.
+    if (actual?.volverA) {
       await guardarBorrador({ ...actual, ...deFoto, volverA: undefined })
-      navegar('/negocio/interpretacion', 'avanzar', true)
+      navegar(`/negocio/${actual.volverA}`, 'avanzar', true)
     } else {
       await guardarBorrador(nuevoBorrador(deFoto))
       navegar('/negocio/revisar')

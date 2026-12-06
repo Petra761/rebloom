@@ -34,6 +34,18 @@ export type ResultadoLectura<T> =
     }
   | { estado: 'error'; codigo: string }
 
+/** Campos multipart para el simulador: los textos tal cual y de cada archivo, su nombre y tamaño. */
+function camposSimulados(campos: CampoGuardado[]) {
+  return Object.fromEntries(
+    campos.map((c) => [
+      c.nombre,
+      typeof c.valor === 'string'
+        ? c.valor
+        : { nombreArchivo: c.nombreArchivo, tamano: c.valor.size, tipo: c.valor.type },
+    ]),
+  )
+}
+
 function codigoDe(r: Respuesta): string {
   const codigo = (r.datos as { codigo?: unknown } | null)?.codigo
   return typeof codigo === 'string' ? codigo : `http_${r.status}`
@@ -54,7 +66,12 @@ export async function mandar(
   let respuesta: Respuesta | 'red'
 
   if (MODO_SIMULADO) {
-    const datos = cuerpo?.tipo === 'json' ? cuerpo.datos : undefined
+    const datos =
+      cuerpo?.tipo === 'json'
+        ? cuerpo.datos
+        : cuerpo?.tipo === 'multipart'
+          ? camposSimulados(cuerpo.campos)
+          : undefined
     respuesta = await responderSimulado(metodo, ruta, datos, token, id)
   } else {
     const cabeceras = new Headers({ 'Accept-Language': document.documentElement.lang || 'es' })
@@ -132,8 +149,9 @@ async function escribir<T>({
 }
 
 /**
- * Envía una escritura multipart (fotos).
+ * Envía una escritura multipart (fotos, audio).
  * - Sin red, fallo de red o 5xx: la guarda en la cola y responde "pendiente".
+ *   Con encolable: false (por ejemplo, el audio a transcribir) responde "error".
  * - 4xx: responde "error" con el código del backend.
  */
 export function enviar<T>(peticion: {
@@ -141,6 +159,7 @@ export function enviar<T>(peticion: {
   ruta: string
   cuerpo: CampoGuardado[]
   id?: string
+  encolable?: boolean
 }): Promise<ResultadoEnvio<T>> {
   return escribir<T>({ ...peticion, cuerpo: { tipo: 'multipart', campos: peticion.cuerpo } })
 }

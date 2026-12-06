@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Aviso, Boton, Contador, GrupoOpciones, Icono } from '../../../components'
 import { claveDeError } from '../../../shared/http/errores'
+import { useNavegar } from '../../../shared/movimiento/transiciones'
 import { useConexion } from '../../../shared/offline/useConexion'
 import {
   contaminacionDe,
@@ -11,6 +12,7 @@ import {
   TIPOS_DE_MATERIAL,
   UNIDAD_DE_ENVASE,
 } from '../api/equivalencias'
+import { FotoLote } from '../components/FotoLote'
 import { LineaUbicacion } from '../components/LineaUbicacion'
 import { PantallaPaso } from '../components/PantallaPaso'
 import { guardarBorrador, nuevoBorrador, useBorrador } from '../hooks/borrador'
@@ -43,6 +45,7 @@ function Formulario({ borrador }: { borrador: BorradorLote }) {
   const { t, i18n } = useTranslation('publicar')
   const enLinea = useConexion()
   const envio = usePublicar()
+  const navegar = useNavegar()
   const conSugerencia = Boolean(borrador.material || borrador.clasificacion?.resultado === 'OK')
 
   const [material, setMaterial] = useState<MaterialElegible | undefined>(
@@ -51,7 +54,9 @@ function Formulario({ borrador }: { borrador: BorradorLote }) {
   const [tipo, setTipo] = useState(borrador.tipo)
   const [envase, setEnvase] = useState(borrador.envase)
   const [limpieza, setLimpieza] = useState<Limpieza | undefined>(
-    borrador.contaminacion || conSugerencia ? limpiezaDe(contaminacionDe(borrador)) : undefined,
+    borrador.contaminacion || borrador.clasificacion?.resultado === 'OK'
+      ? limpiezaDe(contaminacionDe(borrador))
+      : undefined,
   )
   const [valor, setValor] = useState(borrador.cantidad.valor)
   const [falta, setFalta] = useState(0)
@@ -66,7 +71,22 @@ function Formulario({ borrador }: { borrador: BorradorLote }) {
     if (!TIPOS_DE_MATERIAL[m]?.includes(tipo ?? '')) setTipo(undefined)
   }
 
+  /** Guarda lo elegido y va a la cámara; al tomar la foto vuelve aquí. */
+  async function tomarFoto() {
+    await guardarBorrador({
+      ...borrador,
+      material,
+      contaminacion: limpieza ? CONTAMINACION_DE_LIMPIEZA[limpieza] : undefined,
+      tipo,
+      envase,
+      cantidad: { valor, unidad: envase ? UNIDAD_DE_ENVASE[envase] : borrador.cantidad.unidad },
+      volverA: 'manual',
+    })
+    navegar('/negocio', 'volver')
+  }
+
   async function publicar() {
+    if (!borrador.foto) return void tomarFoto()
     if (!material || !envase || !limpieza) {
       setFalta((f) => f + 1)
       return
@@ -92,8 +112,9 @@ function Formulario({ borrador }: { borrador: BorradorLote }) {
     await envio.publicar(completo, descripcion)
   }
 
+  // La clasificación dice de dónde se vino: de la foto (revisar) o del texto (interpretación).
   const volverA = borrador.clasificacion
-    ? borrador.foto
+    ? borrador.clasificacion.fotoId
       ? '/negocio/revisar'
       : '/negocio/interpretacion'
     : borrador.descripcion
@@ -109,15 +130,22 @@ function Formulario({ borrador }: { borrador: BorradorLote }) {
         void publicar()
       }}
       pie={
-        <Boton
-          type="submit"
-          variante="principal"
-          icono={enLinea ? undefined : 'reloj'}
-          disabled={!envio.puedePublicar}
-          cargando={envio.publicando}
-        >
-          {enLinea ? t('manual.publicar') : t('manual.publicar_sin_red')}
-        </Boton>
+        // El contrato exige una foto del lote: sin ella, el paso que sigue es tomarla.
+        borrador.foto ? (
+          <Boton
+            type="submit"
+            variante="principal"
+            icono={enLinea ? undefined : 'reloj'}
+            disabled={!envio.puedePublicar}
+            cargando={envio.publicando}
+          >
+            {enLinea ? t('manual.publicar') : t('manual.publicar_sin_red')}
+          </Boton>
+        ) : (
+          <Boton type="submit" variante="principal" icono="camara">
+            {t('foto_requerida.tomar')}
+          </Boton>
+        )
       }
     >
       {!enLinea && (
@@ -135,6 +163,7 @@ function Formulario({ borrador }: { borrador: BorradorLote }) {
           {t('manual.falta')}
         </Aviso>
       )}
+      {borrador.foto && <FotoLote foto={borrador.foto} tamano="mini" />}
 
       <GrupoOpciones
         leyenda={t('manual.paso_material')}
@@ -197,6 +226,11 @@ function Formulario({ borrador }: { borrador: BorradorLote }) {
       />
 
       <LineaUbicacion ubicacion={envio.ubicacion} onReintentar={envio.pedirUbicacion} />
+      {!borrador.foto && (
+        <Aviso tipo="info" icono="camara">
+          {t('foto_requerida.texto')}
+        </Aviso>
+      )}
     </PantallaPaso>
   )
 }

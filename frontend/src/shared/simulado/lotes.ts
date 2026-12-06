@@ -1,7 +1,8 @@
 /*
- * Fotos, clasificación con IA y lotes del modo simulado (docs/arquitectura/contrato.md).
- * La "IA" simulada no mira la foto: con foto sugiere cartón y con texto busca
- * palabras. Son datos de prueba, nunca resultados de la IA real.
+ * Fotos, IA (clasificación y transcripción) y lotes del modo simulado
+ * (docs/arquitectura/contrato.md). La "IA" simulada no mira la foto ni escucha
+ * el audio: con foto sugiere cartón, con texto busca palabras y al dictar
+ * devuelve una frase fija. Son datos de prueba, nunca resultados de la IA real.
  * Para mostrar los otros casos se puede forzar el resultado guardando en
  * localStorage "rebloom.simulado.ia" = NEED_NEW_PHOTO | UNRECOGNIZED | NO_DISPONIBLE.
  */
@@ -28,7 +29,7 @@ const UNIDADES = ['KG', 'BAG', 'BOX', 'SACK']
 type LoteGuardado = {
   id: string
   generadorId: string
-  fotoId: string | null
+  fotoId: string
   clasificacionId: string | null
   material: string
   contaminacion: string
@@ -144,6 +145,33 @@ const clasificar: Manejador = ({ datos, token }) => {
   }
 }
 
+/** Límite del audio a transcribir, como el backend. */
+const LIMITE_AUDIO = 10 * 1024 * 1024
+
+const FRASE_DICTADA = {
+  es: 'Tengo cinco bolsas de botellas de soda aplastadas',
+  en: 'I have five bags of crushed soda bottles',
+} as const
+
+const transcribir: Manejador = ({ datos, token }) => {
+  const cuenta = exigirRol(token, 'GENERATOR')
+  if (esRespuesta(cuenta)) return cuenta
+  const d = (datos ?? {}) as Record<string, unknown>
+  const audio = d.audio as { tamano?: number } | undefined
+  const campos: string[] = []
+  if (!audio?.tamano) campos.push('audio')
+  if (d.idioma !== 'es' && d.idioma !== 'en') campos.push('idioma')
+  if (campos.length) return error(400, 'datos_invalidos', { campos })
+  if ((audio?.tamano ?? 0) > LIMITE_AUDIO) return error(413, 'audio_muy_grande')
+  if (localStorage.getItem(CLAVE_FORZAR_IA) === 'NO_DISPONIBLE')
+    return error(503, 'ia_no_disponible')
+  const idioma = d.idioma as 'es' | 'en'
+  return {
+    status: 200,
+    datos: { texto: FRASE_DICTADA[idioma], idioma, modelo: 'simulado/sin-ia' },
+  }
+}
+
 /** Redondea a una cuadrícula de unos 200 m, como el backend. */
 const aproximar = (v: number) => Math.round(v / 0.002) * 0.002
 
@@ -153,7 +181,7 @@ function resumen(l: LoteGuardado) {
     estado: 'PUBLISHED',
     material: l.material,
     contaminacion: l.contaminacion,
-    fotoUrl: l.fotoId ? `/api/lotes/fotos/${l.fotoId}` : null,
+    fotoUrl: `/api/lotes/fotos/${l.fotoId}`,
     cantidad: l.cantidad,
     kgDeclarados: l.kgDeclarados,
     valorEstimado: null,
@@ -187,6 +215,7 @@ const crearLote: Manejador = ({ datos, token }) => {
 
   const campos: string[] = []
   if (!texto(d.id)) campos.push('id')
+  if (!texto(d.fotoId)) campos.push('fotoId')
   if (!MATERIALES.includes(d.material as string)) campos.push('material')
   if (!CONTAMINACIONES.includes(d.contaminacion as string)) campos.push('contaminacion')
   if (typeof cantidad.valor !== 'number' || cantidad.valor <= 0) campos.push('cantidad.valor')
@@ -199,11 +228,13 @@ const crearLote: Manejador = ({ datos, token }) => {
   // Misma clave, misma respuesta: un reintento desde la cola no duplica el lote.
   const existente = lotes.find((l) => l.id === d.id)
   if (existente) return { status: 201, datos: detalle(existente) }
+  // Como el backend: la foto tiene que haber llegado antes (la cola respeta el orden).
+  if (!leerLista<string>(CLAVE_FOTOS).includes(texto(d.fotoId))) return error(404, 'no_encontrado')
 
   const lote: LoteGuardado = {
     id: texto(d.id),
     generadorId: cuenta.id,
-    fotoId: texto(d.fotoId) || null,
+    fotoId: texto(d.fotoId),
     clasificacionId: texto(d.clasificacionId) || null,
     material: d.material as string,
     contaminacion: d.contaminacion as string,
@@ -241,6 +272,12 @@ export const RUTAS_LOTES: RutaSimulada[] = [
     metodo: 'POST',
     patron: /^\/api\/ia\/clasificaciones$/,
     manejar: clasificar,
+    demora: () => ajustes.demoraIaMs,
+  },
+  {
+    metodo: 'POST',
+    patron: /^\/api\/ia\/transcripciones$/,
+    manejar: transcribir,
     demora: () => ajustes.demoraIaMs,
   },
   { metodo: 'POST', patron: /^\/api\/lotes$/, manejar: crearLote },

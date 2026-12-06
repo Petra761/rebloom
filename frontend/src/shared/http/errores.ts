@@ -15,6 +15,7 @@ export const CODIGOS_ERROR = [
   'transicion_invalida',
   'clave_en_uso',
   'foto_muy_grande',
+  'audio_muy_grande',
   'formato_no_soportado',
   'ia_no_disponible',
   // Del cliente: sin red y la acción no se puede encolar, o el servidor no respondió.

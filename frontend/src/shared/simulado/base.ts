@@ -24,12 +24,21 @@ export type CuentaSimulada = Usuario & { email: string; contrasena: string }
 /** Contraseña de las cuentas de demostración. */
 export const CONTRASENA_DEMO = 'demo1234'
 
-/** Cuentas de demostración, una por rol. */
+/** Cuentas de demostración: las mismas que crea la semilla del backend (backend/Data/SemillaDatos.cs). */
 export const CUENTAS_DEMO: readonly CuentaSimulada[] = [
   {
+    id: '6f1c2a10-0000-4000-8000-000000000004',
+    nombre: 'Administración ReBloom',
+    email: 'admin@demo.bo',
+    contrasena: CONTRASENA_DEMO,
+    rol: 'ADMIN',
+    idioma: 'es',
+    centroId: null,
+  },
+  {
     id: '6f1c2a10-0000-4000-8000-000000000001',
-    nombre: 'Tienda Don Pepe',
-    email: 'negocio@demo.bo',
+    nombre: 'Tienda Demo',
+    email: 'generador@demo.bo',
     contrasena: CONTRASENA_DEMO,
     rol: 'GENERATOR',
     idioma: 'es',
@@ -37,7 +46,7 @@ export const CUENTAS_DEMO: readonly CuentaSimulada[] = [
   },
   {
     id: '6f1c2a10-0000-4000-8000-000000000002',
-    nombre: 'Rosa Quispe',
+    nombre: 'Reciclador Demo',
     email: 'reciclador@demo.bo',
     contrasena: CONTRASENA_DEMO,
     rol: 'RECYCLER',
@@ -52,6 +61,15 @@ export const CUENTAS_DEMO: readonly CuentaSimulada[] = [
     rol: 'COLLECTION_CENTER',
     idioma: 'es',
     centroId: '7a2d3b20-0000-4000-8000-000000000001',
+  },
+  {
+    id: '6f1c2a10-0000-4000-8000-000000000005',
+    nombre: 'Acopio Sur',
+    email: 'centro2@demo.bo',
+    contrasena: CONTRASENA_DEMO,
+    rol: 'COLLECTION_CENTER',
+    idioma: 'es',
+    centroId: '7a2d3b20-0000-4000-8000-000000000002',
   },
 ]
 

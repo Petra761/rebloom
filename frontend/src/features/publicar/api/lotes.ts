@@ -1,6 +1,6 @@
 import { enviar, pedir } from '../../../shared/http/cliente'
 import { actualizarBorrador } from '../hooks/borrador'
-import type { BorradorLote, Clasificacion, FotoRecibida, LoteCreado } from '../types'
+import type { BorradorLote, Clasificacion, FotoRecibida, LoteCreado, Transcripcion } from '../types'
 import { crearLoteDto } from './equivalencias'
 
 /**
@@ -47,11 +47,37 @@ export async function clasificar(entrada: {
   return { estado: 'error', codigo: 'ia_no_disponible' }
 }
 
+export type ResultadoTranscripcion =
+  { estado: 'ok'; texto: string } | { estado: 'error'; codigo: string }
+
+/**
+ * POST /api/ia/transcripciones: pasa el audio dictado a texto. Necesita red: no se encola.
+ * El backend reconoce el formato por la extensión del nombre del archivo.
+ */
+export async function transcribir(
+  audio: Blob,
+  extension: string,
+  idioma: 'es' | 'en',
+): Promise<ResultadoTranscripcion> {
+  const r = await enviar<Transcripcion>({
+    metodo: 'POST',
+    ruta: '/api/ia/transcripciones',
+    encolable: false,
+    cuerpo: [
+      { nombre: 'audio', valor: audio, nombreArchivo: `voz.${extension}` },
+      { nombre: 'idioma', valor: idioma },
+    ],
+  })
+  if (r.estado === 'enviado') return { estado: 'ok', texto: r.datos.texto ?? '' }
+  if (r.estado === 'error') return { estado: 'error', codigo: r.codigo }
+  return { estado: 'error', codigo: 'ia_no_disponible' }
+}
+
 export type ResultadoPublicacion =
   { estado: 'publicado' | 'pendiente'; loteId: string } | { estado: 'error'; codigo: string }
 
 /**
- * Publica el borrador: primero la foto (si falta) y después POST /api/lotes.
+ * Publica el borrador: primero la foto (si falta subirla) y después POST /api/lotes.
  * Sin red las dos quedan en la cola, en ese orden. Al terminar, borra el borrador.
  */
 export async function publicarBorrador(
@@ -61,12 +87,15 @@ export async function publicarBorrador(
 ): Promise<ResultadoPublicacion> {
   const foto = await subirFotoSiFalta(b)
   if ('codigo' in foto) return { estado: 'error', codigo: foto.codigo }
+  // El contrato exige la foto; las pantallas no dejan publicar sin ella.
+  const { fotoId } = foto.borrador
+  if (!fotoId) return { estado: 'error', codigo: 'datos_invalidos' }
 
   const r = await pedir<LoteCreado>({
     metodo: 'POST',
     ruta: '/api/lotes',
     id: b.id,
-    datos: crearLoteDto(foto.borrador, ubicacion, descripcion),
+    datos: crearLoteDto({ ...foto.borrador, fotoId }, ubicacion, descripcion),
   })
   if (r.estado === 'error') return { estado: 'error', codigo: r.codigo }
   // El borrador lo descarta la pantalla "Publicado" al abrirse: si se descartara

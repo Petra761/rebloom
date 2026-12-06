@@ -15,7 +15,7 @@ const clasificacion = {
   modelo: 'simulado/sin-ia',
 } as Clasificacion
 
-const base: BorradorLote = {
+const base: BorradorLote & { fotoId: string } = {
   id: 'b1',
   fotoEstado: 'enviada',
   fotoId: 'f1',
@@ -48,9 +48,9 @@ describe('equivalencias del formulario con el contrato', () => {
     ).toBe('UNKNOWN')
   })
 
-  it('sin foto manda fotoId null', () => {
-    const dto = crearLoteDto({ ...base, fotoId: undefined }, { lat: 0, lng: 0 }, 'x')
-    expect(dto.fotoId).toBeNull()
+  it('manda siempre la foto y, sin IA, clasificacionId null', () => {
+    const dto = crearLoteDto(base, { lat: 0, lng: 0 }, 'x')
+    expect(dto.fotoId).toBe('f1')
     expect(dto.clasificacionId).toBeNull()
   })
 

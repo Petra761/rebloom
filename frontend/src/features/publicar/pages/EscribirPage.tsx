@@ -10,8 +10,9 @@ import { useDictado } from '../hooks/useDictado'
 import './publicar.css'
 
 /**
- * Dictar o escribir (prototipo "Dictar o escribir"). El navegador pasa la voz a texto;
- * sin conexión el micrófono se deshabilita y se sigue al formulario manual.
+ * Dictar o escribir (prototipo "Dictar o escribir"). Se graba la voz y la IA del
+ * backend la pasa a texto, que el negocio puede corregir. Sin conexión el
+ * micrófono se deshabilita y se sigue al formulario manual.
  */
 export function EscribirPage() {
   const { t, i18n } = useTranslation('publicar')
@@ -21,11 +22,15 @@ export function EscribirPage() {
   const id = useId()
   const [texto, setTexto] = useState('')
   const idioma = i18n.resolvedLanguage === 'en' ? 'en' : 'es'
-  const dictado = useDictado(idioma, setTexto)
+  // Lo dictado se suma a lo que ya estaba escrito.
+  const dictado = useDictado(idioma, (dicho) =>
+    setTexto((previo) => (previo.trim() ? `${previo.trim()} ${dicho}` : dicho)),
+  )
+  const grabando = dictado.escuchando || dictado.ocupado
 
   async function alEnviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (dictado.escuchando) dictado.detener()
+    if (grabando) return
     const descripcion = texto.trim()
     if (!descripcion) return
     await guardarBorrador(nuevoBorrador({ descripcion }))
@@ -42,7 +47,7 @@ export function EscribirPage() {
           type="submit"
           variante="secundario"
           icono={enLinea ? 'ia' : 'editar'}
-          disabled={!texto.trim()}
+          disabled={!texto.trim() || grabando}
         >
           {enLinea ? t('escribir.interpretar') : t('revisar.llenar_a_mano')}
         </Boton>
@@ -68,6 +73,7 @@ export function EscribirPage() {
         placeholder={t('escribir.ejemplo')}
         aria-describedby={`${id}-ayuda`}
         data-escuchando={dictado.escuchando || undefined}
+        aria-busy={dictado.transcribiendo || undefined}
         onChange={(e) => setTexto(e.target.value)}
       />
 
@@ -80,6 +86,12 @@ export function EscribirPage() {
                 <span>{t('escribir.escuchando')}</span>
               </span>
             )}
+            {dictado.transcribiendo && (
+              <span className="chip chip-ia">
+                <Icono nombre="ia" tamano="sm" animacion="continua" />
+                <span>{t('escribir.transcribiendo')}</span>
+              </span>
+            )}
           </div>
           <button
             type="button"
@@ -87,9 +99,9 @@ export function EscribirPage() {
             data-escuchando={dictado.escuchando || undefined}
             aria-pressed={dictado.escuchando}
             aria-label={dictado.escuchando ? t('escribir.detener') : t('escribir.dictar')}
-            disabled={!enLinea}
+            disabled={!enLinea || dictado.ocupado}
             autoFocus={parametros.has('dictar')}
-            onClick={() => (dictado.escuchando ? dictado.detener() : dictado.iniciar(texto))}
+            onClick={() => (dictado.escuchando ? dictado.detener() : void dictado.iniciar())}
           >
             <Icono nombre="microfono" tamano="xl" />
           </button>

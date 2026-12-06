@@ -7,7 +7,7 @@
     "crear_cuenta": "Crear una cuenta",
     "sin_conexion": "Para entrar necesitas conexión. Cuando vuelva la red, podrás hacerlo.",
     "demo_titulo": "Cuentas de prueba",
-    "demo_texto": "Contraseña {{contrasena}} para negocio@demo.bo, reciclador@demo.bo y centro@demo.bo."
+    "demo_texto": "Contraseña {{contrasena}} para generador@demo.bo, reciclador@demo.bo, centro@demo.bo y centro2@demo.bo."
   },
   "registro": {
     "barra": "Crear cuenta",

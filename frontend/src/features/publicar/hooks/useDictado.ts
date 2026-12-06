@@ -1,95 +1,141 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { transcribir } from '../api/lotes'
 
 /*
- * Dictado con la API de voz del navegador (Web Speech API), sin dependencias.
- * En Chrome el audio lo procesa el servicio de voz de Google; por eso necesita red.
- * Donde no existe (por ejemplo, Firefox), el botón de dictar no se muestra.
+ * Dictado: graba con MediaRecorder y el backend pasa el audio a texto
+ * (POST /api/ia/transcripciones). El audio no se guarda en ningún lado.
+ * Necesita red; sin ella la pantalla deshabilita el micrófono y queda el texto.
  */
 
-type ResultadoVoz = { isFinal: boolean; 0: { transcript: string } }
-type EventoVoz = { resultIndex: number; results: ArrayLike<ResultadoVoz> }
-type ErrorVoz = { error: string }
+/** Tope de cada grabación: muy por debajo de los 10 MB que acepta el backend. */
+const MAX_SEGUNDOS = 60
 
-type Reconocedor = {
-  lang: string
-  continuous: boolean
-  interimResults: boolean
-  onresult: ((e: EventoVoz) => void) | null
-  onerror: ((e: ErrorVoz) => void) | null
-  onend: (() => void) | null
-  start: () => void
-  stop: () => void
-  abort: () => void
+/** Formatos que acepta el backend, en orden de preferencia (Safari solo graba mp4). */
+const FORMATOS = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+
+function formatoDeGrabacion(): string | undefined {
+  return FORMATOS.find((f) => MediaRecorder.isTypeSupported(f))
 }
 
-type ConstructorReconocedor = new () => Reconocedor
-
-function constructor(): ConstructorReconocedor | undefined {
-  const w = window as unknown as {
-    SpeechRecognition?: ConstructorReconocedor
-    webkitSpeechRecognition?: ConstructorReconocedor
-  }
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition
+/** Extensión del archivo: el backend reconoce el formato por ella. */
+export function extensionDeAudio(tipo: string): string {
+  if (tipo.includes('mp4')) return 'mp4'
+  if (tipo.includes('ogg')) return 'ogg'
+  if (tipo.includes('wav')) return 'wav'
+  if (tipo.includes('mpeg')) return 'mp3'
+  return 'webm'
 }
 
-export type ErrorDictado = 'permiso' | 'red' | 'sin_voz' | 'desconocido'
+export type ErrorDictado =
+  'permiso' | 'sin_microfono' | 'sin_voz' | 'muy_largo' | 'ia' | 'red' | 'desconocido'
+
+function errorDeCodigo(codigo: string): ErrorDictado {
+  if (codigo === 'audio_muy_grande') return 'muy_largo'
+  if (codigo === 'ia_no_disponible') return 'ia'
+  if (codigo === 'sin_conexion' || codigo === 'servidor_no_disponible') return 'red'
+  return 'desconocido'
+}
+
+function errorDeMicrofono(e: unknown): ErrorDictado {
+  const nombre = e instanceof DOMException ? e.name : ''
+  if (nombre === 'NotAllowedError' || nombre === 'SecurityError') return 'permiso'
+  if (nombre === 'NotFoundError') return 'sin_microfono'
+  return 'desconocido'
+}
 
 /**
- * @param alCambiar recibe el texto completo (lo que había + lo dictado) mientras se habla.
+ * @param alTranscribir recibe el texto dictado, ya revisable por el negocio.
  */
-export function useDictado(idioma: 'es' | 'en', alCambiar: (texto: string) => void) {
-  const soportado = typeof window !== 'undefined' && constructor() !== undefined
-  const [escuchando, setEscuchando] = useState(false)
+export function useDictado(idioma: 'es' | 'en', alTranscribir: (texto: string) => void) {
+  const soportado =
+    typeof navigator !== 'undefined' &&
+    typeof navigator.mediaDevices?.getUserMedia === 'function' &&
+    typeof MediaRecorder !== 'undefined'
+  const [fase, setFase] = useState<'inactivo' | 'pidiendo' | 'grabando' | 'transcribiendo'>(
+    'inactivo',
+  )
   const [error, setError] = useState<ErrorDictado>()
-  const reconocedor = useRef<Reconocedor | null>(null)
-  const avisar = useRef(alCambiar)
+  const grabadora = useRef<MediaRecorder | null>(null)
+  const limite = useRef<number | undefined>(undefined)
+  const cancelado = useRef(false)
+  const avisar = useRef(alTranscribir)
   useEffect(() => {
-    avisar.current = alCambiar
+    avisar.current = alTranscribir
   })
 
-  const detener = useCallback(() => reconocedor.current?.stop(), [])
+  const detener = useCallback(() => {
+    if (grabadora.current?.state === 'recording') grabadora.current.stop()
+  }, [])
 
-  const iniciar = useCallback(
-    (textoPrevio: string) => {
-      const Clase = constructor()
-      if (!Clase) return
-      const r = new Clase()
-      r.lang = idioma === 'en' ? 'en-US' : 'es-BO'
-      r.continuous = true
-      r.interimResults = true
-      const base = textoPrevio.trim() ? `${textoPrevio.trim()} ` : ''
+  const iniciar = useCallback(async () => {
+    setError(undefined)
+    setFase('pidiendo')
+    let flujo: MediaStream
+    try {
+      flujo = await navigator.mediaDevices.getUserMedia({ audio: true })
+    } catch (e) {
+      setFase('inactivo')
+      setError(errorDeMicrofono(e))
+      return
+    }
+    if (cancelado.current) {
+      flujo.getTracks().forEach((pista) => pista.stop())
+      return
+    }
 
-      r.onresult = (e) => {
-        let dicho = ''
-        for (let i = 0; i < e.results.length; i++) dicho += e.results[i][0].transcript
-        avisar.current(base + dicho.trimStart())
+    const formato = formatoDeGrabacion()
+    const g = new MediaRecorder(flujo, formato ? { mimeType: formato } : undefined)
+    const trozos: Blob[] = []
+    g.ondataavailable = (e) => {
+      if (e.data.size > 0) trozos.push(e.data)
+    }
+    g.onstop = async () => {
+      // Apaga el micrófono apenas termina la grabación.
+      flujo.getTracks().forEach((pista) => pista.stop())
+      window.clearTimeout(limite.current)
+      grabadora.current = null
+      if (cancelado.current) return
+
+      const tipo = g.mimeType || formato || 'audio/webm'
+      const audio = new Blob(trozos, { type: tipo })
+      if (audio.size === 0) {
+        setFase('inactivo')
+        setError('sin_voz')
+        return
       }
-      r.onerror = (e) => {
-        setError(
-          e.error === 'not-allowed' || e.error === 'service-not-allowed'
-            ? 'permiso'
-            : e.error === 'network'
-              ? 'red'
-              : e.error === 'no-speech'
-                ? 'sin_voz'
-                : 'desconocido',
-        )
-      }
-      r.onend = () => {
-        setEscuchando(false)
-        reconocedor.current = null
-      }
+      setFase('transcribiendo')
+      const r = await transcribir(audio, extensionDeAudio(tipo), idioma)
+      if (cancelado.current) return
+      setFase('inactivo')
+      if (r.estado === 'error') setError(errorDeCodigo(r.codigo))
+      else if (!r.texto.trim()) setError('sin_voz')
+      else avisar.current(r.texto.trim())
+    }
 
-      setError(undefined)
-      reconocedor.current = r
-      r.start()
-      setEscuchando(true)
-    },
-    [idioma],
-  )
+    grabadora.current = g
+    g.start()
+    setFase('grabando')
+    limite.current = window.setTimeout(() => {
+      if (g.state === 'recording') g.stop()
+    }, MAX_SEGUNDOS * 1000)
+  }, [idioma])
 
-  // Al salir de la pantalla se corta el micrófono.
-  useEffect(() => () => reconocedor.current?.abort(), [])
+  // Al salir de la pantalla se corta el micrófono y se descarta lo grabado.
+  useEffect(() => {
+    cancelado.current = false
+    return () => {
+      cancelado.current = true
+      if (grabadora.current?.state === 'recording') grabadora.current.stop()
+    }
+  }, [])
 
-  return { soportado, escuchando, error, iniciar, detener }
+  return {
+    soportado,
+    escuchando: fase === 'grabando',
+    ocupado: fase === 'pidiendo' || fase === 'transcribiendo',
+    transcribiendo: fase === 'transcribiendo',
+    error,
+    iniciar,
+    detener,
+  }
 }

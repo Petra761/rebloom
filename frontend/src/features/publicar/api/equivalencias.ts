@@ -60,13 +60,13 @@ export function contaminacionDe(b: BorradorLote): Contaminacion {
 
 /** Arma el CrearLoteDto del contrato a partir del borrador. */
 export function crearLoteDto(
-  b: BorradorLote,
+  b: BorradorLote & { fotoId: string },
   ubicacion: { lat: number; lng: number },
   descripcion: string,
 ): CrearLoteDto {
   return {
     id: b.id,
-    fotoId: b.fotoId ?? null,
+    fotoId: b.fotoId,
     // Se envía aunque el negocio haya corregido: así se mide cuántas veces se corrigió la IA.
     clasificacionId: b.clasificacion?.id ?? null,
     material: materialDe(b),

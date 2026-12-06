@@ -28,6 +28,7 @@
     "etiqueta": "What material you have",
     "ejemplo": "E.g.: I have five bags of crushed soda bottles",
     "escuchando": "Listening…",
+    "transcribiendo": "Turning your voice into text…",
     "dictar": "Speak",
     "detener": "Stop dictation",
     "puedes_corregir": "You can edit the text before sending it.",
@@ -35,8 +36,11 @@
     "sin_conexion": "Offline you can't speak or interpret. Type it and fill in the material by hand.",
     "errores": {
       "permiso": "You didn't allow microphone access.",
+      "sin_microfono": "We couldn't find a microphone. Type what you have.",
       "red": "Dictation needs a connection.",
       "sin_voz": "We didn't hear you. Try again, closer to the phone.",
+      "muy_largo": "The recording got too long. Dictate something shorter.",
+      "ia": "We couldn't turn your voice into text right now. Type it instead.",
       "desconocido": "Dictation stopped. Try again or type."
     }
   },
@@ -153,6 +157,10 @@
     "falta": "Choose the material, the container and whether it's clean.",
     "publicar": "Post",
     "publicar_sin_red": "Post when back online"
+  },
+  "foto_requerida": {
+    "texto": "Your batch still needs a photo: the recycler uses it to know what they will pick up.",
+    "tomar": "Take a photo of the batch"
   },
   "publicar": "Post",
   "publicado": {

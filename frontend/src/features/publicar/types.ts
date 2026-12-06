@@ -24,8 +24,8 @@ export type Cantidad = { valor: number; unidad: Unidad }
 /** CrearLoteDto del contrato. */
 export type CrearLoteDto = {
   id: string
-  /** null si el lote se publicó solo con texto (ver la nota para el backend). */
-  fotoId: string | null
+  /** Obligatorio: la foto se sube antes (POST /api/lotes/fotos). */
+  fotoId: string
   clasificacionId: string | null
   material: Material
   contaminacion: Contaminacion
@@ -37,6 +37,9 @@ export type CrearLoteDto = {
 
 /** Respuesta 201 de POST /api/lotes/fotos. */
 export type FotoRecibida = { id: string; recibidaEn: string }
+
+/** TranscripcionDto: respuesta 200 de POST /api/ia/transcripciones. */
+export type Transcripcion = { texto: string; idioma: 'es' | 'en'; modelo: string }
 
 /** Lo que se ve de la respuesta 201 de POST /api/lotes. */
 export type LoteCreado = { id: string; estado: string }
@@ -70,6 +73,6 @@ export type BorradorLote = {
   tipo?: string
   envase?: Envase
   cantidad: Cantidad
-  /** Tras "Agregar foto" desde la interpretación, se vuelve a ella. */
-  volverA?: 'interpretacion'
+  /** Tras "Agregar foto" desde la interpretación o el formulario, se vuelve ahí. */
+  volverA?: 'interpretacion' | 'manual'
 }

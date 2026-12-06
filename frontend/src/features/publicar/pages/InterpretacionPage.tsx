@@ -61,10 +61,12 @@ function Interpretacion({
       titulo={t('interpretacion.titulo')}
       onEnviar={(e) => {
         e.preventDefault()
-        void envio.publicar(borrador, borrador.descripcion ?? '')
+        if (!borrador.foto) void agregarFoto()
+        else void envio.publicar(borrador, borrador.descripcion ?? '')
       }}
       pie={
-        <>
+        // El contrato exige una foto del lote: sin ella, el paso que sigue es tomarla.
+        borrador.foto ? (
           <Boton
             type="submit"
             variante="principal"
@@ -73,12 +75,11 @@ function Interpretacion({
           >
             {t('interpretacion.si_publicar')}
           </Boton>
-          {!borrador.foto && (
-            <Boton icono="camara" onClick={() => void agregarFoto()}>
-              {t('interpretacion.agregar_foto')}
-            </Boton>
-          )}
-        </>
+        ) : (
+          <Boton type="submit" variante="principal" icono="camara">
+            {t('foto_requerida.tomar')}
+          </Boton>
+        )
       }
     >
       {envio.error && (
@@ -129,6 +130,11 @@ function Interpretacion({
         onCambiar={(cantidad) => void actualizarBorrador({ cantidad })}
       />
       <LineaUbicacion ubicacion={envio.ubicacion} onReintentar={envio.pedirUbicacion} />
+      {!borrador.foto && (
+        <Aviso tipo="info" icono="camara">
+          {t('foto_requerida.texto')}
+        </Aviso>
+      )}
     </PantallaPaso>
   )
 }

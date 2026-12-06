@@ -7,7 +7,7 @@
     "crear_cuenta": "Create an account",
     "sin_conexion": "You need a connection to sign in. You can do it when you're back online.",
     "demo_titulo": "Test accounts",
-    "demo_texto": "Password {{contrasena}} for negocio@demo.bo, reciclador@demo.bo and centro@demo.bo."
+    "demo_texto": "Password {{contrasena}} for generador@demo.bo, reciclador@demo.bo, centro@demo.bo and centro2@demo.bo."
   },
   "registro": {
     "barra": "Create account",

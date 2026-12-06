@@ -20,7 +20,7 @@ describe('simulador de autenticación', () => {
   })
 
   it('rechaza una contraseña incorrecta con credenciales_invalidas', async () => {
-    const r = await entrar('negocio@demo.bo', 'otra-clave')
+    const r = await entrar('generador@demo.bo', 'otra-clave')
     expect(r).toMatchObject({ status: 401, datos: { codigo: 'credenciales_invalidas' } })
   })
 
@@ -39,7 +39,7 @@ describe('simulador de autenticación', () => {
     const r = await responderSimulado(
       'POST',
       '/api/auth/registro',
-      { nombre: 'Otro', email: 'negocio@demo.bo', contrasena: '12345678', rol: 'RECYCLER' },
+      { nombre: 'Otro', email: 'generador@demo.bo', contrasena: '12345678', rol: 'RECYCLER' },
       null,
     )
     expect(r).toMatchObject({ status: 409, datos: { codigo: 'email_en_uso' } })

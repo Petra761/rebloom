@@ -19,7 +19,7 @@ async function tokenDe(email: string) {
 
 const LOTE = {
   id: 'lote-1',
-  fotoId: null,
+  fotoId: 'foto-1',
   clasificacionId: null,
   material: 'PET',
   contaminacion: 'NONE',
@@ -33,8 +33,10 @@ describe('simulador de lotes e IA', () => {
   let token: string
   beforeEach(async () => {
     simularNavegador()
-    token = await tokenDe('negocio@demo.bo')
+    token = await tokenDe('generador@demo.bo')
   })
+
+  const subirFoto = () => responderSimulado('POST', '/api/lotes/fotos', {}, token, 'foto-1')
 
   it('clasifica un texto por sus palabras y no inventa confianza', async () => {
     const r = await responderSimulado(
@@ -64,6 +66,7 @@ describe('simulador de lotes e IA', () => {
   })
 
   it('crear un lote dos veces con la misma clave no lo duplica', async () => {
+    await subirFoto()
     const primero = await responderSimulado('POST', '/api/lotes', LOTE, token)
     const segundo = await responderSimulado('POST', '/api/lotes', LOTE, token)
     expect(primero.status).toBe(201)
@@ -76,13 +79,44 @@ describe('simulador de lotes e IA', () => {
     const r = await responderSimulado(
       'POST',
       '/api/lotes',
-      { ...LOTE, material: 'ORO', ubicacion: {} },
+      { ...LOTE, fotoId: null, material: 'ORO', ubicacion: {} },
       token,
     )
     expect(r).toMatchObject({
       status: 400,
-      datos: { codigo: 'datos_invalidos', detalle: { campos: ['material', 'ubicacion'] } },
+      datos: {
+        codigo: 'datos_invalidos',
+        detalle: { campos: ['fotoId', 'material', 'ubicacion'] },
+      },
     })
+  })
+
+  it('como el backend, un lote cuya foto no llegó responde 404', async () => {
+    const r = await responderSimulado('POST', '/api/lotes', LOTE, token)
+    expect(r).toMatchObject({ status: 404, datos: { codigo: 'no_encontrado' } })
+  })
+
+  it('transcribe el audio dictado en el idioma pedido', async () => {
+    const audio = { nombreArchivo: 'voz.webm', tamano: 2048, tipo: 'audio/webm' }
+    const r = await responderSimulado(
+      'POST',
+      '/api/ia/transcripciones',
+      { audio, idioma: 'en' },
+      token,
+    )
+    expect(r.status).toBe(200)
+    expect(r.datos).toMatchObject({ idioma: 'en', texto: expect.stringMatching(/bottles/) })
+  })
+
+  it('rechaza un audio de más de 10 MB', async () => {
+    const audio = { nombreArchivo: 'voz.webm', tamano: 11 * 1024 * 1024, tipo: 'audio/webm' }
+    const r = await responderSimulado(
+      'POST',
+      '/api/ia/transcripciones',
+      { audio, idioma: 'es' },
+      token,
+    )
+    expect(r).toMatchObject({ status: 413, datos: { codigo: 'audio_muy_grande' } })
   })
 
   it('un reciclador no puede publicar lotes', async () => {

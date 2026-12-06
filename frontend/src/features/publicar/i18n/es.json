@@ -28,6 +28,7 @@
     "etiqueta": "Qué material tienes",
     "ejemplo": "Ej.: tengo cinco bolsas de botellas de soda aplastadas",
     "escuchando": "Escuchando…",
+    "transcribiendo": "Pasando tu voz a texto…",
     "dictar": "Dictar",
     "detener": "Detener dictado",
     "puedes_corregir": "Puedes corregir el texto antes de enviarlo.",
@@ -35,8 +36,11 @@
     "sin_conexion": "Sin conexión no se puede dictar ni interpretar. Escribe y llena el material a mano.",
     "errores": {
       "permiso": "No diste permiso para usar el micrófono.",
+      "sin_microfono": "No encontramos un micrófono. Escribe lo que tienes.",
       "red": "El dictado necesita conexión.",
       "sin_voz": "No te escuchamos. Intenta de nuevo, más cerca del teléfono.",
+      "muy_largo": "El audio quedó muy largo. Dicta algo más corto.",
+      "ia": "No pudimos pasar tu voz a texto ahora. Escríbelo.",
       "desconocido": "El dictado se detuvo. Intenta de nuevo o escribe."
     }
   },
@@ -153,6 +157,10 @@
     "falta": "Elige el material, el envase y si está limpio.",
     "publicar": "Publicar",
     "publicar_sin_red": "Publicar al volver la red"
+  },
+  "foto_requerida": {
+    "texto": "Falta la foto del lote: el reciclador la necesita para saber qué va a recoger.",
+    "tomar": "Tomar foto del lote"
   },
   "publicar": "Publicar",
   "publicado": {

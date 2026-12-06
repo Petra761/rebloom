@@ -46,6 +46,7 @@
     "transicion_invalida": "El lote cambió de estado. Actualiza para ver cómo está.",
     "clave_en_uso": "Esta acción ya se envió con otros datos.",
     "foto_muy_grande": "La foto pesa más de 2 MB.",
+    "audio_muy_grande": "El audio pesa más de 10 MB. Dicta algo más corto.",
     "formato_no_soportado": "La foto debe ser JPEG.",
     "ia_no_disponible": "La IA no está disponible ahora. Llena el formulario a mano.",
     "sin_conexion": "Necesitas conexión para hacer esto.",

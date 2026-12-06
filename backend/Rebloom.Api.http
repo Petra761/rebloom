@@ -2,6 +2,7 @@
 # Cada parte del plan agrega aquí un ejemplo por endpoint.
 @base = http://localhost:5080
 @token = pega-aqui-el-token-de-login
+@fotoId = 3f2b8a52-6c1e-4d7a-9b0f-1a2c3d4e5f60
 
 ### Salud (sin token)
 GET {{base}}/api/salud
@@ -9,6 +10,72 @@ GET {{base}}/api/salud
 ### Ruta protegida sin token: 401 con "codigo": "no_autenticado"
 GET {{base}}/api/auth/yo
 
-### Ruta protegida con token (disponible desde la parte 2)
+### Registro de un negocio (201 SesionDto). Repetir el email da 409 email_en_uso
+POST {{base}}/api/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Tienda Don Pepe",
+  "email": "pepe@ejemplo.bo",
+  "contrasena": "una-contrasena-segura",
+  "rol": "GENERATOR",
+  "idioma": "es"
+}
+
+### Registro de un centro de acopio (la zona se busca por nombre; si no existe, queda vacía)
+POST {{base}}/api/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Encargada Acopio Norte",
+  "email": "acopio.norte@ejemplo.bo",
+  "contrasena": "una-contrasena-segura",
+  "rol": "COLLECTION_CENTER",
+  "idioma": "es",
+  "centro": { "nombre": "Acopio Norte", "zona": "Equipetrol", "ubicacion": { "lat": -17.76, "lng": -63.19 } }
+}
+
+### Login (200 SesionDto). Con otra contraseña da 401 credenciales_invalidas
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "generador@demo.bo", "contrasena": "la-de-SEED_CONTRASENA_DEMO" }
+
+### Usuario actual
 GET {{base}}/api/auth/yo
 Authorization: Bearer {{token}}
+
+### Subir foto (solo GENERATOR). idCliente es también la Idempotency-Key.
+# Repetir con la misma clave devuelve la misma respuesta; un PNG da 415, más de 2 MB da 413.
+POST {{base}}/api/lotes/fotos
+Authorization: Bearer {{token}}
+Idempotency-Key: {{fotoId}}
+Content-Type: multipart/form-data; boundary=rebloom
+
+--rebloom
+Content-Disposition: form-data; name="idCliente"
+
+{{fotoId}}
+--rebloom
+Content-Disposition: form-data; name="capturadaEn"
+
+2026-12-06T18:20:00Z
+--rebloom
+Content-Disposition: form-data; name="foto"; filename="{{fotoId}}.jpg"
+Content-Type: image/jpeg
+
+< ./ejemplo.jpg
+--rebloom--
+
+### Ver foto (image/jpeg con caché privada de un día; 404 si no existe o está oculta)
+GET {{base}}/api/lotes/fotos/{{fotoId}}
+Authorization: Bearer {{token}}
+
+### Clasificar con IA (solo GENERATOR). fotoId y/o descripcion; textos en "idioma".
+# Con IA_PROVEEDOR vacío, o si la IA no responde a tiempo, da 503 ia_no_disponible.
+POST {{base}}/api/ia/clasificaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 6b1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+
+{ "fotoId": "{{fotoId}}", "descripcion": "8 cajas grandes", "idioma": "es" }

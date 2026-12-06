@@ -5,6 +5,7 @@ using Rebloom.Api.Infraestructura;
 using Rebloom.Api.Models;
 using Rebloom.Api.Repositories;
 using Rebloom.Api.Services;
+using Rebloom.Api.Services.Ia;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,6 +39,25 @@ builder.Services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>
 // Repositorios y servicios de cada parte se registran aquí (ver docs/arquitectura/plan-backend.md).
 builder.Services.AddScoped<IClaveIdempotenciaRepository, ClaveIdempotenciaRepository>();
 builder.Services.AddScoped<IIdempotenciaService, IdempotenciaService>();
+
+// Parte 2: autenticación y fotos.
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IZonaRepository, ZonaRepository>();
+builder.Services.AddScoped<IFotoRepository, FotoRepository>();
+builder.Services.AddSingleton<ITokenService, TokenService>();
+builder.Services.AddScoped<IAutenticacionService, AutenticacionService>();
+builder.Services.AddScoped<IFotoService, FotoService>();
+
+// Parte 3: IA. Cada clasificador se registra con una clave y se elige con IA_PROVEEDOR.
+builder.Services.AddSingleton(proveedor =>
+    IaOpciones.Leer(proveedor.GetRequiredService<IConfiguration>())
+);
+builder.Services.AddKeyedScoped<IClasificadorMateriales, ClasificadorFalso>(
+    ClasificadorFalso.Nombre
+);
+builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
+builder.Services.AddScoped<IClasificacionRepository, ClasificacionRepository>();
+builder.Services.AddScoped<IClasificacionService, ClasificacionService>();
 
 var app = builder.Build();
 

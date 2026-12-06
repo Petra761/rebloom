@@ -97,7 +97,24 @@ La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo 
 
 ## Parte 2: autenticación y fotos
 
-**Rama:** `feature/backend-auth-fotos`. **Desbloquea:** a Herberth (`auth` y la cámara, que ya envía fotos).
+**Estado: hecha** (rama `backend`). **Desbloquea:** a Herberth (`auth` y la cámara, que ya envía fotos).
+
+| Pieza                | Dónde                                                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Controladores        | `Controllers/AutenticacionController.cs` (`api/auth`), `Controllers/FotosController.cs` (`api/lotes/fotos`)                  |
+| Servicios            | `Services/AutenticacionService.cs`, `TokenService.cs`, `FotoService.cs`                                                      |
+| Repositorios         | `Repositories/UsuarioRepository.cs`, `ZonaRepository.cs`, `FotoRepository.cs`                                                |
+| DTOs                 | `RegistroDto`, `CentroRegistroDto`, `UbicacionDto`, `LoginDto`, `SesionDto`, `UsuarioDto`, `SubirFotoDto`, `FotoRecibidaDto` |
+| Códigos del contrato | `Infraestructura/Roles.cs` (`DeRol`, `ARol`) e `Infraestructura/Idiomas.cs`: los DTOs llevan `rol` e `idioma` como texto     |
+| Pruebas              | `backend.Tests/BaseDatos/AutenticacionTests.cs` y `FotosTests.cs`                                                            |
+
+Decisiones que el contrato no detallaba:
+
+- La `zona` del centro se busca por nombre (activa, sin distinguir mayúsculas). Si no existe, `zona_id` queda `null`; no se crean zonas desde el registro.
+- Un `RECYCLER` no tiene organización. Un `GENERATOR` recibe una organización `negocio` con su nombre.
+- Una foto cuyo id ya es de otro usuario responde `409 clave_en_uso`, porque `idCliente` es la `Idempotency-Key`.
+- `recibidaEn` se trunca a microsegundos (precisión de PostgreSQL) para que la respuesta no cambie al repetirla.
+- Si Kestrel corta un cuerpo demasiado grande antes del controlador, `ManejadorErrores` responde `413 foto_muy_grande`.
 
 | Endpoint                    | Reglas                                                                                                                                                                                                             | Errores                                                                                                                                 |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -113,7 +130,26 @@ La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo 
 
 ## Parte 3: IA con clasificador falso
 
-**Rama:** `feature/backend-ia-falsa`. **Desbloquea:** a Kevin (implementación real) y la pantalla de publicar.
+**Estado: hecha** (rama `backend`). **Desbloquea:** a Kevin (implementación real) y la pantalla de publicar.
+
+| Pieza                   | Dónde                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Interfaz compartida     | `Services/Ia/IClasificadorMateriales.cs`, `EntradaClasificacion.cs`, `ResultadoClasificacion.cs`, `IaNoDisponibleException.cs` |
+| Clasificador falso      | `Services/Ia/ClasificadorFalso.cs` (`IA_PROVEEDOR=falso`)                                                                      |
+| Servicio y controlador  | `Services/ClasificacionService.cs`, `Controllers/IaController.cs`                                                              |
+| Repositorios            | `Repositories/ClasificacionRepository.cs`, `MaterialRepository.cs` (este lo reutiliza la parte 4)                              |
+| Configuración y códigos | `Infraestructura/IaOpciones.cs` (`IA_PROVEEDOR`, `IA_TIEMPO_LIMITE_SEGUNDOS`), `Infraestructura/CodigosIa.cs`                  |
+| Pruebas                 | `backend.Tests/BaseDatos/ClasificacionTests.cs`, con `ClasificadorDePrueba`                                                    |
+
+**Para Kevin:** su clasificador implementa `IClasificadorMateriales` y se registra en `Program.cs` con una clave, junto al falso: `AddKeyedScoped<IClasificadorMateriales, SuClase>("nombre")`. Se activa con `IA_PROVEEDOR=nombre`. Debe respetar el `CancellationToken` (el servicio igual lo corta al agotarse el tiempo) y lanzar `IaNoDisponibleException` si el proveedor no puede responder. Sus variables (modelo, claves) van a `backend/.env.example`, avisando.
+
+Reglas que aplica el servicio sobre la salida, sea cual sea el clasificador:
+
+- Material fuera del catálogo o modelo vacío → `503 ia_no_disponible`, sin guardar.
+- Resultado distinto de `OK` → material `UNKNOWN`.
+- Confianza fuera de 0 a 1 → `null`.
+- `respuestaCruda` que no es JSON → se guarda como cadena JSON (la columna es `jsonb`).
+- Foto ajena u oculta → `404 no_encontrado`. Con foto y texto, `tipo_entrada = foto` y el texto queda en `texto_entrada`.
 
 - `Services/Ia/IClasificadorMateriales.cs` (archivo de Arnold y Kevin): recibe bytes de foto opcionales, descripción opcional e idioma; devuelve un resultado interno (no el DTO).
 - `Services/Ia/ClasificadorFalso.cs`: respuesta fija `OK / CARDBOARD / NONE` con textos en `es` o `en`. Se elige por configuración (`IA_PROVEEDOR=falso`, nueva variable en `.env.example`).

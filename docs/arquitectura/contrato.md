@@ -3,6 +3,8 @@
 Fecha de redacción: 05-12-2026
 
 > **Versión 1, acordada para empezar a trabajar en paralelo.** Sale de `docs/producto/problema-y-alcance.md`. Cualquier cambio a la parte A se hace por PR que revisan los tres integrantes, y se avisa en el canal del equipo antes de integrarlo.
+>
+> **Versión 1.1:** el modelo de datos remite al DBML, y `motivoRechazo` pasa a ser obligatorio si hay kg rechazados.
 
 ## Índice
 
@@ -82,19 +84,21 @@ stateDiagram-v2
 
 ## Modelo de datos
 
-Tablas principales. Arnold las detalla en `docs/diagramas/base-de-datos.dbml`; los nombres de columna pueden variar, los DTOs no.
+El detalle está en `docs/arquitectura/base-de-datos.dbml` y su explicación en `docs/arquitectura/explicacion-base-de-datos.md`, de los que Arnold es dueño. Los nombres de tablas y columnas pueden variar; los DTOs y las reglas de esta sección, no.
 
-| Entidad             | Campos                                                                                                                                                                                                                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Usuario`           | id, nombre, email (único), contrasenaHash, rol, idioma (`es`/`en`), creadoEn                                                                                                                                                               |
-| `CentroAcopio`      | id, usuarioId, nombre, zona, lat, lng, verificado, esDemo                                                                                                                                                                                  |
-| `Precio`            | id, centroId, material, precioPorKg, calidadRequerida (texto), cantidadMinimaKg, fuente, actualizadoEn, esDemo. Único por (centroId, material)                                                                                             |
-| `Foto`              | id (UUID del cliente), usuarioId, contenido (`bytea`, JPEG), capturadaEn, recibidaEn                                                                                                                                                       |
-| `Clasificacion`     | id, fotoId (opcional), descripcion (opcional), material, contaminacion, estadoVisual, confianza (0 a 1, opcional), observaciones, recomendacion, resultado, idioma, modelo, creadaEn                                                       |
-| `Lote`              | id (UUID del cliente), generadorId, fotoId, clasificacionId (opcional), material, contaminacion, descripcion, cantidadValor, cantidadUnidad, kgDeclarados (opcional), lat, lng, latAprox, lngAprox, estado, version, creadoEn, publicadoEn |
-| `Reserva`           | id, loteId, recicladorId, estado, creadaEn, expiraEn, kgRecogidos (opcional), reporte (opcional), centroEntregaId (opcional)                                                                                                               |
-| `Recepcion`         | id, loteId, centroId, kgRecibidos, kgAceptados, kgRechazados, motivoRechazo, precioPorKgAplicado, creadaEn                                                                                                                                 |
-| `ClaveIdempotencia` | clave, usuarioId, ruta, estadoHttp, respuesta, creadaEn (se borra a las 24 h)                                                                                                                                                              |
+| Entidad del contrato | Dónde se guarda                                                                                                             |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `Usuario`            | `usuarios`. El registro crea además la organización del usuario (`organizaciones`) y su membresía (`miembros_organizacion`) |
+| `CentroAcopio`       | `organizaciones` de tipo `centro_acopio`. Su id es el `centroId` de la API                                                  |
+| `Precio`             | `precios_centro`, con historial: un solo precio vigente por (centro, material). El `PUT` cierra el vigente y crea uno nuevo |
+| `Foto`               | `fotos` (`bytea`, id creado en el celular). Existe antes que el lote                                                        |
+| `Clasificacion`      | `clasificaciones_ia`, con quién la pidió. Existe antes que el lote                                                          |
+| `Lote`               | `lotes`, con la ubicación exacta aparte en `ubicaciones_lote`                                                               |
+| `Reserva`            | `reservas`. `kgRecogidos` y `nota` van en `recogidas`, `reporte` en `incidencias` y `centroEntregaId` en `entregas`         |
+| `Recepcion`          | Columnas de recepción de `entregas`                                                                                         |
+| `ClaveIdempotencia`  | `claves_idempotencia`, con un hash del cuerpo para detectar `409 clave_en_uso`                                              |
+
+Además hay tablas internas sin DTO propio: `zonas`, `materiales`, `historial_estados_lote` y las de evaluación de la IA (`casos_prueba_ia`, `resultados_prueba_ia`).
 
 - `material` y `contaminacion` del lote son **los que confirmó el negocio**; la sugerencia original de la IA queda en `Clasificacion` para medir cuántas veces se corrigió.
 - Solo puede haber **una reserva `CONFIRMED` por lote**. La reserva se crea en una transacción que comprueba el estado del lote y su `version` (sin esto, dos recicladores podrían reservar el mismo lote).
@@ -249,6 +253,7 @@ Campos del `POST` (ya los envía `frontend/src/features/camara`):
 ```
 
 - `kgRechazados` lo calcula el backend (`kgRecibidos − kgAceptados`). Si es mayor que 0, el lote queda `PARTIALLY_REJECTED`.
+- `motivoRechazo` es obligatorio si `kgRechazados > 0`; si falta, el backend responde `400 datos_invalidos`.
 - `CONTENT_MISMATCH` en la recogida deja el lote `COLLECTED` y guarda el reporte; el centro decide al recibir.
 
 ### Centros, precios e impacto
@@ -337,7 +342,7 @@ Cada uno es dueño de su carpeta y de sus documentos. Un asistente de IA trabaja
 
 ## Arnold: backend
 
-Dueño de `backend/` (salvo `Services/Ia/` y `Plantillas/`, que son de Kevin), de las migraciones y de `docs/diagramas/base-de-datos.dbml`.
+Dueño de `backend/` (salvo `Services/Ia/` y `Plantillas/`, que son de Kevin), de las migraciones, de `docs/arquitectura/base-de-datos.dbml` y de `docs/arquitectura/explicacion-base-de-datos.md`.
 
 ### 1. Proyecto base (primero, antes que todo lo demás)
 
@@ -370,7 +375,7 @@ Variables de `backend/.env.example` que crea Arnold (Kevin agrega las de la IA):
 
 - [ ] Entidades del [modelo de datos](#modelo-de-datos) y la primera migración. **Solo Arnold crea migraciones**; avisa al empezar y al integrar.
 - [ ] Datos iniciales (seed): una cuenta de demo por rol, 2 centros con precios de PET y cartón marcados `esDemo: true` (o reales, con fuente y fecha, si Kevin los consigue), y 3 lotes publicados de ejemplo en Santa Cruz.
-- [ ] `docs/diagramas/base-de-datos.dbml`.
+- [ ] `docs/arquitectura/base-de-datos.dbml` y `docs/arquitectura/explicacion-base-de-datos.md`.
 
 ### 3. Endpoints, en este orden
 

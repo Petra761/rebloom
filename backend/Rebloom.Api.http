@@ -1,0 +1,14 @@
+# Ejemplos de peticiones (VS Code REST Client o Visual Studio).
+# Cada parte del plan agrega aquí un ejemplo por endpoint.
+@base = http://localhost:5080
+@token = pega-aqui-el-token-de-login
+
+### Salud (sin token)
+GET {{base}}/api/salud
+
+### Ruta protegida sin token: 401 con "codigo": "no_autenticado"
+GET {{base}}/api/auth/yo
+
+### Ruta protegida con token (disponible desde la parte 2)
+GET {{base}}/api/auth/yo
+Authorization: Bearer {{token}}

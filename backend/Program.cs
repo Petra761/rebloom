@@ -1,0 +1,51 @@
+using Microsoft.EntityFrameworkCore;
+using Rebloom.Api.Data;
+using Rebloom.Api.Infraestructura;
+using Scalar.AspNetCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Secretos: backend/.env se carga como variables de entorno y se lee por IConfiguration.
+// En Render o en el CI no hay archivo: las variables vienen del panel o del workflow.
+var archivoEnv = Path.Combine(builder.Environment.ContentRootPath, ".env");
+if (!builder.Environment.IsEnvironment("Testing") && File.Exists(archivoEnv))
+{
+    DotNetEnv.Env.NoClobber().Load(archivoEnv);
+    builder.Configuration.AddEnvironmentVariables();
+}
+
+builder.Services.AddControllers();
+builder.Services.AddRebloomErrores();
+builder.Services.AddRebloomAutenticacion();
+builder.Services.AddRebloomCors();
+builder.Services.AddRebloomOpenApi();
+
+builder.Services.AddDbContext<AppDbContext>(
+    (proveedor, opciones) =>
+        opciones.UseNpgsql(
+            proveedor.GetRequiredService<IConfiguration>().GetConnectionString("Default")
+        )
+);
+
+// Repositorios y servicios de cada parte se registran aquí (ver docs/arquitectura/plan-backend.md).
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseRebloomCodigosDeEstado();
+app.UseCors(ExtensionesServicios.PoliticaCors);
+app.UseAuthentication();
+app.UseAuthorization();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi().AllowAnonymous();
+    app.MapScalarApiReference().AllowAnonymous();
+}
+
+app.MapControllers();
+
+app.Run();
+
+/// <summary>Visible para las pruebas de integración (WebApplicationFactory).</summary>
+public partial class Program;

@@ -3,11 +3,14 @@
   "private": true,
   "scripts": {
     "dev": "pnpm --filter frontend dev",
+    "dev:backend": "dotnet watch --project backend/Rebloom.Api.csproj",
     "build": "pnpm --filter frontend build",
+    "build:backend": "dotnet build backend/Rebloom.slnx",
     "lint": "pnpm --filter frontend lint",
     "test": "pnpm --filter frontend test",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "test:backend": "dotnet test backend/Rebloom.slnx",
+    "format": "prettier --write . && dotnet csharpier format backend",
+    "format:check": "prettier --check . && dotnet csharpier check backend"
   },
   "devDependencies": {
     "prettier": "^3.10.2"

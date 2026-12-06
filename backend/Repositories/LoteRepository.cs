@@ -139,5 +139,22 @@ public class LoteRepository(AppDbContext db) : ILoteRepository
             db.ChangeTracker.Clear();
             return false;
         }
+        catch (DbUpdateException ex)
+            when (ex.InnerException
+                    is PostgresException
+                    {
+                        SqlState: PostgresErrorCodes.UniqueViolation,
+                        ConstraintName: IndiceReservaActiva,
+                    }
+            )
+        {
+            // Otra transacción creó la reserva activa del lote a la vez.
+            db.ChangeTracker.Clear();
+            return false;
+        }
     }
+
+    public void AgregarReserva(Reserva reserva) => db.Reservas.Add(reserva);
+
+    private const string IndiceReservaActiva = "uq_reserva_activa_por_lote";
 }

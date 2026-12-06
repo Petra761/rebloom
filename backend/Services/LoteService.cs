@@ -333,7 +333,7 @@ public class LoteService(
             resumen.PublicadoEn,
             lote.Descripcion,
             vePrivado && lote.Ubicacion is { } u ? new UbicacionDto(u.Latitud, u.Longitud) : null,
-            vePrivado && reserva is not null ? AReserva(reserva) : null,
+            vePrivado && reserva is not null ? ReservaService.ADto(reserva) : null,
             lote.Entrega is { RecibidoEn: not null } entrega ? ARecepcion(entrega) : null,
             esDueno && lote.Clasificacion is { } c ? ClasificacionService.ADto(c) : null,
             lote.Version
@@ -389,9 +389,6 @@ public class LoteService(
                 precio.EsDatoPrueba
             )
             : null;
-
-    private static ReservaDto AReserva(Reserva r) =>
-        new(r.Id, r.LoteId, CodigosLote.DeEstadoReserva(r.Estado), r.ConfirmadaEn, r.ExpiraEn);
 
     private static RecepcionDto ARecepcion(Entrega e) =>
         new(

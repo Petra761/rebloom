@@ -83,7 +83,7 @@ La parte 8 (CI) puede adelantarse en cuanto exista la parte 0; conviene hacerlo 
 - **Models:** una entidad por tabla del DBML (18) y los 16 enums. Los que salen en la API llevan `[PgName("PUBLISHED")]` con el código del contrato; los internos quedan en español (`centro_acopio`).
 - **Data:** enums nativos de PostgreSQL registrados en `AppDbContext.ConfigurarNpgsql`, esquema `rebloom`, extensión `citext`. Una configuración por entidad en `Data/Configuraciones/`; columnas, claves e índices pasan a `snake_case` en `AppDbContext`.
 - **Reglas en la base:** `CHECK` de pesos, motivo de rechazo, tamaño de foto, entrada de la IA y coordenadas; índices únicos parciales `uq_reserva_activa_por_lote` y `uq_precio_vigente`; `entregas.lote_id` único; `version` del lote como token de concurrencia; triggers `tocar_actualizado_en` y `validar_tipo_organizacion`.
-- **Migración `Inicial`** en `Data/Migraciones/`, con los 5 materiales. Las funciones `reservar_lote` y `expirar_reservas` llegan en la parte 5 y las vistas en las partes 4, 7 y la IA, cada una en su migración.
+- **Migración `Inicial`** en `Data/Migraciones/`, con los 5 materiales. La reserva y su vencimiento se hicieron en el backend sin funciones SQL (parte 5) y las vistas en las partes 4, 7 y la IA, cada una en su migración.
 - **Idempotencia:** `Infraestructura/IdempotenciaMiddleware.cs` → `IdempotenciaService` → `ClaveIdempotenciaRepository`, en todo `POST` y `PUT` con usuario.
   - Sin encabezado `Idempotency-Key` válido → `400 datos_invalidos` con `campos: ["Idempotency-Key"]`.
   - Misma clave y usuario, misma ruta y mismo hash del cuerpo → devuelve el estado y la respuesta guardados sin ejecutar.
@@ -199,7 +199,23 @@ Decisiones que el contrato no detallaba:
 
 ## Parte 5: reservas
 
-**Rama:** `feature/backend-reservas`.
+**Estado: hecha** (rama `backend`). Sin migración ni funciones SQL (opción aprobada): la reserva, el cambio del lote y el historial van en un solo `SaveChanges`.
+
+| Pieza       | Dónde                                                                                                             |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| Controlador | `Controllers/ReservasController.cs` (`api/lotes/{loteId}/reservas`)                                               |
+| Servicio    | `Services/ReservaService.cs` (usa `TransicionesLote` y `IVencimientoReservas` de la parte 4)                      |
+| Repositorio | `ILoteRepository.AgregarReserva`; `GuardarCambiosAsync` devuelve `false` también con `uq_reserva_activa_por_lote` |
+| Pruebas     | `backend.Tests/BaseDatos/ReservasTests.cs`                                                                        |
+
+Decisiones que el contrato no detallaba:
+
+- Dos reservas a la vez: la segunda falla por el token `version` del lote o por el índice único (el insert espera a que la primera termine) y recibe `409 lote_no_disponible`.
+- Si el mismo reciclador ya tiene la reserva vigente del lote (reintento con otra `Idempotency-Key`), recibe esa reserva con `201`.
+- Lote inexistente → `404`; lote que no está `PUBLISHED` → `409 lote_no_disponible`.
+- La idempotencia solo cubre `POST` y `PUT`: repetir una cancelación ya aplicada da `404`, como dice el contrato.
+- Una cancelación que choca con otro cambio del lote da `409 transicion_invalida` con `estadoActual`.
+- No hay límite de reservas simultáneas por reciclador (el contrato no lo pide).
 
 | Endpoint                                 | Reglas                                                                                                                                                                                                           | Errores                                                                                                            |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |

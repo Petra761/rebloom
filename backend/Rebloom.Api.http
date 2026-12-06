@@ -112,6 +112,15 @@ Authorization: Bearer {{token}}
 GET {{base}}/api/lotes/{{loteId}}
 Authorization: Bearer {{token}}
 
+### Reservar lote (solo RECYCLER, 30 minutos). Si ya no está PUBLISHED o otro ganó: 409 lote_no_disponible
+POST {{base}}/api/lotes/{{loteId}}/reservas
+Authorization: Bearer {{token}}
+Idempotency-Key: 4d6f8a0b-2c4e-4f6a-8b0d-2e4f6a8c0e2f
+
+### Cancelar mi reserva (204; el lote vuelve a PUBLISHED). Sin reserva vigente: 404
+DELETE {{base}}/api/lotes/{{loteId}}/reservas/actual
+Authorization: Bearer {{token}}
+
 ### Retirar lote (solo el dueño, solo desde PUBLISHED). Repetirlo con otra clave da 409 transicion_invalida
 POST {{base}}/api/lotes/{{loteId}}/cierre
 Authorization: Bearer {{token}}

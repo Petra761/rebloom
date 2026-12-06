@@ -300,7 +300,7 @@ Table reservas [headercolor: #EA580C] {
     lote_id [unique, name: 'uq_reserva_activa_por_lote', note: 'WHERE estado = CONFIRMED']
     (reciclador_id, estado)
   }
-  Note: 'Máximo una reserva activa por lote. Se crea con reservar_lote(). Vence al consultar o reservar, sin tareas programadas'
+  Note: 'Máximo una reserva activa por lote. La crea el backend en una transacción (version del lote + índice único). Vence al consultar o reservar, sin tareas programadas'
 }
 
 Table recogidas [headercolor: #EA580C] {

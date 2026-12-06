@@ -67,6 +67,9 @@ builder.Services.AddScoped<IOrganizacionRepository, OrganizacionRepository>();
 builder.Services.AddScoped<IVencimientoReservas, VencimientoReservas>();
 builder.Services.AddScoped<ILoteService, LoteService>();
 
+// Parte 5: reservas (sin función SQL: la atomicidad la da SaveChanges con version e índice único).
+builder.Services.AddScoped<IReservaService, ReservaService>();
+
 var app = builder.Build();
 
 // Migraciones y datos de demostración al arrancar, solo si se pide (DB_INICIALIZAR=true).

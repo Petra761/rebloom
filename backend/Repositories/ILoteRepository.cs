@@ -59,9 +59,13 @@ public interface ILoteRepository
     /// <summary>Agrega una fila de historial; se guarda con <see cref="GuardarCambiosAsync"/>.</summary>
     void AgregarHistorial(HistorialEstadoLote historial);
 
+    /// <summary>Agrega una reserva; se guarda con <see cref="GuardarCambiosAsync"/>, junto al lote.</summary>
+    void AgregarReserva(Reserva reserva);
+
     /// <summary>
     /// Guarda los cambios pendientes. Devuelve false si otra petición cambió un lote antes
-    /// (choque de <c>version</c>); en ese caso descarta los cambios pendientes.
+    /// (choque de <c>version</c>) o ya creó la reserva activa del lote (índice
+    /// <c>uq_reserva_activa_por_lote</c>); en ese caso descarta los cambios pendientes.
     /// </summary>
     Task<bool> GuardarCambiosAsync(CancellationToken cancelacion);
 }

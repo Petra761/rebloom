@@ -2,7 +2,7 @@
 
 > **Para quién es este documento:** para cualquier persona del equipo y también para un asistente de IA que necesite entender el modelo de datos antes de escribir código, consultas o migraciones.
 >
-> **Archivos que acompaña:** `docs/arquitectura/base-de-datos.dbml` (diagrama para dbdiagram.io). Los dos describen el mismo modelo: 18 tablas, 42 relaciones y 16 enums. El esquema ejecutable lo generan las migraciones de EF Core del backend; las funciones, vistas y triggers de la sección 9 se agregan con SQL dentro de esas migraciones. Estado actual: la migración `Inicial` crea las 18 tablas, los enums, las reglas de la sección 8 y los triggers `tocar_actualizado_en` y `validar_tipo_organizacion`; `reservar_lote`, `expirar_reservas` y las vistas llegan con las partes del backend que las usan (ver `docs/arquitectura/plan-backend.md`).
+> **Archivos que acompaña:** `docs/arquitectura/base-de-datos.dbml` (diagrama para dbdiagram.io). Los dos describen el mismo modelo: 18 tablas, 42 relaciones y 16 enums. El esquema ejecutable lo generan las migraciones de EF Core del backend; las funciones, vistas y triggers de la sección 9 se agregan con SQL dentro de esas migraciones. Estado actual: la migración `Inicial` crea las 18 tablas, los enums, las reglas de la sección 8 y los triggers `tocar_actualizado_en` y `validar_tipo_organizacion`; las vistas llegan con las partes del backend que las usan (ver `docs/arquitectura/plan-backend.md`). La reserva y su vencimiento no usan funciones SQL: los hace el backend con EF Core (sección 9).
 >
 > **Qué manda:** `docs/arquitectura/contrato.md`. Este modelo detalla su sección "Modelo de datos": los nombres de tablas y columnas pueden variar, los DTOs y las reglas del contrato no. Las referencias del tipo **§5** apuntan al documento _ReBloom — Problema y alcance_ (05-12-2026).
 
@@ -370,12 +370,12 @@ Se crean con SQL dentro de las migraciones de EF Core.
 
 ### Funciones
 
-| Función                                           | Qué hace                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `reservar_lote(lote_id, reciclador_id, duracion)` | Reserva de forma atómica: primero vence la reserva del lote si ya expiró, y después lo cambia de `PUBLISHED` a `RESERVED` solo si sigue publicado, comprobando `version`. Si dos personas reservan a la vez, una recibe `LOTE_NO_DISPONIBLE` (API: `409 lote_no_disponible`). Dura **30 minutos** por defecto. Los reintentos los resuelve `claves_idempotencia`. |
-| `expirar_reservas(lote_id)`                       | Marca como `EXPIRED` las reservas `CONFIRMED` vencidas y devuelve el lote a `PUBLISHED`, dejando constancia en el historial. **No es una tarea programada**: el backend la llama al consultar o reservar un lote, como pide el contrato.                                                                                                                          |
-| `tocar_actualizado_en()`                          | Trigger que actualiza `actualizado_en` en cada cambio, necesario para refrescar las copias guardadas en el celular.                                                                                                                                                                                                                                               |
-| `validar_tipo_organizacion()`                     | Trigger que comprueba el tipo de organización en lotes (`negocio`), precios y entregas (`centro_acopio`). No exige que el centro esté verificado.                                                                                                                                                                                                                 |
+| Función                       | Qué hace                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tocar_actualizado_en()`      | Trigger que actualiza `actualizado_en` en cada cambio, necesario para refrescar las copias guardadas en el celular.                               |
+| `validar_tipo_organizacion()` | Trigger que comprueba el tipo de organización en lotes (`negocio`), precios y entregas (`centro_acopio`). No exige que el centro esté verificado. |
+
+**Reserva y vencimiento sin funciones SQL.** El backend crea la reserva `CONFIRMED`, pasa el lote a `RESERVED` y escribe el historial en un solo `SaveChanges` (una transacción). Si dos personas reservan a la vez, la segunda falla por el token `version` del lote o por el índice `uq_reserva_activa_por_lote`, y recibe `409 lote_no_disponible`. El vencimiento (`VencimientoReservas` en el backend) pasa las reservas vencidas a `EXPIRED` y el lote a `PUBLISHED` antes de leer o reservar; no es una tarea programada. Las transiciones las valida `TransicionesLote`.
 
 ### Vistas
 
@@ -409,7 +409,7 @@ Para que nadie las descubra por sorpresa:
 
 **Motor y estructura**
 
-- PostgreSQL 16, esquema `rebloom`, 18 tablas, 42 claves foráneas, 16 enums, 6 vistas, 4 funciones. EF Core con Npgsql; las funciones, vistas y triggers van en las migraciones como SQL.
+- PostgreSQL 16, esquema `rebloom`, 18 tablas, 42 claves foráneas, 16 enums, 6 vistas, 2 funciones de trigger. EF Core con Npgsql; las funciones, vistas y triggers van en las migraciones como SQL.
 - Identificadores: `lotes.id` y `fotos.id` los crea el celular; el resto de las tablas de la app usa UUID del servidor; las internas usan `serial`/`bigserial`; `materiales` usa `codigo TEXT` como clave primaria.
 
 **Invariantes de datos**
@@ -418,7 +418,7 @@ Para que nadie las descubra por sorpresa:
 2. La IA **nunca** escribe en `lotes.material_codigo` ni en `lotes.contaminacion`. Escribe en `clasificaciones_ia`. El material del lote lo fija una persona.
 3. La foto y la clasificación se crean antes del lote; el lote apunta a ellas (`foto_id`, `clasificacion_id`). Solo su dueño puede usarlas.
 4. `estado_lote` tiene los 7 valores del contrato. El lote nace en `PUBLISHED`. No existen `borrador` ni `cancelado` en el servidor.
-5. Para reservar, usar **siempre** `reservar_lote()`. No insertar en `reservas` ni cambiar `lotes.estado` a `RESERVED` a mano.
+5. Para reservar, usar **siempre** `ReservaService` del backend (reserva, `TransicionesLote` e historial en un solo `SaveChanges`). No insertar en `reservas` ni cambiar `lotes.estado` a `RESERVED` por otro camino.
 6. Como mucho una fila de `reservas` con `estado = 'CONFIRMED'` por lote. Vence a los 30 minutos y el vencimiento se aplica al consultar o reservar, sin tareas programadas.
 7. Toda `recogida` tiene una reserva (1:1). Toda `entrega` tiene una recogida (1:1). Cada lote tiene como mucho una entrega.
 8. Reporte `NOT_AVAILABLE`: crea una incidencia `no_disponible`, no crea recogida, cancela la reserva y deja el lote `CLOSED`. Reporte `CONTENT_MISMATCH`: crea la recogida y una incidencia `contenido_no_coincide`, y el lote queda `COLLECTED`.

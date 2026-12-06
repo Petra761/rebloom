@@ -2,20 +2,16 @@
 # Guía de despliegue: docs/guias/despliegue-render.md
 # Esquema: https://render.com/schema/render.yaml.json
 
-databases:
-  - name: rebloom-db
-    plan: free
-    region: virginia
-    postgresMajorVersion: '16'
-    databaseName: rebloom
-    user: rebloom
+# Base de datos: se comparte grapy-db (ya existe en la cuenta; Render solo permite una base
+# free activa). ReBloom guarda todo en su propio esquema "rebloom" y no toca otras tablas.
+# La API va en la misma región (oregon) para conectarse por la red interna.
 
 services:
   - type: web
     name: rebloom-api
     runtime: docker
     plan: free
-    region: virginia
+    region: oregon
     branch: master
     autoDeployTrigger: commit
     dockerfilePath: ./backend/Dockerfile
@@ -30,23 +26,23 @@ services:
       # El entrypoint arma ConnectionStrings__Default con estas cinco.
       - key: DB_HOST
         fromDatabase:
-          name: rebloom-db
+          name: grapy-db
           property: host
       - key: DB_PORT
         fromDatabase:
-          name: rebloom-db
+          name: grapy-db
           property: port
       - key: DB_NAME
         fromDatabase:
-          name: rebloom-db
+          name: grapy-db
           property: database
       - key: DB_USER
         fromDatabase:
-          name: rebloom-db
+          name: grapy-db
           property: user
       - key: DB_PASSWORD
         fromDatabase:
-          name: rebloom-db
+          name: grapy-db
           property: password
       - key: DB_INICIALIZAR
         value: 'true'

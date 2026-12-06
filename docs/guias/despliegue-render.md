@@ -4,15 +4,16 @@ Fecha de redacción: 06-12-2026
 
 Todo ReBloom se despliega en Render con el Blueprint [`render.yaml`](../../render.yaml) de la raíz. Render vuelve a desplegar solo cada vez que llega un commit a `master`.
 
-| Recurso       | Tipo                       | Qué contiene                                                                 |
-| ------------- | -------------------------- | ---------------------------------------------------------------------------- |
-| `rebloom-db`  | PostgreSQL 16 (free)       | La base de datos                                                             |
-| `rebloom-api` | Web service, Docker (free) | La API .NET, construida con [`backend/Dockerfile`](../../backend/Dockerfile) |
-| `rebloom-web` | Static site                | El frontend (PWA) compilado con Vite                                         |
+| Recurso       | Tipo                          | Qué contiene                                                                 |
+| ------------- | ----------------------------- | ---------------------------------------------------------------------------- |
+| `grapy-db`    | PostgreSQL (free, ya existía) | Compartida con otro proyecto; ReBloom usa solo su esquema `rebloom`          |
+| `rebloom-api` | Web service, Docker (free)    | La API .NET, construida con [`backend/Dockerfile`](../../backend/Dockerfile) |
+| `rebloom-web` | Static site                   | El frontend (PWA) compilado con Vite                                         |
 
 ## Cómo funciona
 
-- **API:** Render no tiene .NET nativo, por eso va en Docker. [`backend/docker-entrypoint.sh`](../../backend/docker-entrypoint.sh) escucha en el `PORT` que da Render y arma `ConnectionStrings__Default` con `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`, que Render toma de `rebloom-db` (Npgsql no acepta la URL `postgres://`).
+- **API:** Render no tiene .NET nativo, por eso va en Docker. [`backend/docker-entrypoint.sh`](../../backend/docker-entrypoint.sh) escucha en el `PORT` que da Render y arma `ConnectionStrings__Default` con `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`, que Render toma de `grapy-db` (Npgsql no acepta la URL `postgres://`).
+- **Base compartida:** Render solo permite una base free activa por cuenta y ya existía `grapy-db`. ReBloom crea todas sus tablas, enums e historial de migraciones en el esquema `rebloom`, así que no toca las de otro proyecto. La API está en `oregon`, la misma región de la base, para usar la red interna. `grapy-db` vence el 28-12-2026: después hay que crear otra base y cambiar el nombre en `render.yaml`.
 - **Migraciones y datos demo:** `DB_INICIALIZAR=true` aplica las migraciones al arrancar y, si la base no tiene usuarios, carga las cuentas de [cuentas-demo.md](../hackaton/cuentas-demo.md).
 - **Health check:** Render consulta `GET /api/salud`.
 - **Frontend:** se compila con pnpm; todas las rutas se reescriben a `index.html` (React Router) y `sw.js` e `index.html` no se cachean, para que la PWA reciba las versiones nuevas.
@@ -20,7 +21,7 @@ Todo ReBloom se despliega en Render con el Blueprint [`render.yaml`](../../rende
 
 ## Primer despliegue
 
-1. Con `render.yaml` ya en `master`, en el panel de Render: **New → Blueprint**, elegir el repositorio y la rama `master`.
+1. Con `render.yaml` ya en `master`, en el panel de Render: **New → Blueprint**, elegir el repositorio y la rama `master`. La base `grapy-db` tiene que existir en la misma cuenta.
 2. Render pide las variables marcadas con `sync: false`:
 
    | Variable               | Servicio      | Valor                                             |
@@ -38,7 +39,7 @@ Todo ReBloom se despliega en Render con el Blueprint [`render.yaml`](../../rende
 ## Limitaciones del plan free
 
 - La API se duerme tras 15 minutos sin tráfico; la primera petición tarda unos segundos en despertarla. Antes de la demo, abre `/api/salud`.
-- La base free vence a los 30 días de creada.
+- La base free vence a los 30 días de creada (`grapy-db`: 28-12-2026).
 - El disco del contenedor se borra en cada despliegue: por eso las fotos se guardan en PostgreSQL.
 
 ## Probar la imagen en local

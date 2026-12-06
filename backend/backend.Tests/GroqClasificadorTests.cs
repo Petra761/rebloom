@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.FileProviders;
@@ -40,7 +41,10 @@ public class GroqClasificadorTests : IDisposable
         var servidor = new ServidorFalso((HttpStatusCode.OK, Envolver(Valida)));
 
         var resultado = await Crear(servidor)
-            .ClasificarAsync(new EntradaClasificacion([0xFF, 0xD8, 0xFF], null, Idioma.Es), default);
+            .ClasificarAsync(
+                new EntradaClasificacion([0xFF, 0xD8, 0xFF], null, Idioma.Es),
+                default
+            );
 
         Assert.Equal(ResultadoIa.Ok, resultado.Resultado);
         Assert.Equal("PET", resultado.Material);
@@ -65,6 +69,36 @@ public class GroqClasificadorTests : IDisposable
         Assert.Contains("plastic bottles", servidor.Cuerpos[0]);
         Assert.DoesNotContain("image_url", servidor.Cuerpos[0]);
     }
+
+    [Theory]
+    [InlineData(Idioma.Es, "NO SE ADJUNTÓ FOTOGRAFÍA")]
+    [InlineData(Idioma.En, "NO PHOTO WAS ATTACHED")]
+    public async Task SinFoto_PideClasificarSoloConLaDescripcion(Idioma idioma, string aviso)
+    {
+        var servidor = new ServidorFalso((HttpStatusCode.OK, Envolver(Valida)));
+
+        await Crear(servidor)
+            .ClasificarAsync(new EntradaClasificacion(null, "botellas PET", idioma), default);
+
+        Assert.Contains(aviso, LeerPrompt(servidor.Cuerpos[0]));
+    }
+
+    [Fact]
+    public async Task ConFoto_NoAgregaElAvisoDeSoloTexto()
+    {
+        var servidor = new ServidorFalso((HttpStatusCode.OK, Envolver(Valida)));
+
+        await Crear(servidor)
+            .ClasificarAsync(
+                new EntradaClasificacion([0xFF, 0xD8, 0xFF], "botellas PET", Idioma.Es),
+                default
+            );
+
+        Assert.DoesNotContain("NO SE ADJUNTÓ FOTOGRAFÍA", LeerPrompt(servidor.Cuerpos[0]));
+    }
+
+    /// <summary>El cuerpo va en JSON con escapes (Ó = Ó): se busca en el texto decodificado.</summary>
+    private static string LeerPrompt(string cuerpo) => Regex.Unescape(cuerpo);
 
     [Theory]
     [InlineData(HttpStatusCode.TooManyRequests)]

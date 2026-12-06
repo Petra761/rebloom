@@ -42,7 +42,7 @@ public class GroqClasificadorMaterialesService(
             entrada.Idioma.ToString().ToLowerInvariant(),
             cancelacion
         );
-        var prompt = ArmarPrompt(plantilla, descripcion, entrada.Idioma);
+        var prompt = ArmarPrompt(plantilla, descripcion, foto is not null, entrada.Idioma);
         var modelo = $"groq/{configuracion["GROQ_MODEL"]?.Trim()}";
 
         string? ultimaRespuesta = null;
@@ -114,16 +114,14 @@ public class GroqClasificadorMaterialesService(
         using var documento = ValidacionClasificacion.Validar(respuesta);
         var raiz = documento.RootElement;
 
-        var resultado =
-            CodigosIa.AResultado(raiz.GetProperty("resultado").GetString())
+        var resultado = CodigosIa.AResultado(raiz.GetProperty("resultado").GetString())
             ?? throw new InvalidOperationException("Resultado fuera del contrato.");
         var contaminacionTexto = Texto(raiz, "contaminacion");
         Contaminacion? contaminacion = contaminacionTexto is null
             ? null
             : CodigosIa.AContaminacion(contaminacionTexto)
                 ?? throw new InvalidOperationException("Contaminación fuera del contrato.");
-        var confianza = raiz.GetProperty("confianza") is
-        { ValueKind: JsonValueKind.Number } numero
+        var confianza = raiz.GetProperty("confianza") is { ValueKind: JsonValueKind.Number } numero
             ? numero.GetDecimal()
             : (decimal?)null;
         var observaciones = raiz.GetProperty("observaciones")
@@ -149,12 +147,25 @@ public class GroqClasificadorMaterialesService(
             ? valor.GetString()
             : null;
 
-    /// <summary>La descripción va delimitada y en el idioma de la plantilla: es dato, no instrucción.</summary>
-    private static string ArmarPrompt(string plantilla, string? descripcion, Idioma idioma)
+    /// <summary>
+    /// La descripción va delimitada y en el idioma de la plantilla: es dato, no instrucción.
+    /// Sin foto se agrega <see cref="SoloTexto"/>: la plantilla habla de la fotografía y,
+    /// sin ese aviso, el modelo pide una foto aunque el texto nombre el material.
+    /// </summary>
+    private static string ArmarPrompt(
+        string plantilla,
+        string? descripcion,
+        bool hayFoto,
+        Idioma idioma
+    )
     {
         if (descripcion is null)
         {
             return plantilla;
+        }
+        if (!hayFoto)
+        {
+            plantilla = $"{plantilla}\n\n{SoloTexto(idioma)}";
         }
 
         var aviso =
@@ -182,4 +193,22 @@ public class GroqClasificadorMaterialesService(
 
         return $"{plantilla}\n\n{string.Format(aviso, descripcion)}";
     }
+
+    /// <summary>Reglas para clasificar solo con la descripción (el contrato lo permite).</summary>
+    public static string SoloTexto(Idioma idioma) =>
+        idioma == Idioma.En
+            ? """
+                NO PHOTO WAS ATTACHED: classify using only the user's description.
+                - If the description clearly names a catalog material, answer "OK" with that material.
+                - If it does not, answer "UNRECOGNIZED" with "UNKNOWN".
+                - Do not answer "NEED_NEW_PHOTO": that result is only for an attached photo that is not enough.
+                - "estadoVisual" must be null, and "confianza" must reflect that nothing was seen.
+                """
+            : """
+                NO SE ADJUNTÓ FOTOGRAFÍA: clasifica solo con la descripción del usuario.
+                - Si la descripción nombra con claridad un material del catálogo, responde "OK" con ese material.
+                - Si no, responde "UNRECOGNIZED" con "UNKNOWN".
+                - No respondas "NEED_NEW_PHOTO": ese resultado es solo para una foto adjunta que no alcanza.
+                - "estadoVisual" debe ser null y "confianza" debe reflejar que no se vio nada.
+                """;
 }

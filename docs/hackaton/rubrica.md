@@ -14,50 +14,50 @@ Rúbrica oficial de la **Hackathon Nacional 2026**: 100 puntos más 5 de bonus. 
 
 ## Resumen
 
-| Criterio | Pts | Qué se evalúa |
-| --- | --- | --- |
-| A. Prototipo funcional e ingeniería | 25 | Demo en vivo de flujo completo (no maqueta), calidad del código, arquitectura y estado del repositorio |
-| B. IA: pertinencia, implementación y evidencia | 25 | Comparación con alternativa sin IA, implementación técnica, evaluación con métricas o casos de prueba |
-| C. Problema, impacto y validación | 20 | Comprensión del reto, alineación con el reto nacional, impacto con supuestos explícitos |
-| D. Demo en vivo y defensa técnica | 10 | Fluidez de la demostración y ronda de preguntas |
-| E. Uso responsable de datos e IA | 10 | Privacidad, sesgos, manejo de errores del modelo y supervisión humana |
-| F. Viabilidad y sostenibilidad | 10 | Escalabilidad técnica, costos, usuarios y mantenimiento |
-| **Total base** | **100** | |
-| Bonus | +5 | Offline o baja conectividad, inglés o técnica avanzada con mejora medida |
+| Criterio                                       | Pts     | Qué se evalúa                                                                                          |
+| ---------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| A. Prototipo funcional e ingeniería            | 25      | Demo en vivo de flujo completo (no maqueta), calidad del código, arquitectura y estado del repositorio |
+| B. IA: pertinencia, implementación y evidencia | 25      | Comparación con alternativa sin IA, implementación técnica, evaluación con métricas o casos de prueba  |
+| C. Problema, impacto y validación              | 20      | Comprensión del reto, alineación con el reto nacional, impacto con supuestos explícitos                |
+| D. Demo en vivo y defensa técnica              | 10      | Fluidez de la demostración y ronda de preguntas                                                        |
+| E. Uso responsable de datos e IA               | 10      | Privacidad, sesgos, manejo de errores del modelo y supervisión humana                                  |
+| F. Viabilidad y sostenibilidad                 | 10      | Escalabilidad técnica, costos, usuarios y mantenimiento                                                |
+| **Total base**                                 | **100** |                                                                                                        |
+| Bonus                                          | +5      | Offline o baja conectividad, inglés o técnica avanzada con mejora medida                               |
 
 ## Detalle por criterio
 
 ### A. Prototipo funcional e ingeniería (25)
 
-| Sub-criterio | Pts | Detalle |
-| --- | --- | --- |
-| Demo en vivo de flujo completo | 15 | Ejecución en vivo (web, móvil, backend) procesando **datos reales** y completando un flujo de usuario de inicio a fin |
-| Arquitectura y calidad del repositorio | 10 | Organización del código, buenas prácticas, modularidad e historial de commits consistente durante el evento |
+| Sub-criterio                           | Pts | Detalle                                                                                                               |
+| -------------------------------------- | --- | --------------------------------------------------------------------------------------------------------------------- |
+| Demo en vivo de flujo completo         | 15  | Ejecución en vivo (web, móvil, backend) procesando **datos reales** y completando un flujo de usuario de inicio a fin |
+| Arquitectura y calidad del repositorio | 10  | Organización del código, buenas prácticas, modularidad e historial de commits consistente durante el evento           |
 
 ### B. IA: pertinencia, implementación y evidencia (25)
 
-| Sub-criterio | Pts | Detalle |
-| --- | --- | --- |
-| Comparación con alternativa sin IA | 8 | Comparar con un enfoque tradicional usando **los mismos casos de prueba**, e indicar qué módulos usan IA y cuáles no, con la razón de cada decisión |
-| Implementación técnica de IA | 12 | Integración efectiva de modelos (APIs, modelos locales, RAG, agentes, etc.) dentro del flujo de la solución |
-| Evaluación y evidencia | 5 | Casos de prueba o métricas que demuestren que la IA funciona correctamente |
+| Sub-criterio                       | Pts | Detalle                                                                                                                                             |
+| ---------------------------------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Comparación con alternativa sin IA | 8   | Comparar con un enfoque tradicional usando **los mismos casos de prueba**, e indicar qué módulos usan IA y cuáles no, con la razón de cada decisión |
+| Implementación técnica de IA       | 12  | Integración efectiva de modelos (APIs, modelos locales, RAG, agentes, etc.) dentro del flujo de la solución                                         |
+| Evaluación y evidencia             | 5   | Casos de prueba o métricas que demuestren que la IA funciona correctamente                                                                          |
 
 ### C. Problema, impacto y validación (20)
 
 El texto oficial lo desglosa de dos maneras distintas; ver [Inconsistencias](#inconsistencias-del-texto-oficial).
 
-| Sub-criterio | Pts (tabla) | Pts (detalle) | Detalle |
-| --- | --- | --- | --- |
-| Comprensión del reto | 5 | 10 (junto con alineación) | Definición precisa del problema y su contexto específico |
-| Alineación con el reto nacional | 5 | | |
-| Impacto con supuestos explícitos | 10 | 10 | Beneficio realista (tiempo o costo ahorrado, usuarios beneficiados) con supuestos explícitos y comprobables |
+| Sub-criterio                     | Pts (tabla) | Pts (detalle)             | Detalle                                                                                                     |
+| -------------------------------- | ----------- | ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Comprensión del reto             | 5           | 10 (junto con alineación) | Definición precisa del problema y su contexto específico                                                    |
+| Alineación con el reto nacional  | 5           |                           |                                                                                                             |
+| Impacto con supuestos explícitos | 10          | 10                        | Beneficio realista (tiempo o costo ahorrado, usuarios beneficiados) con supuestos explícitos y comprobables |
 
 ### D. Demo en vivo y defensa técnica (10)
 
-| Sub-criterio | Pts | Detalle |
-| --- | --- | --- |
-| Pitch y demostración fluida | 5 | Presentación clara, enfocada en la solución técnica desarrollada |
-| Preguntas del jurado | 5 | 2 minutos, abiertos a cualquier integrante |
+| Sub-criterio                | Pts | Detalle                                                          |
+| --------------------------- | --- | ---------------------------------------------------------------- |
+| Pitch y demostración fluida | 5   | Presentación clara, enfocada en la solución técnica desarrollada |
+| Preguntas del jurado        | 5   | 2 minutos, abiertos a cualquier integrante                       |
 
 ### E. Uso responsable de datos e IA (10)
 
@@ -70,10 +70,10 @@ Se evalúa con una lista de verificación ética:
 
 ### F. Viabilidad y sostenibilidad (10)
 
-| Sub-criterio | Pts | Detalle |
-| --- | --- | --- |
-| Escalabilidad y costos | 5 | Estimación razonable de infraestructura, consumo de tokens y APIs, y modelo de sostenibilidad |
-| Adopción y mantenimiento | 5 | Quién usará la herramienta y cómo se mantendrá funcionando después del evento |
+| Sub-criterio             | Pts | Detalle                                                                                       |
+| ------------------------ | --- | --------------------------------------------------------------------------------------------- |
+| Escalabilidad y costos   | 5   | Estimación razonable de infraestructura, consumo de tokens y APIs, y modelo de sostenibilidad |
+| Adopción y mantenimiento | 5   | Quién usará la herramienta y cómo se mantendrá funcionando después del evento                 |
 
 ## Bonus
 
@@ -85,21 +85,21 @@ Hasta **+5 puntos** si la solución incluye:
 
 ## Dónde lo cubrimos
 
-Los documentos marcados *(por crear)* están previstos en [Visión general](../arquitectura/vision-general.md) y se escriben cuando se elija el caso.
+Los documentos marcados _(por crear)_ están previstos en [Visión general](../arquitectura/vision-general.md) y se escriben cuando se elija el caso.
 
-| Criterio | Documento | Skill |
-| --- | --- | --- |
-| A. Flujo completo con datos reales | `docs/demo/demostracion.md` *(por crear)* | `crear-feature`, `crear-endpoint` |
-| A. Arquitectura y repositorio | [Visión general](../arquitectura/vision-general.md), historial de commits | `revisar-entrega` |
-| B. Con IA vs sin IA, evidencia | `docs/ia/evidencia.md` *(por crear)* | `evidencia-ia` |
-| B. Implementación de IA | [IA en el producto](../guias/ia-en-el-producto.md) | `ia-producto` |
-| C. Problema, alcance e impacto | [Reto nacional](reto-nacional.md), `docs/producto/problema-y-alcance.md` y `impacto-y-viabilidad.md` *(por crear)* | |
-| D. Pitch y defensa | [Reglas](reglas.md) (formato 3+1+2) | `simulacro-jurado` |
-| E. Uso responsable | `docs/ia/uso-responsable.md` *(por crear)* | `ia-producto` |
-| F. Viabilidad | `docs/producto/impacto-y-viabilidad.md` *(por crear)* | |
-| Bonus: sin conexión | [Sin conexión](../guias/sin-conexion.md) | `sin-conexion` |
-| Bonus: inglés | [Idiomas](../guias/idiomas.md) | `idiomas` |
-| Bonus: técnica avanzada medida | `docs/ia/evidencia.md` *(por crear)* | `evidencia-ia` |
+| Criterio                           | Documento                                                                                                          | Skill                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| A. Flujo completo con datos reales | `docs/demo/demostracion.md` _(por crear)_                                                                          | `crear-feature`, `crear-endpoint` |
+| A. Arquitectura y repositorio      | [Visión general](../arquitectura/vision-general.md), historial de commits                                          | `revisar-entrega`                 |
+| B. Con IA vs sin IA, evidencia     | `docs/ia/evidencia.md` _(por crear)_                                                                               | `evidencia-ia`                    |
+| B. Implementación de IA            | [IA en el producto](../guias/ia-en-el-producto.md)                                                                 | `ia-producto`                     |
+| C. Problema, alcance e impacto     | [Reto nacional](reto-nacional.md), `docs/producto/problema-y-alcance.md` y `impacto-y-viabilidad.md` _(por crear)_ |                                   |
+| D. Pitch y defensa                 | [Reglas](reglas.md) (formato 3+1+2)                                                                                | `simulacro-jurado`                |
+| E. Uso responsable                 | `docs/ia/uso-responsable.md` _(por crear)_                                                                         | `ia-producto`                     |
+| F. Viabilidad                      | `docs/producto/impacto-y-viabilidad.md` _(por crear)_                                                              |                                   |
+| Bonus: sin conexión                | [Sin conexión](../guias/sin-conexion.md)                                                                           | `sin-conexion`                    |
+| Bonus: inglés                      | [Idiomas](../guias/idiomas.md)                                                                                     | `idiomas`                         |
+| Bonus: técnica avanzada medida     | `docs/ia/evidencia.md` _(por crear)_                                                                               | `evidencia-ia`                    |
 
 ## Inconsistencias del texto oficial
 

@@ -1,0 +1,111 @@
+{
+  "titulo": "Showcase",
+  "bajada": "ReBloom components and animations. Only available in development mode.",
+  "nav": {
+    "etiqueta": "Showcase sections",
+    "iconos": "Icons",
+    "componentes": "Components",
+    "movimiento": "Motion"
+  },
+  "iconos": {
+    "ayuda": "Hover or tap an icon to see its animation.",
+    "repetir": "Animate all",
+    "continuas": "Continuous animations",
+    "continuas_ayuda": "Only while something is ongoing: syncing, countdown, listening, AI thinking.",
+    "logo": "Logo",
+    "repetir_logo": "Replay the logo"
+  },
+  "secciones": {
+    "botones": "Buttons",
+    "chips": "Status and material chips",
+    "avisos": "Notices and banners",
+    "formulario": "Form",
+    "tarjetas": "Cards",
+    "carga": "Loading",
+    "resultado": "Result"
+  },
+  "botones": {
+    "principal": "Post batch",
+    "secundario": "Add photo",
+    "texto": "Correct something",
+    "cargando": "Sending…",
+    "simular_carga": "Simulate sending",
+    "deshabilitado": "Offline",
+    "editar": "Edit"
+  },
+  "chips": {
+    "siguiente_estado": "Next status",
+    "siguiente_material": "Next material",
+    "ia": "AI suggestion",
+    "estimado": "Estimate",
+    "confirmado": "Confirmed",
+    "prueba": "Test data",
+    "pendiente_envio": "Waiting to send"
+  },
+  "estados": {
+    "borrador": "Draft",
+    "publicado": "Posted",
+    "pendiente": "Pending validation",
+    "reservado": "Reserved",
+    "recogido": "Picked up",
+    "entregado": "Delivered",
+    "recibido": "Received",
+    "rechazado": "Partly rejected",
+    "cerrado": "Closed"
+  },
+  "materiales": {
+    "PET": "PET",
+    "CARDBOARD": "Cardboard",
+    "MIXED": "Mixed",
+    "CONTAMINATED": "Contaminated",
+    "UNKNOWN": "Not identified"
+  },
+  "avisos": {
+    "info_titulo": "A photo helps",
+    "info": "The recycler decides better when they can see the material.",
+    "alerta_titulo": "The recycler said: it didn't match",
+    "alerta": "\"It was 3 bags, not 5.\"",
+    "error_titulo": "We couldn't post it",
+    "error": "Check the details and try again.",
+    "exito_titulo": "Receipt confirmed",
+    "exito": "70 kg accepted.",
+    "banda_prueba": "Test data",
+    "banda_sin_conexion": "Offline: prices saved today 3:00 PM"
+  },
+  "formulario": {
+    "correo": "Email",
+    "correo_ayuda": "You'll use it to sign in.",
+    "correo_error": "Enter a valid email.",
+    "validar": "Validate",
+    "material": "1. Material",
+    "no_se": "Not sure",
+    "tipo": "2. What kind of PET?",
+    "tipo_agua": "Water bottles",
+    "tipo_soda": "Soda bottles",
+    "tipo_aceite": "Oil jugs",
+    "limpieza": "Is it clean?",
+    "limpio": "Clean",
+    "algo_sucio": "A bit dirty",
+    "sucio": "Dirty",
+    "bolsas": "Bags"
+  },
+  "tarjetas": {
+    "recargar": "Reload",
+    "lote": "{{cantidad}} bags · {{material}}",
+    "zona": "{{km}} km away",
+    "elegir": "Tap a card to choose it."
+  },
+  "resultado": {
+    "titulo": "Your batch is posted!",
+    "texto": "Recyclers in your area can see it now.",
+    "repetir": "Replay"
+  },
+  "movimiento": {
+    "ayuda": "Going forward slides the new screen in from the right; going back brings it in from the left. Between tabs there's a short fade.",
+    "avanzar": "See a batch detail",
+    "detalle_titulo": "Batch detail",
+    "detalle_texto": "Use the arrow at the top to go back: the previous screen comes in from the left.",
+    "volver": "Back to the showcase",
+    "reducir": "With \"reduce motion\" turned on in the system, everything stays still in its final state."
+  }
+}

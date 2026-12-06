@@ -1,0 +1,107 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-self: start;
+  gap: var(--esp-1);
+  min-height: 30px;
+  padding: 2px var(--esp-3) 2px var(--esp-2);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  line-height: 1.2;
+  border-radius: var(--radio-pildora);
+  white-space: nowrap;
+  transition:
+    background-color var(--duracion-normal) var(--curva),
+    color var(--duracion-normal) var(--curva);
+}
+.chip .icono {
+  width: 18px;
+  height: 18px;
+}
+/* Al cambiar de estado, el chip rebota */
+.chip[data-cambio] {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mv-elegido var(--duracion-lenta) var(--curva-rebote);
+  }
+}
+
+.chip-neutro {
+  color: var(--estado-borrador-texto);
+  background: var(--estado-borrador-fondo);
+}
+.chip-ia {
+  color: var(--color-tinta-sobre-acento);
+  background: var(--color-ia);
+}
+.chip-estimado {
+  color: var(--color-estimado-texto);
+  background: var(--color-estimado-fondo);
+}
+.chip-confirmado {
+  color: var(--color-confirmado-texto);
+  background: var(--color-confirmado-fondo);
+}
+.chip-prueba {
+  color: var(--color-prueba-texto);
+  background: var(--color-prueba-fondo);
+}
+.chip-pendiente-envio {
+  color: var(--estado-pendiente-texto);
+  background: var(--estado-pendiente-fondo);
+}
+
+.e-borrador {
+  color: var(--estado-borrador-texto);
+  background: var(--estado-borrador-fondo);
+}
+.e-publicado {
+  color: var(--estado-publicado-texto);
+  background: var(--estado-publicado-fondo);
+}
+.e-pendiente {
+  color: var(--estado-pendiente-texto);
+  background: var(--estado-pendiente-fondo);
+}
+.e-reservado {
+  color: var(--estado-reservado-texto);
+  background: var(--estado-reservado-fondo);
+}
+.e-recogido {
+  color: var(--estado-recogido-texto);
+  background: var(--estado-recogido-fondo);
+}
+.e-recibido {
+  color: var(--estado-recibido-texto);
+  background: var(--estado-recibido-fondo);
+}
+.e-rechazado {
+  color: var(--estado-rechazado-texto);
+  background: var(--estado-rechazado-fondo);
+}
+.e-cerrado {
+  color: var(--estado-cerrado-texto);
+  background: var(--estado-cerrado-fondo);
+}
+
+.m-pet {
+  color: var(--material-pet-texto);
+  background: var(--material-pet-fondo);
+}
+.m-carton {
+  color: var(--material-carton-texto);
+  background: var(--material-carton-fondo);
+}
+.m-mezclado {
+  color: var(--material-mezclado-texto);
+  background: var(--material-mezclado-fondo);
+}
+.m-contaminado {
+  color: var(--material-contaminado-texto);
+  background: var(--material-contaminado-fondo);
+}
+.m-desconocido {
+  color: var(--material-desconocido-texto);
+  background: var(--material-desconocido-fondo);
+  border: 2px dashed var(--material-desconocido-texto);
+}

@@ -1,0 +1,178 @@
+{
+  "nav": {
+    "etiqueta": "Business sections",
+    "publicar": "Post",
+    "mis_lotes": "My batches",
+    "precios": "Prices"
+  },
+  "camara": {
+    "titulo": "Show us your material",
+    "consejo": "Open the bag so the contents show",
+    "disparador": "Take photo",
+    "dictar": "Speak",
+    "escribir": "Type",
+    "galeria": "Gallery",
+    "vista_previa": "Camera preview",
+    "activando": "Opening the camera…",
+    "errores": {
+      "permiso": "You didn't allow camera access. Choose a photo from your gallery.",
+      "sin_camara": "We couldn't find a camera. Choose a photo from your gallery.",
+      "no_soportada": "This browser can't use the camera here. Choose a photo from your gallery.",
+      "desconocido": "We couldn't open the camera. Choose a photo from your gallery."
+    },
+    "foto_alt": "Photo of your material"
+  },
+  "escribir": {
+    "titulo": "Tell us what you have",
+    "ayuda": "Say it the way you'd tell a neighbor: what it is, how much, and what it's in.",
+    "etiqueta": "What material you have",
+    "ejemplo": "E.g.: I have five bags of crushed soda bottles",
+    "escuchando": "Listening…",
+    "dictar": "Speak",
+    "detener": "Stop dictation",
+    "puedes_corregir": "You can edit the text before sending it.",
+    "interpretar": "Interpret",
+    "sin_conexion": "Offline you can't speak or interpret. Type it and fill in the material by hand.",
+    "errores": {
+      "permiso": "You didn't allow microphone access.",
+      "red": "Dictation needs a connection.",
+      "sin_voz": "We didn't hear you. Try again, closer to the phone.",
+      "desconocido": "Dictation stopped. Try again or type."
+    }
+  },
+  "interpretacion": {
+    "titulo": "Did we get it right?",
+    "cargando": "Interpreting what you wrote…",
+    "ia": "AI",
+    "sin_confirmar": "Not confirmed",
+    "material": "Material",
+    "estado": "Condition",
+    "limpieza": "Cleanliness",
+    "corregir_algo": "Correct something",
+    "si_publicar": "Yes, post it",
+    "agregar_foto": "Add photo"
+  },
+  "revisar": {
+    "tu_material": "Your material",
+    "titulo": "Review and post",
+    "revisando": "Checking your photo…",
+    "tarda": "It usually takes a few seconds. Nothing is posted until you confirm.",
+    "llenar_a_mano": "Fill in by hand",
+    "ia_sugiere": "AI suggests",
+    "corregir": "Correct",
+    "confianza": "Confidence",
+    "insuficiente_titulo": "The material isn't clear",
+    "insuficiente_texto": "The photo is blurry or the bag is closed. Open it and take another one in good light.",
+    "tomar_otra": "Take another photo",
+    "no_identificado": "Not identified",
+    "no_reconoce_titulo": "We couldn't tell what material it is",
+    "no_reconoce_texto": "Pick the material from the list. If you're not sure, choose \"Not sure\" and the recycler will check.",
+    "elegir_material": "Choose the material",
+    "otra_foto": "Another photo",
+    "no_disponible_titulo": "AI isn't responding right now",
+    "no_disponible_texto": "Your photo is saved. Fill in the material by hand and post anyway; nothing is lost.",
+    "no_disponible_texto_sin_foto": "Your text is saved. Fill in the material by hand and post anyway; nothing is lost.",
+    "intentar_de_nuevo": "Try again"
+  },
+  "cantidad": {
+    "titulo": "How much is there?",
+    "unidades": {
+      "BOX": "Boxes",
+      "BAG": "Bags",
+      "SACK": "Sacks",
+      "KG": "Kilos"
+    }
+  },
+  "contaminacion": {
+    "NONE": "No visible contamination",
+    "POSSIBLE": "Possible contamination",
+    "VISIBLE": "Visible contamination"
+  },
+  "materiales": {
+    "PET": "PET",
+    "CARDBOARD": "Cardboard",
+    "MIXED": "Mixed",
+    "CONTAMINATED": "Contaminated",
+    "UNKNOWN": "Not sure"
+  },
+  "ubicacion": {
+    "aproximada": "Only your approximate area is shown, not your address.",
+    "buscando": "Finding your location to place the batch…",
+    "falta": "We need your location to post.",
+    "reintentar": "Use my location",
+    "denegada": "You didn't allow location access. Turn it on in your browser to post.",
+    "no_disponible": "We couldn't tell where you are.",
+    "no_soportada": "This browser can't share your location."
+  },
+  "manual": {
+    "titulo": "Choose the material",
+    "sin_conexion_ia": "Offline: AI isn't available",
+    "paso_material": "1. Material",
+    "paso_tipo": "2. What kind of {{material}}?",
+    "paso_envase": "3. What is it packed in?",
+    "paso_limpieza": "4. Is it clean?",
+    "cuantos": "How many are there?",
+    "lista_provisional": "Provisional list",
+    "tipos": {
+      "PET": {
+        "agua": "Water bottles",
+        "soda": "Soda bottles",
+        "aceite": "Oil jugs",
+        "otro": "Other"
+      },
+      "CARDBOARD": {
+        "cajas": "Boxes",
+        "plano": "Flat cardboard",
+        "otro": "Other"
+      }
+    },
+    "envases": {
+      "bolsa_grande": "Large trash bag",
+      "bolsa_chica": "Small bag",
+      "bolsa_yute": "Jute bag",
+      "caja": "Box",
+      "saco": "Sack"
+    },
+    "envases_plural": {
+      "bolsa_grande_one": "{{count}} large trash bag",
+      "bolsa_grande_other": "{{count}} large trash bags",
+      "bolsa_chica_one": "{{count}} small bag",
+      "bolsa_chica_other": "{{count}} small bags",
+      "bolsa_yute_one": "{{count}} jute bag",
+      "bolsa_yute_other": "{{count}} jute bags",
+      "caja_one": "{{count}} box",
+      "caja_other": "{{count}} boxes",
+      "saco_one": "{{count}} sack",
+      "saco_other": "{{count}} sacks"
+    },
+    "limpieza": {
+      "limpio": "Clean",
+      "algo_sucio": "A bit dirty",
+      "sucio": "Dirty"
+    },
+    "falta": "Choose the material, the container and whether it's clean.",
+    "publicar": "Post",
+    "publicar_sin_red": "Post when back online"
+  },
+  "publicar": "Post",
+  "publicado": {
+    "titulo": "Your batch is posted!",
+    "texto": "Recyclers in your area can see it now. We'll let you know when someone reserves it.",
+    "chip": "Posted",
+    "titulo_pendiente": "Your batch will be posted when you're back online",
+    "texto_pendiente": "It's saved on your phone. It's sent automatically when there's a connection; you don't need to do anything else.",
+    "chip_pendiente": "Pending upload",
+    "ver_lote": "See my batch",
+    "publicar_otro": "Post another"
+  },
+  "cantidad_descripcion": {
+    "BOX_one": "{{count}} box",
+    "BOX_other": "{{count}} boxes",
+    "BAG_one": "{{count}} bag",
+    "BAG_other": "{{count}} bags",
+    "SACK_one": "{{count}} sack",
+    "SACK_other": "{{count}} sacks",
+    "KG_one": "{{count}} kilo",
+    "KG_other": "{{count}} kilos"
+  }
+}

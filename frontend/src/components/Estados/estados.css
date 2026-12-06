@@ -1,0 +1,97 @@
+/* Brillo con un pseudo-elemento que se traslada (transform), no con background-position */
+.esqueleto {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--estado-borrador-fondo);
+  border-radius: var(--radio-sm);
+}
+.esqueleto-circulo {
+  border-radius: 50%;
+}
+.esqueleto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background: linear-gradient(90deg, transparent, var(--color-superficie), transparent);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: esqueleto-brillo 1.4s ease-in-out infinite;
+  }
+}
+@keyframes esqueleto-brillo {
+  to {
+    translate: 100% 0;
+  }
+}
+.tarjeta-esqueleto {
+  grid-template-columns: 88px 1fr;
+  align-items: start;
+}
+.tarjeta-esqueleto-datos {
+  display: grid;
+  gap: var(--esp-2);
+  padding-top: var(--esp-1);
+}
+
+.estado-centrado {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--esp-3);
+  padding: var(--esp-5) var(--esp-4);
+  text-align: center;
+}
+.medallon {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mv-surgir var(--duracion-lenta) var(--curva-rebote) both;
+  }
+}
+.medallon .icono {
+  width: 56px;
+  height: 56px;
+}
+/* El ícono se anima cuando el medallón ya está */
+.medallon .icono {
+  --retraso-icono: 200ms;
+}
+.medallon-exito {
+  color: var(--color-bosque);
+  background: var(--color-exito-fondo);
+}
+.medallon-alerta {
+  color: var(--color-alerta);
+  background: var(--color-alerta-fondo);
+}
+.medallon-neutro {
+  color: var(--color-texto-secundario);
+  background: var(--estado-borrador-fondo);
+}
+.estado-centrado-titulo {
+  font-size: var(--texto-xl);
+  outline: none;
+}
+.estado-centrado-texto {
+  max-width: 34ch;
+  color: var(--color-texto-secundario);
+}
+.estado-centrado-acciones {
+  display: grid;
+  gap: var(--esp-3);
+  width: 100%;
+  max-width: 360px;
+  margin-top: var(--esp-2);
+}
+.estado-centrado > * {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(.medallon) {
+      animation: mv-aparecer var(--duracion-lenta) var(--curva) both;
+      animation-delay: 120ms;
+    }
+  }
+}

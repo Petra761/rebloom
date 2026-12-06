@@ -1,0 +1,120 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  width: 100%;
+  min-height: var(--tactil-min);
+  padding: 0 var(--esp-5);
+  font: inherit;
+  font-weight: var(--peso-fuerte);
+  font-size: var(--texto-base);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--duracion-rapida) var(--curva),
+    box-shadow var(--duracion-rapida) var(--curva),
+    background-color var(--duracion-normal) var(--curva),
+    color var(--duracion-normal) var(--curva);
+}
+.boton-auto {
+  width: auto;
+}
+.boton-grande {
+  min-height: 72px;
+  font-size: var(--texto-lg);
+}
+
+/* Principal: naranja con sombra "apoyada" que se hunde al presionar */
+.boton-principal {
+  color: var(--color-tinta-sobre-acento);
+  background: var(--color-accion);
+  box-shadow: var(--sombra-boton);
+}
+@media (hover: hover) {
+  .boton-principal:hover:not(:disabled) {
+    translate: 0 -1px;
+    box-shadow: 0 5px 0 var(--color-accion-sombra);
+  }
+  .boton-secundario:hover:not(:disabled) {
+    border-color: var(--color-bosque);
+  }
+}
+.boton-principal:active:not(:disabled) {
+  translate: 0 3px;
+  box-shadow: var(--sombra-boton-presionado);
+}
+
+.boton-secundario {
+  color: var(--color-bosque);
+  background: var(--color-superficie);
+  border: var(--borde-fuerte) solid var(--color-borde);
+}
+.boton-secundario:active:not(:disabled) {
+  translate: 0 2px;
+  background: var(--color-exito-fondo);
+}
+
+.boton-texto {
+  color: var(--color-bosque);
+  background: transparent;
+}
+.boton-texto .boton-etiqueta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.boton:disabled:not([aria-busy='true']) {
+  color: var(--color-texto-secundario);
+  background: var(--estado-cerrado-fondo);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+/* Enviando: conserva su color, deja de responder y el ícono gira */
+.boton[aria-busy='true'] {
+  cursor: progress;
+}
+.boton-principal[aria-busy='true'] {
+  translate: 0 2px;
+  box-shadow: 0 2px 0 var(--color-accion-sombra);
+}
+
+.boton:focus-visible,
+.boton-icono:focus-visible {
+  outline: var(--borde-fuerte) solid var(--color-foco);
+  outline-offset: 3px;
+}
+
+/* Solo ícono: círculo táctil que se ilumina al presionar */
+.boton-icono {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tactil-min);
+  height: var(--tactil-min);
+  padding: 0;
+  color: var(--color-bosque);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radio-pildora);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duracion-normal) var(--curva),
+    scale var(--duracion-rapida) var(--curva);
+}
+@media (hover: hover) {
+  .boton-icono:hover {
+    background: var(--color-exito-fondo);
+  }
+}
+.boton-icono:active {
+  scale: 0.92;
+  background: var(--color-exito-fondo);
+}

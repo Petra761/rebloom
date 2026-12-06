@@ -1,0 +1,103 @@
+.vitrina {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.vitrina-contenido {
+  flex: 1;
+}
+.vitrina-seccion {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  background: var(--color-superficie);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-tarjeta);
+}
+.vitrina-seccion h2 {
+  font-size: var(--texto-lg);
+}
+.vitrina-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+.vitrina-ayuda {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+}
+.vitrina-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+}
+.vitrina-iconos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--esp-2);
+}
+.vitrina-icono {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-3) var(--esp-1);
+  color: var(--color-bosque);
+  background: var(--color-fondo);
+  border: 0;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+.vitrina-icono code {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-secundario);
+}
+.vitrina-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-5);
+}
+.logo.vitrina-logo-grande {
+  height: 96px;
+}
+.vitrina-bandas {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radio-sm);
+}
+.vitrina-lista {
+  display: grid;
+  gap: var(--esp-3);
+}
+.vitrina-lote {
+  grid-template-columns: 88px 1fr;
+  align-items: start;
+  text-align: start;
+}
+.vitrina-lote-foto {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radio-sm);
+}
+.vitrina-lote-datos {
+  display: grid;
+  gap: var(--esp-1);
+}
+.vitrina-con-icono {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+.vitrina-detalle {
+  display: grid;
+  gap: var(--esp-4);
+  width: 100%;
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: var(--esp-4);
+}

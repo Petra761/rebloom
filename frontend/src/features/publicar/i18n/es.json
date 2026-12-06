@@ -1,0 +1,178 @@
+{
+  "nav": {
+    "etiqueta": "Secciones del negocio",
+    "publicar": "Publicar",
+    "mis_lotes": "Mis lotes",
+    "precios": "Precios"
+  },
+  "camara": {
+    "titulo": "Muéstranos tu material",
+    "consejo": "Abre la bolsa para que se vea el contenido",
+    "disparador": "Tomar foto",
+    "dictar": "Dictar",
+    "escribir": "Escribir",
+    "galeria": "Galería",
+    "vista_previa": "Vista previa de la cámara",
+    "activando": "Abriendo la cámara…",
+    "errores": {
+      "permiso": "No diste permiso para usar la cámara. Elige una foto de tu galería.",
+      "sin_camara": "No encontramos una cámara. Elige una foto de tu galería.",
+      "no_soportada": "Este navegador no deja usar la cámara aquí. Elige una foto de tu galería.",
+      "desconocido": "No pudimos abrir la cámara. Elige una foto de tu galería."
+    },
+    "foto_alt": "Foto de tu material"
+  },
+  "escribir": {
+    "titulo": "Cuéntanos qué tienes",
+    "ayuda": "Habla como le dirías a un vecino: qué es, cuánto hay y en qué está guardado.",
+    "etiqueta": "Qué material tienes",
+    "ejemplo": "Ej.: tengo cinco bolsas de botellas de soda aplastadas",
+    "escuchando": "Escuchando…",
+    "dictar": "Dictar",
+    "detener": "Detener dictado",
+    "puedes_corregir": "Puedes corregir el texto antes de enviarlo.",
+    "interpretar": "Interpretar",
+    "sin_conexion": "Sin conexión no se puede dictar ni interpretar. Escribe y llena el material a mano.",
+    "errores": {
+      "permiso": "No diste permiso para usar el micrófono.",
+      "red": "El dictado necesita conexión.",
+      "sin_voz": "No te escuchamos. Intenta de nuevo, más cerca del teléfono.",
+      "desconocido": "El dictado se detuvo. Intenta de nuevo o escribe."
+    }
+  },
+  "interpretacion": {
+    "titulo": "¿Entendimos bien?",
+    "cargando": "Interpretando lo que escribiste…",
+    "ia": "IA",
+    "sin_confirmar": "Sin confirmar",
+    "material": "Material",
+    "estado": "Estado",
+    "limpieza": "Limpieza",
+    "corregir_algo": "Corregir algo",
+    "si_publicar": "Sí, publicar",
+    "agregar_foto": "Agregar foto"
+  },
+  "revisar": {
+    "tu_material": "Tu material",
+    "titulo": "Revisa y publica",
+    "revisando": "Revisando tu foto…",
+    "tarda": "Suele tardar unos segundos. Nada se publica sin que lo confirmes.",
+    "llenar_a_mano": "Llenar a mano",
+    "ia_sugiere": "La IA sugiere",
+    "corregir": "Corregir",
+    "confianza": "Confianza",
+    "insuficiente_titulo": "No se ve bien el material",
+    "insuficiente_texto": "La foto está borrosa o la bolsa está cerrada. Ábrela y toma otra con buena luz.",
+    "tomar_otra": "Tomar otra foto",
+    "no_identificado": "No identificado",
+    "no_reconoce_titulo": "No pudimos saber qué material es",
+    "no_reconoce_texto": "Elige tú el material en la lista. Si no estás seguro, elige \"No sé\" y el reciclador lo revisará.",
+    "elegir_material": "Elegir el material",
+    "otra_foto": "Otra foto",
+    "no_disponible_titulo": "La IA no responde ahora",
+    "no_disponible_texto": "Tu foto quedó guardada. Llena el material a mano y publica igual; no pierdes nada.",
+    "no_disponible_texto_sin_foto": "Tu texto quedó guardado. Llena el material a mano y publica igual; no pierdes nada.",
+    "intentar_de_nuevo": "Intentar de nuevo"
+  },
+  "cantidad": {
+    "titulo": "¿Cuánto hay?",
+    "unidades": {
+      "BOX": "Cajas",
+      "BAG": "Bolsas",
+      "SACK": "Sacos",
+      "KG": "Kilos"
+    }
+  },
+  "contaminacion": {
+    "NONE": "No se ve contaminación",
+    "POSSIBLE": "Posible contaminación",
+    "VISIBLE": "Contaminación visible"
+  },
+  "materiales": {
+    "PET": "PET",
+    "CARDBOARD": "Cartón",
+    "MIXED": "Mezclado",
+    "CONTAMINATED": "Contaminado",
+    "UNKNOWN": "No sé"
+  },
+  "ubicacion": {
+    "aproximada": "Se mostrará tu zona aproximada, no tu dirección.",
+    "buscando": "Buscando tu ubicación para ubicar el lote…",
+    "falta": "Para publicar necesitamos tu ubicación.",
+    "reintentar": "Usar mi ubicación",
+    "denegada": "No diste permiso de ubicación. Actívalo en tu navegador para publicar.",
+    "no_disponible": "No pudimos saber dónde estás.",
+    "no_soportada": "Este navegador no puede dar tu ubicación."
+  },
+  "manual": {
+    "titulo": "Elige el material",
+    "sin_conexion_ia": "Sin conexión: la IA no está disponible",
+    "paso_material": "1. Material",
+    "paso_tipo": "2. ¿Qué tipo de {{material}}?",
+    "paso_envase": "3. ¿En qué está guardado?",
+    "paso_limpieza": "4. ¿Está limpio?",
+    "cuantos": "¿Cuántos hay?",
+    "lista_provisional": "Lista provisional",
+    "tipos": {
+      "PET": {
+        "agua": "Botellas de agua",
+        "soda": "Botellas de soda",
+        "aceite": "Botellones de aceite",
+        "otro": "Otro"
+      },
+      "CARDBOARD": {
+        "cajas": "Cajas",
+        "plano": "Cartón plano",
+        "otro": "Otro"
+      }
+    },
+    "envases": {
+      "bolsa_grande": "Bolsa de basura grande",
+      "bolsa_chica": "Bolsa chica",
+      "bolsa_yute": "Bolsa de yute",
+      "caja": "Caja",
+      "saco": "Saco"
+    },
+    "envases_plural": {
+      "bolsa_grande_one": "{{count}} bolsa de basura grande",
+      "bolsa_grande_other": "{{count}} bolsas de basura grandes",
+      "bolsa_chica_one": "{{count}} bolsa chica",
+      "bolsa_chica_other": "{{count}} bolsas chicas",
+      "bolsa_yute_one": "{{count}} bolsa de yute",
+      "bolsa_yute_other": "{{count}} bolsas de yute",
+      "caja_one": "{{count}} caja",
+      "caja_other": "{{count}} cajas",
+      "saco_one": "{{count}} saco",
+      "saco_other": "{{count}} sacos"
+    },
+    "limpieza": {
+      "limpio": "Limpio",
+      "algo_sucio": "Algo sucio",
+      "sucio": "Sucio"
+    },
+    "falta": "Elige el material, el envase y si está limpio.",
+    "publicar": "Publicar",
+    "publicar_sin_red": "Publicar al volver la red"
+  },
+  "publicar": "Publicar",
+  "publicado": {
+    "titulo": "¡Tu lote está publicado!",
+    "texto": "Los recicladores de tu zona ya lo pueden ver. Te avisamos cuando alguien lo reserve.",
+    "chip": "Publicado",
+    "titulo_pendiente": "Tu lote se publicará al volver la red",
+    "texto_pendiente": "Quedó guardado en el teléfono. Se envía solo cuando haya conexión; no tienes que hacer nada más.",
+    "chip_pendiente": "Pendiente de enviar",
+    "ver_lote": "Ver mi lote",
+    "publicar_otro": "Publicar otro"
+  },
+  "cantidad_descripcion": {
+    "BOX_one": "{{count}} caja",
+    "BOX_other": "{{count}} cajas",
+    "BAG_one": "{{count}} bolsa",
+    "BAG_other": "{{count}} bolsas",
+    "SACK_one": "{{count}} saco",
+    "SACK_other": "{{count}} sacos",
+    "KG_one": "{{count}} kilo",
+    "KG_other": "{{count}} kilos"
+  }
+}

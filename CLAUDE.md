@@ -6,13 +6,13 @@
 
 Delega cuando la tarea genere mucho texto del que solo importa la conclusión. Estás autorizado a usar estos subagentes sin pedir permiso, porque ninguno desarrolla.
 
-| Subagente | Modelo | Cuándo usarlo |
-|---|---|---|
-| `explorador` | haiku | Buscar en muchos archivos o entender cómo funciona una parte |
-| `investigador` | sonnet | Consultar documentación o comparar librerías y servicios |
-| `verificador` | haiku | Compilar, probar y revisar formato |
-| `diagnosticador` | sonnet | Investigar un error con trazas o registros largos |
-| `revisor-arquitectura` | sonnet | Revisar cambios contra las reglas antes de un commit |
+| Subagente              | Modelo | Cuándo usarlo                                                |
+| ---------------------- | ------ | ------------------------------------------------------------ |
+| `explorador`           | haiku  | Buscar en muchos archivos o entender cómo funciona una parte |
+| `investigador`         | sonnet | Consultar documentación o comparar librerías y servicios     |
+| `verificador`          | haiku  | Compilar, probar y revisar formato                           |
+| `diagnosticador`       | sonnet | Investigar un error con trazas o registros largos            |
+| `revisor-arquitectura` | sonnet | Revisar cambios contra las reglas antes de un commit         |
 
 La política de modelos para toda la sesión está en `AGENTS.md`, sección "Modelos".
 

@@ -1,0 +1,652 @@
+/*
+ * Íconos animados. Cada ícono define en variables qué hace:
+ *   --a     animación del ícono entero      --a-p   animación de una parte (data-p)
+ *   --c     animación continua del entero   --c-p   animación continua de una parte
+ * Se disparan al aparecer (data-animacion="entrar"), al pasar el puntero, enfocar o
+ * presionar un control con data-anima-iconos, o mientras dure algo
+ * (data-animacion="continua"). Sin preferencia de movimiento no se anima nada.
+ */
+.icono {
+  flex: none;
+  width: var(--icono-md);
+  height: var(--icono-md);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--trazo-icono);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+.icono-sm {
+  width: var(--icono-sm);
+  height: var(--icono-sm);
+}
+.icono-lg {
+  width: var(--icono-lg);
+  height: var(--icono-lg);
+}
+.icono-xl {
+  width: calc(var(--icono-lg) * 1.5);
+  height: calc(var(--icono-lg) * 1.5);
+}
+.icono [data-p] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.icono [data-trazo] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+/* Partes que solo se ven mientras se animan */
+.icono :is([data-p='destello'], [data-p='barrido'], [data-p='velocidad'], [data-p='ondas']) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * Disparadores de una vez: al aparecer; al pasar, enfocar o presionar el control;
+   * al quedar elegido (radio marcado) o al volverse la pestaña actual.
+   */
+  :is(
+    .icono[data-animacion='entrar'],
+    :is(
+        [data-anima-iconos]:is(:hover, :focus-visible, :active),
+        [data-anima-iconos]:has(> input:checked),
+        [data-anima-iconos][aria-current='page']
+      )
+      .icono:not([data-animacion])
+  ) {
+    animation: var(--a, none) var(--duracion-icono) var(--curva-rebote) var(--retraso-icono, 0ms)
+      both;
+  }
+  :is(
+      .icono[data-animacion='entrar'],
+      :is(
+          [data-anima-iconos]:is(:hover, :focus-visible, :active),
+          [data-anima-iconos]:has(> input:checked),
+          [data-anima-iconos][aria-current='page']
+        )
+        .icono:not([data-animacion])
+    )
+    [data-p] {
+    animation: var(--a-p, none) var(--duracion-p, var(--duracion-icono))
+      var(--curva-p, var(--curva-rebote)) calc(var(--retraso-icono, 0ms) + var(--retraso, 0ms)) both;
+  }
+  .icono[data-animacion='continua'] {
+    animation: var(--c, none) var(--duracion-c, 1.1s) linear infinite;
+  }
+  .icono[data-animacion='continua'] [data-p] {
+    animation: var(--c-p, none) var(--duracion-c, 1.1s) var(--curva-c, ease-in-out)
+      var(--retraso-c, 0ms) infinite;
+  }
+}
+
+/* ---------------- Qué hace cada ícono ---------------- */
+
+/* Cámara: el obturador se cierra y destella */
+.icono-camara [data-p='lente'] {
+  --a-p: i-obturador;
+}
+.icono-camara [data-p='destello'] {
+  --a-p: i-destello;
+  --retraso: 120ms;
+}
+
+/* Balanza: el brazo se inclina y se equilibra */
+.icono-peso [data-p='brazo'] {
+  --a-p: i-balanza;
+  --duracion-p: 900ms;
+  --curva-p: ease-out;
+}
+
+/* Cartón: la caja salta y la cinta se asienta */
+.icono-carton {
+  --a: i-saltar;
+}
+
+/* Botella: se tambalea sobre su base y el líquido se mueve */
+.icono-botella {
+  --a: i-tambalear;
+  transform-origin: 50% 92%;
+}
+.icono-botella [data-p='nivel'] {
+  --a-p: i-oleaje;
+}
+
+/* Lata: se aplasta y recupera */
+.icono-lata {
+  --a: i-aplastar;
+  transform-origin: 50% 90%;
+}
+
+/* IA: la estrella destella y aparece una chispa */
+.icono-ia [data-p='estrella'] {
+  --a-p: i-destellar;
+}
+.icono-ia [data-p='chispa'] {
+  --a-p: i-chispa;
+  --retraso: 160ms;
+}
+.icono-ia[data-animacion='continua'] [data-p='estrella'] {
+  --c-p: i-latir;
+  --duracion-c: 1.4s;
+}
+
+/* Check: el círculo y la marca se dibujan */
+.icono-check [data-p] {
+  --a-p: i-trazar;
+  --curva-p: var(--curva);
+  --duracion-p: 420ms;
+}
+.icono-check [data-p='marca'] {
+  --retraso: 260ms;
+}
+
+/* Alerta: se sacude una sola vez */
+.icono-alerta {
+  --a: i-sacudir;
+  transform-origin: 50% 85%;
+}
+
+/* Sin conexión: las ondas se apagan una por una y el corte se dibuja */
+.icono-sin-conexion [data-p^='onda'] {
+  --a-p: i-apagar;
+  --curva-p: ease-in-out;
+  --duracion-p: 700ms;
+}
+.icono-sin-conexion [data-p='onda2'] {
+  --retraso: 90ms;
+}
+.icono-sin-conexion [data-p='onda3'] {
+  --retraso: 180ms;
+}
+.icono-sin-conexion [data-p='corte'] {
+  --a-p: i-trazar;
+  --curva-p: var(--curva);
+  --duracion-p: 360ms;
+  --retraso: 380ms;
+}
+
+/* Sincronizar: media vuelta al tocar; gira mientras sincroniza */
+.icono-sincronizar {
+  --a: i-media-vuelta;
+  --c: i-girar;
+}
+
+/* QR: una línea lo recorre */
+.icono-qr [data-p='barrido'] {
+  --a-p: i-barrer;
+  --curva-p: ease-in-out;
+}
+
+/* Historial: vuelve atrás */
+.icono-historial {
+  --a: i-rebobinar;
+}
+
+/* Ubicación: el pin rebota */
+.icono-ubicacion {
+  --a: i-rebotar;
+  --c: i-rebotar;
+  transform-origin: 50% 100%;
+}
+
+/* Idioma: el globo gira */
+.icono-idioma [data-p='meridianos'] {
+  --a-p: i-globo;
+  --curva-p: ease-in-out;
+}
+
+/* Hoja: se mece con el viento */
+.icono-hoja {
+  --a: i-mecer;
+  transform-origin: 20% 85%;
+}
+
+/* Dinero: el billete se desliza y la moneda gira */
+.icono-dinero {
+  --a: i-deslizar;
+}
+.icono-dinero [data-p='moneda'] {
+  --a-p: i-moneda;
+  --curva-p: ease-in-out;
+}
+
+/* Camión: avanza, rebotan las ruedas y aparecen líneas de velocidad */
+.icono-camion {
+  --a: i-avanzar;
+}
+.icono-camion [data-p^='rueda'] {
+  --a-p: i-bache;
+  --curva-p: ease-in-out;
+}
+.icono-camion [data-p='rueda2'] {
+  --retraso: 90ms;
+}
+.icono-camion [data-p='velocidad'] {
+  --a-p: i-estela;
+  --curva-p: ease-out;
+}
+
+/* Flecha: empuja hacia donde apunta */
+.icono-flecha {
+  --a: i-empujar;
+}
+
+/* Cerrar: un cuarto de vuelta */
+.icono-cerrar {
+  --a: i-cuarto;
+}
+
+/* Editar: el lápiz escribe */
+.icono-editar {
+  --a: i-escribir;
+  transform-origin: 20% 80%;
+}
+
+/* Mapa: se despliega */
+.icono-mapa {
+  --a: i-desplegar;
+}
+
+/* Reserva: el candado se cierra */
+.icono-reserva [data-p='arco'] {
+  --a-p: i-cerrar-candado;
+}
+
+/* Reloj: la aguja da la vuelta; avanza mientras corre la cuenta */
+.icono-reloj [data-p='aguja'] {
+  --a-p: i-vuelta-aguja;
+  --curva-p: var(--curva);
+  --c-p: i-girar;
+  --curva-c: linear;
+  --duracion-c: 4s;
+  transform-origin: 0% 66.7%;
+}
+
+/* Tienda: el toldo se mueve */
+.icono-tienda [data-p='toldo'] {
+  --a-p: i-toldo;
+  transform-origin: 50% 0%;
+}
+
+/* Administración: la marca del escudo se dibuja */
+.icono-admin [data-p='marca'] {
+  --a-p: i-trazar;
+  --curva-p: var(--curva);
+}
+
+/* Gráfico: las barras crecen una tras otra */
+.icono-grafico [data-p^='barra'] {
+  --a-p: i-crecer;
+  transform-origin: 50% 100%;
+}
+.icono-grafico [data-p='barra2'] {
+  --retraso: 90ms;
+}
+.icono-grafico [data-p='barra3'] {
+  --retraso: 180ms;
+}
+
+/* Filtro: el embudo se aprieta */
+.icono-filtro {
+  --a: i-embudo;
+  transform-origin: 50% 0%;
+}
+
+/* Micrófono: la cápsula se mueve; mientras escucha, late y salen ondas */
+.icono-microfono [data-p='capsula'] {
+  --a-p: i-saltito;
+}
+.icono-microfono[data-animacion='continua'] [data-p='capsula'] {
+  --c-p: i-latir;
+}
+.icono-microfono[data-animacion='continua'] [data-p='ondas'] {
+  --c-p: i-ondas;
+}
+
+/* Salir: la flecha sale por la puerta y vuelve */
+.icono-salir [data-p='salida'] {
+  --a-p: i-empujar;
+}
+
+/* Reportar: la bandera ondea */
+.icono-reportar [data-p='bandera'] {
+  --a-p: i-ondear;
+  transform-origin: 0% 50%;
+}
+
+/* Prueba: el frasco se agita */
+.icono-prueba {
+  --a: i-agitar;
+  transform-origin: 50% 90%;
+}
+.icono-prueba [data-p='liquido'] {
+  --a-p: i-oleaje;
+}
+
+/* Caja: la tapa se levanta */
+.icono-caja [data-p='tapa'] {
+  --a-p: i-levantar;
+}
+
+/* Bolsa: se balancea colgada */
+.icono-bolsa {
+  --a: i-balancear;
+  transform-origin: 50% 5%;
+}
+
+/* ---------------- Keyframes ---------------- */
+@keyframes i-obturador {
+  40% {
+    scale: 0.5;
+  }
+}
+@keyframes i-destello {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  40% {
+    opacity: 1;
+    scale: 1.6;
+  }
+}
+@keyframes i-balanza {
+  25% {
+    rotate: -12deg;
+  }
+  55% {
+    rotate: 8deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+@keyframes i-saltar {
+  30% {
+    translate: 0 -3px;
+    scale: 1.04 0.96;
+  }
+  60% {
+    translate: 0 0;
+    scale: 1.06 0.92;
+  }
+}
+@keyframes i-tambalear {
+  25% {
+    rotate: -14deg;
+  }
+  55% {
+    rotate: 9deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+@keyframes i-oleaje {
+  30% {
+    translate: 0 -2px;
+    rotate: -8deg;
+  }
+  65% {
+    translate: 0 1px;
+    rotate: 6deg;
+  }
+}
+@keyframes i-aplastar {
+  40% {
+    scale: 1.1 0.78;
+  }
+}
+@keyframes i-destellar {
+  0% {
+    scale: 0.6;
+    rotate: -25deg;
+  }
+}
+@keyframes i-chispa {
+  0% {
+    scale: 0;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.35;
+    opacity: 1;
+  }
+}
+@keyframes i-latir {
+  50% {
+    scale: 0.86;
+  }
+}
+@keyframes i-trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes i-sacudir {
+  15%,
+  55% {
+    rotate: -11deg;
+  }
+  35%,
+  75% {
+    rotate: 11deg;
+  }
+}
+@keyframes i-apagar {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes i-media-vuelta {
+  to {
+    rotate: 180deg;
+  }
+}
+@keyframes i-girar {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes i-barrer {
+  0% {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes i-rebobinar {
+  to {
+    rotate: -360deg;
+  }
+}
+@keyframes i-rebotar {
+  30% {
+    translate: 0 -5px;
+    scale: 0.95 1.05;
+  }
+  60% {
+    translate: 0 0;
+    scale: 1.08 0.92;
+  }
+}
+@keyframes i-globo {
+  50% {
+    scale: 0.15 1;
+  }
+}
+@keyframes i-mecer {
+  25% {
+    rotate: -12deg;
+  }
+  60% {
+    rotate: 7deg;
+  }
+}
+@keyframes i-deslizar {
+  30% {
+    translate: -3px 0;
+  }
+  65% {
+    translate: 2px 0;
+  }
+}
+@keyframes i-moneda {
+  50% {
+    scale: 0 1;
+  }
+}
+@keyframes i-avanzar {
+  35% {
+    translate: 3px 0;
+  }
+  70% {
+    translate: -1px 0;
+  }
+}
+@keyframes i-bache {
+  30% {
+    translate: 0 -1.5px;
+  }
+  60% {
+    translate: 0 0.5px;
+  }
+}
+@keyframes i-estela {
+  0% {
+    opacity: 0;
+    translate: 3px 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -2px 0;
+  }
+}
+@keyframes i-empujar {
+  40% {
+    translate: 4px 0;
+  }
+}
+@keyframes i-cuarto {
+  to {
+    rotate: 90deg;
+  }
+}
+@keyframes i-escribir {
+  20% {
+    rotate: -10deg;
+  }
+  45% {
+    rotate: 6deg;
+    translate: 1px 0;
+  }
+  70% {
+    rotate: -4deg;
+    translate: 2px 0;
+  }
+}
+@keyframes i-desplegar {
+  0% {
+    scale: 0.55 1;
+    opacity: 0.4;
+  }
+}
+@keyframes i-cerrar-candado {
+  0% {
+    translate: 0 -3.5px;
+  }
+  55% {
+    translate: 0 0.8px;
+  }
+}
+@keyframes i-vuelta-aguja {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes i-toldo {
+  35% {
+    scale: 1 0.8;
+  }
+  65% {
+    scale: 1 1.08;
+  }
+}
+@keyframes i-crecer {
+  0% {
+    scale: 1 0;
+  }
+}
+@keyframes i-embudo {
+  35% {
+    scale: 0.88 1.08;
+  }
+}
+@keyframes i-saltito {
+  40% {
+    translate: 0 -2.5px;
+  }
+}
+@keyframes i-ondas {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.3 1;
+  }
+}
+@keyframes i-ondear {
+  30% {
+    transform: skewY(-10deg) scaleX(0.92);
+  }
+  65% {
+    transform: skewY(6deg);
+  }
+}
+@keyframes i-agitar {
+  25% {
+    rotate: 10deg;
+  }
+  50% {
+    rotate: -8deg;
+  }
+  75% {
+    rotate: 4deg;
+  }
+}
+@keyframes i-levantar {
+  40% {
+    translate: 0 -3.5px;
+    rotate: -6deg;
+  }
+}
+@keyframes i-balancear {
+  25% {
+    rotate: 10deg;
+  }
+  55% {
+    rotate: -7deg;
+  }
+  80% {
+    rotate: 3deg;
+  }
+}

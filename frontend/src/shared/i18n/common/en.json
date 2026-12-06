@@ -4,7 +4,8 @@
   },
   "conexion": {
     "en_linea": "Online",
-    "sin_conexion": "Offline"
+    "sin_conexion": "Offline",
+    "banda_sin_conexion": "Offline: what you do is saved and sent when you're back online"
   },
   "pendientes_one": "{{count}} pending upload",
   "pendientes_other": "{{count}} pending uploads",
@@ -12,5 +13,43 @@
     "etiqueta": "Language",
     "es": "Español",
     "en": "English"
+  },
+  "navegacion": {
+    "atras": "Back"
+  },
+  "contador": {
+    "restar": "Subtract one",
+    "sumar": "Add one"
+  },
+  "modo_prueba": "Test mode: simulated data, no server",
+  "sesion": {
+    "cerrar": "Sign out",
+    "confirmar_titulo": "Sign out?",
+    "confirmar_pendientes_one": "You have {{count}} item that hasn't reached the server yet. If you sign out now, it will be lost.",
+    "confirmar_pendientes_other": "You have {{count}} items that haven't reached the server yet. If you sign out now, they will be lost.",
+    "quedarse": "Stay signed in",
+    "confirmar": "Sign out anyway"
+  },
+  "provisional": {
+    "titulo": "Hi, {{nombre}}",
+    "texto": "Your section is built in the next block."
+  },
+  "errores": {
+    "datos_invalidos": "Check the highlighted fields.",
+    "foto_invalida": "We couldn't read the photo. Take another one.",
+    "no_autenticado": "Your session expired. Sign in again.",
+    "credenciales_invalidas": "The email or password doesn't match.",
+    "sin_permiso": "Your account can't do this.",
+    "no_encontrado": "We couldn't find what you're looking for.",
+    "email_en_uso": "There's already an account with that email.",
+    "lote_no_disponible": "This batch is no longer available.",
+    "transicion_invalida": "The batch changed status. Refresh to see where it stands.",
+    "clave_en_uso": "This action was already sent with different data.",
+    "foto_muy_grande": "The photo is larger than 2 MB.",
+    "formato_no_soportado": "The photo must be a JPEG.",
+    "ia_no_disponible": "AI isn't available right now. Fill in the form by hand.",
+    "sin_conexion": "You need a connection to do this.",
+    "servidor_no_disponible": "The server isn't responding. Try again in a moment.",
+    "desconocido": "Something went wrong. Try again."
   }
 }

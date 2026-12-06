@@ -1,0 +1,39 @@
+.tarjeta {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  color: inherit;
+  text-decoration: none;
+  background: var(--color-superficie);
+  border: var(--borde-fuerte) solid transparent;
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-tarjeta);
+  transition:
+    translate var(--duracion-normal) var(--curva),
+    box-shadow var(--duracion-normal) var(--curva),
+    border-color var(--duracion-normal) var(--curva);
+}
+.tarjeta-interactiva {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .tarjeta-interactiva:hover {
+    translate: 0 -3px;
+    box-shadow: var(--sombra-flotante);
+  }
+}
+.tarjeta-interactiva:active {
+  translate: 0 1px;
+  box-shadow: var(--sombra-tarjeta);
+}
+.tarjeta-interactiva:focus-visible {
+  outline: var(--borde-fuerte) solid var(--color-foco);
+  outline-offset: 3px;
+}
+.tarjeta-elegida {
+  border-color: var(--color-bosque);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mv-elegido var(--duracion-lenta) var(--curva-rebote);
+  }
+}

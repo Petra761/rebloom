@@ -4,7 +4,8 @@
   },
   "conexion": {
     "en_linea": "En línea",
-    "sin_conexion": "Sin conexión"
+    "sin_conexion": "Sin conexión",
+    "banda_sin_conexion": "Sin conexión: lo que hagas se guarda y se envía al volver la red"
   },
   "pendientes_one": "{{count}} envío pendiente",
   "pendientes_other": "{{count}} envíos pendientes",
@@ -12,5 +13,43 @@
     "etiqueta": "Idioma",
     "es": "Español",
     "en": "English"
+  },
+  "navegacion": {
+    "atras": "Atrás"
+  },
+  "contador": {
+    "restar": "Restar uno",
+    "sumar": "Sumar uno"
+  },
+  "modo_prueba": "Modo de prueba: datos simulados, sin servidor",
+  "sesion": {
+    "cerrar": "Cerrar sesión",
+    "confirmar_titulo": "¿Cerrar sesión?",
+    "confirmar_pendientes_one": "Tienes {{count}} envío que aún no llegó al servidor. Si cierras sesión ahora, se pierde.",
+    "confirmar_pendientes_other": "Tienes {{count}} envíos que aún no llegaron al servidor. Si cierras sesión ahora, se pierden.",
+    "quedarse": "Seguir conectado",
+    "confirmar": "Cerrar sesión igual"
+  },
+  "provisional": {
+    "titulo": "Hola, {{nombre}}",
+    "texto": "Tu sección se construye en el próximo bloque."
+  },
+  "errores": {
+    "datos_invalidos": "Revisa los datos marcados.",
+    "foto_invalida": "No pudimos leer la foto. Toma otra.",
+    "no_autenticado": "Tu sesión venció. Entra de nuevo.",
+    "credenciales_invalidas": "El correo o la contraseña no coinciden.",
+    "sin_permiso": "Tu cuenta no puede hacer esta acción.",
+    "no_encontrado": "No encontramos lo que buscas.",
+    "email_en_uso": "Ya hay una cuenta con ese correo.",
+    "lote_no_disponible": "Este lote ya no está disponible.",
+    "transicion_invalida": "El lote cambió de estado. Actualiza para ver cómo está.",
+    "clave_en_uso": "Esta acción ya se envió con otros datos.",
+    "foto_muy_grande": "La foto pesa más de 2 MB.",
+    "formato_no_soportado": "La foto debe ser JPEG.",
+    "ia_no_disponible": "La IA no está disponible ahora. Llena el formulario a mano.",
+    "sin_conexion": "Necesitas conexión para hacer esto.",
+    "servidor_no_disponible": "El servidor no responde. Intenta de nuevo en un momento.",
+    "desconocido": "Algo salió mal. Intenta de nuevo."
   }
 }

@@ -1,0 +1,48 @@
+{
+  "entrar": {
+    "titulo": "Welcome back",
+    "correo": "Email",
+    "contrasena": "Password",
+    "boton": "Sign in",
+    "crear_cuenta": "Create an account",
+    "sin_conexion": "You need a connection to sign in. You can do it when you're back online.",
+    "demo_titulo": "Test accounts",
+    "demo_texto": "Password {{contrasena}} for negocio@demo.bo, reciclador@demo.bo and centro@demo.bo."
+  },
+  "registro": {
+    "barra": "Create account",
+    "paso": "Step {{actual}} of {{total}}",
+    "rol_titulo": "Who are you?",
+    "rol_leyenda": "Choose how you'll use ReBloom",
+    "continuar": "Continue",
+    "datos_titulo": "Your details",
+    "nombre_negocio": "Business name",
+    "nombre_persona": "Your name",
+    "nombre_centro": "Center name",
+    "zona": "Area",
+    "contrasena_ayuda": "At least 8 characters.",
+    "boton": "Create account",
+    "ya_tengo": "I already have an account",
+    "sin_conexion": "You need a connection to create your account. You can do it when you're back online.",
+    "roles": {
+      "GENERATOR": "I run a business",
+      "GENERATOR_descripcion": "I post cardboard or bottles for pickup",
+      "RECYCLER": "I collect material",
+      "RECYCLER_descripcion": "I find nearby batches and sell them",
+      "COLLECTION_CENTER": "I'm a collection center",
+      "COLLECTION_CENTER_descripcion": "I post prices and receive material"
+    }
+  },
+  "ubicacion": {
+    "etiqueta": "Where you receive material",
+    "usar": "Use my location",
+    "buscando": "Finding your location…",
+    "lista": "Location saved",
+    "otra_vez": "Take it again",
+    "ayuda": "Do it from the center: we take the spot where you are now.",
+    "falta": "The center's location is missing.",
+    "denegada": "You didn't allow location access. Turn it on in your browser and try again.",
+    "no_disponible": "We couldn't tell where you are. Try again.",
+    "no_soportada": "This browser can't share your location."
+  }
+}

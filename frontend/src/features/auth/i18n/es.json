@@ -1,0 +1,48 @@
+{
+  "entrar": {
+    "titulo": "Hola de nuevo",
+    "correo": "Correo",
+    "contrasena": "Contraseña",
+    "boton": "Entrar",
+    "crear_cuenta": "Crear una cuenta",
+    "sin_conexion": "Para entrar necesitas conexión. Cuando vuelva la red, podrás hacerlo.",
+    "demo_titulo": "Cuentas de prueba",
+    "demo_texto": "Contraseña {{contrasena}} para negocio@demo.bo, reciclador@demo.bo y centro@demo.bo."
+  },
+  "registro": {
+    "barra": "Crear cuenta",
+    "paso": "Paso {{actual}} de {{total}}",
+    "rol_titulo": "¿Quién eres?",
+    "rol_leyenda": "Elige cómo usarás ReBloom",
+    "continuar": "Continuar",
+    "datos_titulo": "Tus datos",
+    "nombre_negocio": "Nombre del negocio",
+    "nombre_persona": "Tu nombre",
+    "nombre_centro": "Nombre del centro",
+    "zona": "Zona",
+    "contrasena_ayuda": "Al menos 8 caracteres.",
+    "boton": "Crear cuenta",
+    "ya_tengo": "Ya tengo cuenta",
+    "sin_conexion": "Para crear tu cuenta necesitas conexión. Cuando vuelva la red, podrás hacerlo.",
+    "roles": {
+      "GENERATOR": "Tengo un negocio",
+      "GENERATOR_descripcion": "Publico cartón o botellas para que los recojan",
+      "RECYCLER": "Recojo material",
+      "RECYCLER_descripcion": "Busco lotes cerca y los llevo a vender",
+      "COLLECTION_CENTER": "Soy un centro de acopio",
+      "COLLECTION_CENTER_descripcion": "Publico precios y recibo material"
+    }
+  },
+  "ubicacion": {
+    "etiqueta": "Dónde recibes material",
+    "usar": "Usar mi ubicación",
+    "buscando": "Buscando tu ubicación…",
+    "lista": "Ubicación guardada",
+    "otra_vez": "Volver a tomarla",
+    "ayuda": "Hazlo desde el centro: tomamos el punto donde estás ahora.",
+    "falta": "Falta la ubicación del centro.",
+    "denegada": "No diste permiso de ubicación. Actívalo en tu navegador e intenta otra vez.",
+    "no_disponible": "No pudimos saber dónde estás. Intenta otra vez.",
+    "no_soportada": "Este navegador no puede dar tu ubicación."
+  }
+}

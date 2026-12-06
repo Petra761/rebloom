@@ -1,0 +1,114 @@
+/* Acceso: inicio de sesión y registro (prototipos "Acceso"). */
+.auth {
+  align-content: start;
+  min-height: 100%;
+}
+
+.auth-logo {
+  display: block;
+  height: 120px;
+  margin: 0 auto;
+}
+.auth-titulo {
+  text-align: center;
+}
+
+/* ---- Cabecera del registro: volver, título y pasos ---- */
+.registro-cabecera {
+  display: grid;
+  gap: var(--esp-3);
+}
+.registro-cabecera-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-inline-start: calc(var(--esp-2) * -1);
+}
+.registro-cabecera-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-titulo);
+  color: var(--color-titulo);
+}
+
+.pasos {
+  display: flex;
+  gap: var(--esp-1);
+}
+.pasos span {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radio-pildora);
+  background: var(--color-borde);
+  overflow: hidden;
+}
+.pasos span[data-hecho]::after {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-bosque);
+  transform-origin: left center;
+}
+/* El paso recién alcanzado se llena de izquierda a derecha */
+@media (prefers-reduced-motion: no-preference) {
+  .pasos span[data-actual]::after {
+    animation: auth-llenar var(--duracion-lenta) var(--curva) 120ms both;
+  }
+}
+@keyframes auth-llenar {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* ---- Roles: tarjetas altas con ícono y descripción ---- */
+.registro-roles .opcion {
+  min-height: 96px;
+}
+
+/* ---- Ubicación del centro ---- */
+.ubicacion-lista {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--esp-3);
+  padding: var(--esp-3);
+  background: var(--color-exito-fondo);
+  border: var(--borde-fuerte) solid var(--color-exito);
+  border-radius: var(--radio-sm);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ubicacion-lista {
+    animation: mv-elegido var(--duracion-lenta) var(--curva-rebote);
+  }
+}
+.ubicacion-pin {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--color-superficie);
+  background: var(--color-bosque);
+  border-radius: var(--radio-pildora);
+}
+.ubicacion-texto {
+  display: grid;
+  min-width: 0;
+  color: var(--color-bosque);
+}
+.ubicacion-lista .boton {
+  grid-column: 2;
+  justify-self: start;
+  padding: 0;
+}
+.ubicacion-coordenadas {
+  font-family: var(--fuente-cifras);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+}
+.registro-roles .opcion .icono {
+  width: var(--icono-lg);
+  height: var(--icono-lg);
+}
